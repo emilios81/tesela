@@ -1,0 +1,77 @@
+LÁMINA 0.1  |  LATDAA
+Composición de figuras científicas · Versión inicial para Windows
+
+INICIO
+Abrí Lamina.html con doble clic en Chrome o Edge. El programa incluye todo
+su código y funciona sin internet. Para moverlo solo hace falta ese archivo.
+No necesita Node, Python, una cuenta ni un servidor. Los archivos guardados
+van a la carpeta de descargas que tengas configurada en tu navegador.
+
+PRIMERA PRUEBA DEL FONDO
+1. Hacé doble clic en el primer fragmento del ejemplo. Las seis piezas son
+   ilustraciones sintéticas de demostración, sin atribución arqueológica.
+2. En Fondo, pulsá Restaurar todo el fondo. Hacé clic en el fondo claro.
+3. Cambiá la tolerancia. Verificá el contorno en Máscara roja y en Original.
+   Probá también las vistas en blanco y en negro para detectar halos.
+4. Usá Borrar y Recuperar para corregir. La rueda aumenta hasta el 800 %.
+   Mantené Espacio para desplazar la vista con el mouse. Ctrl+Z deshace y
+   Ctrl+Y rehace dentro del editor. Restablecer borra además la calibración
+   y el recorte del editor. Cancelar descarta los cambios de esa sesión.
+5. Recorte PNG descarga la pieza sin rótulos, con transparencia, antes del
+   giro de la lámina. Aplicar a la lámina confirma la edición en el proyecto.
+
+TUS IMÁGENES
+Al agregar las primeras fotos se reemplaza el ejemplo. Usá JPG, PNG o WebP.
+Revelá primero los RAW. Se conservan las transparencias de los PNG.
+Una foto equivale a una celda. Si hay varias piezas en una toma, podés
+importarla varias veces y usar Recortar en cada copia.
+
+Para fotografiar, usá fondo mate de alto contraste, luz difusa y escala
+en el plano de interés. Evitá sombras densas y objetos que se toquen.
+El botón Fondo aplica una selección por color conectado al píxel elegido
+(vecindad de 4). La tolerancia controla la distancia cuadrática media de
+los tres canales RGB, expresada como raíz del promedio de sus cuadrados.
+No utiliza IA generativa. Repetí el clic en cada zona aislada o perforación.
+El recorte rectangular limita qué parte se usa en la figura. Se ajustan
+los márgenes exteriores que quedaron completamente transparentes.
+
+Para conservar el fondo original, no apliques la herramienta Fondo.
+Si el fondo y la pieza se confunden, usá el pincel o un PNG preparado.
+
+ESCALAS Y ARMADO
+Marcá los dos extremos de una distancia conocida en Calibrar. Indicá la
+medida real en cm o mm y pulsá Fijar calibración. Podés excluir la regla
+con Recortar. Luego pulsá Aplicar a la lámina. La medida se conserva.
+Para repetir una calibración, verificá que todas las tomas tengan igual
+relación px/cm. Tener iguales dimensiones de archivo no lo garantiza.
+
+Común     · exige calibrar todas las fotos y usa los mismos mm de lámina
+            por cm del objeto. Mantiene la proporción entre piezas.
+Individual· ajusta cada pieza a su celda y da a cada imagen calibrada su
+            propia barra. Las fotos sin calibrar se muestran sin barra.
+Sin barra · ajusta cada pieza a su celda sin una escala métrica compartida.
+
+No se corrige la perspectiva ni la profundidad. Comprobá las medidas con
+una referencia independiente. Para reordenar, arrastrá las miniaturas o usá
+las flechas. El nombre en la cabecera se puede editar. El botón Epígrafe
+genera texto separado a partir del título y las descripciones.
+
+GUARDAR Y EXPORTAR
+Guardar (Ctrl+S) descarga un .lamina con las fotos originales, máscaras
+reproducibles, recortes y ajustes. Abrir recupera ese archivo. Guardá antes
+de salir. No hay guardado automático. Compartir el proyecto entrega también
+los originales completos con sus posibles metadatos y las zonas ocultas.
+
+Exportar genera JPG o PNG con el tamaño y la densidad elegidos. Usá PNG
+para transparencia. En JPG se reemplaza la transparencia por blanco.
+La advertencia de resolución indica cuándo los píxeles de una fuente no
+alcanzan para el tamaño elegido. La salida usa el color sRGB del navegador
+y no conserva perfiles RAW ni garantiza fidelidad colorimétrica. Verificá los
+requisitos de la revista, el peso, los contornos y las barras antes del envío.
+
+LÍMITES DE ESTA VERSIÓN
+Hasta 80 fotos, 52 MP y 16 000 px de lado por entrada. Salida de hasta
+50 MP y 15 000 px por lado. El límite práctico depende de la memoria libre.
+La selección es binaria. Puede dejar bordes dentados en objetos finos.
+Las imágenes originales no se sobrescriben. Conservá una copia de respaldo.
+
