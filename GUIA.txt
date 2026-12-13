@@ -1,22 +1,48 @@
-﻿LÁMINA 0.3   /   LATDAA
+﻿LÁMINA 0.4   /   LATDAA
 Figuras científicas y catálogo de revistas
 
 CÓMO EMPEZAR
-Abrí Lamina-0.3.html con Chrome o Edge. El editor funciona sin conexión
+Abrí Lamina-0.4.html con Chrome o Edge. El editor funciona sin conexión
 y no envía tus imágenes. Los enlaces a las normas se abren si tenés internet.
 
-Si ya tenés una composición abierta en 0.1 o 0.2, usá Guardar en esa
-ventana y después Abrir en 0.3. Seleccioná el archivo .lamina descargado.
+Si ya tenés una composición abierta en 0.1, 0.2 o 0.3, usá Guardar en esa
+ventana y después Abrir en 0.4. Seleccioná el archivo .lamina descargado.
 Las fotos, las máscaras y las calibraciones se conservan. Revisá los rótulos
 y las escalas al cargar un trabajo de 0.1. Para traer todas tus revistas
-personales de 0.2, elegí Revistas > Respaldar en 0.2 y después Revistas >
-Importar en 0.3. Los perfiles incluidos ya vienen en el programa.
+personales, elegí Revistas > Respaldar en la versión anterior y después
+Revistas > Importar en 0.4. Los perfiles incluidos ya vienen en el programa.
 
-Guardar descarga un proyecto con sufijo -v03.lamina para abrir en 0.3.
+Guardar descarga un proyecto con sufijo -v04.lamina para abrir en 0.4.
 No hay guardado automático. El proyecto contiene los originales completos,
 sus posibles metadatos y la ficha activa. Para compartir solo el resultado,
 usá Exportar. Tus fichas y favoritas se guardan por navegador, usuario y
 ubicación del archivo HTML. No se sincronizan entre equipos del NAS.
+
+PINCELES DE BORRADO Y RECUPERACIÓN
+1. En Editar y calibrar, elegí Borrar o Recuperar. El círculo junto al
+   deslizador compara tamaños. Al mover el control aparece otro círculo
+   al costado de la imagen, con el diámetro que corresponde al zoom actual.
+2. Con el puntero sobre la foto, mantené Ctrl y girá la rueda hacia arriba
+   para agrandar el pincel o hacia abajo para achicarlo. El diámetro va de
+   1 a 300 píxeles de la foto original. Los tamaños chicos tienen pasos
+   más finos. La rueda sola cambia el zoom. Espacio y arrastrar mueve la foto.
+3. Podés cambiar el tamaño a mitad de un trazo. Ctrl+Z deshace el trazo
+   completo. Con Recuperar podés repintar lo que borraste por error.
+
+RECORTE DE UNA FOTO
+1. Elegí Recortar en el editor de la foto. Aparecen cuatro esquinas en el
+   marco actual o, si todavía no hay recorte, en los extremos de la foto.
+2. Arrastrá cualquier esquina para cambiar el ancho y el alto. La esquina
+   opuesta queda fija. También podés dibujar un rectángulo sobre la foto.
+3. Una vez hecho el recorte, arrastrá desde el interior para desplazar el
+   marco. Empezá afuera para trazar otro o usá Quitar recorte. Si alguna
+   esquina queda fuera de la pantalla, pulsá Ajustar para volver a verla.
+4. El panel muestra las medidas del marco en píxeles y, si calibraste,
+   en centímetros. No son las medidas de la pieza. El PNG y la lámina
+   omiten el margen completamente transparente que quede dentro del marco.
+5. Ctrl+Z deshace el último cambio y Ctrl+Y lo recupera. Pulsá Aplicar
+   a la lámina para confirmar. Se conserva la calibración aunque la regla
+   quede fuera. Para recortar varias piezas juntas usá Recortar conjunto.
 
 ELEGIR UNA PUBLICACIÓN
 1. Abrí Revistas > Explorar catálogo. Probá con UNC, UNR, SAA, PUCP o

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>LÁMINA 0.3 · LATDAA</title>
+<title>LÁMINA 0.4 · LATDAA</title>
 <style>
 :root{--ink:#1e3435;--dim:#526867;--rule:#dce3e0;--wash:#f4f6f4;--pine:#145d56;--deep:#123a39;--pale:#e4f2ef;--rust:#b04c2a;--paper:white;--shadow:0 4px 16px #132f3115}
 *{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}body,button,input,select,textarea{font-family:"Segoe UI",system-ui,sans-serif}
@@ -168,6 +168,30 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
  #specs{padding:10px}#selectedJournal{gap:9px}#catalogDlg .dFoot button .icon,#journalDlg .dFoot button .icon{display:none}
 }
 
+/* El círculo lateral compara diámetros. El de la foto sigue el zoom real. */
+#brushOpts{border:1px solid #d5e2de;border-radius:10px;background:#f6f9f8;padding:11px;display:grid;gap:9px}
+#brushLine{display:grid;grid-template-columns:minmax(0,1fr) 58px;align-items:center;gap:12px}
+#brushLine label{gap:9px;color:var(--ink)}
+#brushLine input{margin:0;height:18px}
+#edSize{font-variant-numeric:tabular-nums;font-size:13px}
+#brushSwatch{height:58px;width:58px;display:grid;place-items:center;background:repeating-conic-gradient(#24433f 0% 25%,#203e3b 0% 50%) 50%/14px 14px;border-radius:8px;border:1px solid #173834;box-shadow:inset 0 0 12px #0d27283d}
+#brushSample{display:block;border-radius:50%;background:#e0f6ecf2;box-shadow:0 0 0 1px #fbfffbe6}
+#brushOpts small{font-size:11.5px;display:flex;align-items:center;gap:5px}
+#brushOpts kbd{font:600 11px "Segoe UI",sans-serif;padding:1px 5px;border:1px solid #b8ceca;box-shadow:0 1px 0 #b8ceca;background:white;color:var(--pine);border-radius:4px}
+#brushRing,#brushValue{position:absolute;pointer-events:none;user-select:none;z-index:1}
+#brushRing{transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 1px #16211fde,inset 0 0 0 1px #16211fde;border:1.5px solid white}
+#brushRing.sizing{background:#b4f9e127}
+#brushRing.sizing::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 0 1px #132e2b}
+#brushValue{font:600 12px/1.1 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.2px;min-width:70px;text-align:center;color:#fff;box-shadow:0 1px 5px #061b2344;border:1px solid #ffffff55;border-radius:6px;padding:5px 8px;background:#0c3735f2}
+#edCropInfo{padding:10px 12px;background:#f4f8f7;border:1px solid #d8e4e0;border-radius:8px;display:grid;gap:3px;font-variant-numeric:tabular-nums}
+#edCropInfo strong{font-size:15px;color:var(--pine);font-weight:600}
+#edCropInfo small:empty{display:none}
+#edSide .stack,#edSide>*{flex-shrink:0}
+#edHint{font-size:12px;line-height:1.4}
+#editor #edZoom{color:#f5fffc;font-variant-numeric:tabular-nums;min-width:61px}
+#edSize,#brushValue{white-space:nowrap}
+@media(max-width:1000px){#editor .dFoot{padding:10px;gap:6px}#edHint{flex:1;min-width:110px}}
+@media(max-width:520px){#editor .dHead{padding:9px}#editor .dFoot button{font-size:12px;padding:0 7px}#cutPng .icon{display:none}#edCursor{display:none}}
 </style>
 </head>
 <body>
@@ -306,7 +330,7 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
    </div>
   </div>
 
-  <div id="credit" class="spread"><small class="row"><i data-icon="lock"></i>Trabajo local</small><small>LATDAA · 0.3</small></div>
+  <div id="credit" class="spread"><small class="row"><i data-icon="lock"></i>Trabajo local</small><small>LATDAA · 0.4</small></div>
  </aside>
 
 </div>
@@ -318,7 +342,7 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
 <dialog id="editor" aria-label="Editor de imagen">
  <div class="dHead"><h2 id="edTitle">Editar</h2><div class="row"><button id="undo" data-icon="undo" title="Deshacer (Ctrl+Z)"></button><button id="redo" data-icon="redo" title="Rehacer (Ctrl+Y)"></button><button id="resetEd" class="tiny">Restablecer</button></div></div>
  <div id="edBody">
-  <div id="edSpace"><div id="edViewer"><canvas id="edCanvas" aria-label="Imagen en edición"></canvas></div>
+  <div id="edSpace"><div id="edViewer"><canvas id="edCanvas" aria-label="Imagen en edición"></canvas><div id="brushRing" aria-hidden="true" hidden></div><span id="brushValue" aria-hidden="true" hidden></span></div>
    <div class="spread edInfo"><span id="edDim"></span><span id="edCursor"></span><div class="row"><button id="edOut" data-icon="minus" class="tiny" title="Alejar"></button><button class="tiny flat" id="edZoom" title="Ajustar"></button><button class="tiny" data-icon="plus" id="edIn" title="Acercar"></button><button class="tiny" id="edFit">Ajustar</button></div></div>
   </div>
   <div id="edSide" class="stack">
@@ -340,13 +364,20 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
     <p class="help">Ajustá el último clic con el deslizador. Hacé otro clic para quitar una isla de fondo.</p>
     <button class="tiny" id="clearMask">Restaurar todo el fondo</button>
    </div>
-   <div id="brushOpts" hidden><label><span>Diámetro <span id="edSize"></span></span><input type="range" id="brush" min="1" max="300" value="30"></label></div>
+   <div id="brushOpts" hidden>
+    <div id="brushLine">
+     <label for="brush"><span class="spread">Diámetro <span id="edSize"></span></span><input type="range" id="brush" min="1" max="300" value="30" aria-label="Diámetro del pincel, en píxeles" aria-describedby="wheelTip"></label>
+     <div id="brushSwatch" title="Diámetro relativo. Sobre la foto se muestra al zoom actual." aria-hidden="true"><i id="brushSample"></i></div>
+    </div>
+    <small id="wheelTip"><kbd>Ctrl</kbd> + rueda para cambiar el tamaño</small>
+   </div>
+   <div id="edCropInfo" hidden><small>Marco de recorte</small><strong id="edCropPx"></strong><small id="edCropCm"></small></div>
    <button id="noCrop" hidden>Quitar recorte</button>
    <p id="calInfo" class="readout"></p>
    <hr>
    <h3>Revisar bordes</h3>
    <label>Vista previa<select id="checkBg"><option value="grid">Transparencia</option><option value="white">Blanco</option><option value="black">Negro</option><option value="red">Máscara roja</option><option value="orig">Original</option></select></label>
-   <p class="help">Usá la rueda para acercarte y la barra espaciadora para mover la foto. La máscara oculta píxeles del original y se puede corregir.</p>
+   <p class="help">Usá la rueda para acercarte o alejarte. Mantené Espacio y arrastrá para mover la foto. La máscara se puede corregir en cualquier momento.</p>
   </div>
  </div>
  <div class="dFoot"><span id="edHint" role="status"></span><button id="cutPng" title="Descargar recorte a resolución original, sin rótulos y antes del giro de la lámina" data-icon="download">Recorte PNG</button><button id="cancelEd">Cancelar</button><button class="primary" id="applyEd" data-icon="check">Aplicar a la lámina</button></div>
@@ -443,11 +474,12 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
  <p class="help">Para seguir editando, guardá también el proyecto con el botón Guardar.</p></div>
  <div class="dFoot"><button data-close>Cancelar</button><button id="download" class="primary" data-icon="download">Descargar figura</button></div>
 </dialog>
-<dialog id="guide"><div class="dHead"><h2>Guía rápida · LÁMINA 0.3</h2><button data-close data-icon="x" class="flat" title="Cerrar"></button></div>
+<dialog id="guide"><div class="dHead"><h2>Guía rápida · LÁMINA 0.4</h2><button data-close data-icon="x" class="flat" title="Cerrar"></button></div>
  <div class="dBody stack"><ol>
  <li><b>Agregá fotos.</b> Usá JPG, PNG o WebP. El ejemplo inicial contiene ilustraciones simuladas y se reemplaza en la primera importación.</li>
  <li><b>Calibrá.</b> Abrí una pieza con doble clic. Marcá los dos extremos de una distancia conocida en el mismo plano que el objeto, indicá la medida y pulsá Fijar calibración. Si replicás la calibración, verificá la misma escala en píxeles por cm en todas las fotos.</li>
- <li><b>Revisá el recorte.</b> Con Fondo hacé clic en el área que querés ocultar. Ajustá la tolerancia. Verificá el resultado en Máscara roja y corregí con Borrar o Recuperar. Con Recortar podés excluir la regla. Confirmá con Aplicar.</li>
+ <li><b>Revisá la máscara.</b> Con Fondo hacé clic en el área que querés ocultar. Ajustá la tolerancia y revisá los bordes con Máscara roja. En Borrar y Recuperar usá Ctrl + rueda o el deslizador para cambiar el diámetro. La rueda sola ajusta el zoom.</li>
+ <li><b>Recortá la foto.</b> Arrastrá cualquiera de las cuatro esquinas del marco o dibujá otro rectángulo. Una vez definido, arrastrá su interior para moverlo. Podés dejar afuera la regla sin perder la calibración. Confirmá con Aplicar a la lámina.</li>
  <li><b>Componé.</b> Arrastrá las miniaturas para reordenar. En Común se respeta la proporción entre los objetos calibrados. Individual ajusta cada foto a su celda. Sin barra ajusta libremente los tamaños.</li>
  <li><b>Diseñá el conjunto.</b> Arrastrá una pieza, letra, barra o texto en la hoja. Con Recortar conjunto trazá el marco y pulsá Aplicar recorte. Quitar recorte recupera toda la hoja. Usá Ctrl+Z para deshacer.</li><li><b>Revistas.</b> Abrí Explorar catálogo para buscar, revisar y aplicar una revista. Con Agregar revista podés pegar normas, corregir los datos y elegir Solo guardar. Las estrellas marcan favoritas. Al seleccionarlo se ajustan tamaño, resolución, formato y rótulos reconocidos. Revisá las advertencias. Respaldá las revistas antes de cambiar de navegador o mover la aplicación.</li><li><b>Guardá y exportá.</b> El proyecto .lamina incluye las fotos originales y los ajustes. Guardalo antes de cerrar. La salida JPG, PNG o TIFF usa los píxeles disponibles de cada foto y marca la resolución elegida.</li>
  </ol><p class="help">La calibración no corrige perspectiva, profundidad ni distorsión óptica. La imagen final usa color sRGB de navegador. Verificá la figura antes de publicar.</p>
@@ -976,11 +1008,14 @@ function paintCrop(){
  for(let i=1;i<=2;i++){
   g.beginPath();g.moveTo(x+i*a/3,y);g.lineTo(x+i*a/3,y+b);g.moveTo(x,y+i*b/3);g.lineTo(x+a,y+i*b/3);g.stroke()
  }
- g.fillStyle='#fff';g.strokeStyle='#0e6158';g.lineWidth=1.7;
- for(let u=0;u<3;u++)for(let v=0;v<3;v++)if(u!==1||v!==1){
-  const xx=clamp(x+a*u/2,5,w-5)-4,yy=clamp(y+b*v/2,5,h-5)-4;
-  g.fillRect(xx,yy,8,8);g.strokeRect(xx,yy,8,8)
+ // Las cuatro esquinas se distinguen de las guías para ajustar un solo borde.
+ g.fillStyle='#fff';g.strokeStyle='#0e6158';g.lineWidth=1.4;
+ for(const [cx,cy,dx,dy] of [[x,y+b/2,5,15],[x+a,y+b/2,5,15],[x+a/2,y,15,5],[x+a/2,y+b,15,5]]){
+  if((dx===5?b:a)<48)continue;
+  const xx=clamp(cx,dx/2+1,w-dx/2-1)-dx/2,yy=clamp(cy,dy/2+1,h-dy/2-1)-dy/2;
+  g.fillRect(xx,yy,dx,dy);g.strokeRect(xx,yy,dx,dy)
  }
+ for(const cx of [x,x+a])for(const cy of [y,y+b])cornerGrip(g,clamp(cx,7,w-7),clamp(cy,7,h-7));
  msg('cropMsg',nice(cropDraft[2]*cfg.width*art.ratio)+' × '+nice(cropDraft[3]*cfg.height*art.ratio)+' cm · Arrastrá los bordes o trazá un marco nuevo.')
 }
 function cropHandle(p){
@@ -1835,7 +1870,7 @@ $('profileFile').onchange=async e=>{
   if(f.size>10000000)throw Error();
   const n=importData(JSON.parse(await f.text()));
   persist();fillProfiles();updateJournal();toast('Perfiles agregados: '+n+'. Se conservaron los existentes.')
- }catch{alert('Elegí un respaldo de revistas de LÁMINA 0.2 o 0.3 en formato JSON.')}
+ }catch{alert('Elegí un respaldo de revistas de LÁMINA 0.2, 0.3 o 0.4 en formato JSON.')}
 };
 
 // Detecta solo las condiciones presentes en el fragmento. Los valores en conflicto se revisan.
@@ -2104,10 +2139,10 @@ window.ondrop=e=>{hide('drop');if(!isFile(e))return;e.preventDefault();if(cropDr
 // Editor no destructivo. Coordenadas de trabajo en píxeles de la fuente sin girar.
 const hints={
  scale:'Marcá dos extremos de la regla en la foto original y fijá la distancia. El recorte puede dejar la regla afuera.',
- crop:'Arrastrá un rectángulo para conservar solo esa zona. El recorte se aplica sin cambiar la calibración.',
+ crop:'Arrastrá una esquina o trazá un rectángulo. La calibración se conserva.',
  fill:'Hacé clic sobre el fondo uniforme. Solo se ocultan píxeles conectados de color similar. Verificá sombras y bordes.',
- erase:'Pintá para ocultar partes de la foto. La máscara roja ayuda a distinguirlas.',
- restore:'Pintá sobre una zona oculta para recuperar los píxeles originales.',
+ erase:'Pintá para ocultar zonas de la foto. El círculo sobre la imagen indica cuánto vas a borrar.',
+ restore:'Pintá sobre la máscara para recuperar los píxeles originales dentro del círculo.',
  pan:'Arrastrá la foto para desplazarte. La rueda del mouse cambia el aumento.'
 };
 function openEdit(i){
@@ -2127,22 +2162,23 @@ function syncEd(){
  const e=ed;if(!e)return;
  const t=e.tool;
  $('clearMask').disabled=!e.ops.length;
- hide('scaleOpts',t!=='scale');hide('fillOpts',t!=='fill');hide('brushOpts',!['erase','restore'].includes(t));hide('noCrop',t!=='crop');
+ hide('scaleOpts',t!=='scale');hide('fillOpts',t!=='fill');hide('brushOpts',!isBrush(t));hide('noCrop',t!=='crop');hide('edCropInfo',t!=='crop');
  $('setScale').disabled=e.marks.length!==2;$('clearCal').disabled=!e.cal;$('noCrop').disabled=!e.crop;
  $('undo').disabled=!e.history.length;$('redo').disabled=!e.future.length;
- msg('edTol',$('tol').value);msg('edSize',$('brush').value+' px');
+ msg('edTol',$('tol').value);syncBrush();
  msg('calInfo',e.cal?(e.cal.copied?'Replicada · ':'Calibrada · ')+nice(metrics(e),3)+' px/cm':'Sin calibración');
- msg('toolHint',hints[t]);$$('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t));
- $('edCanvas').style.cursor=(t==='pan'||e.space)?'grab':'crosshair';
+ msg('toolHint',t==='crop'&&e.crop?'Arrastrá una esquina para ajustar el marco, adentro para moverlo o afuera para trazar uno nuevo.':hints[t]);$$('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t));
+ updateEditorCursor();
  if(e.z)drawEd()
 }
 function setTool(t){
- if(!ed)return;
- updateTolerance();
- ed.tool=t;ed.marks=[];ed.tempCrop=null;ed.active=null;ed.editFill=false;
+ if(!ed||ed.active)return;
+ updateTolerance();clearBrushPreview();
+ ed.tool=t;ed.marks=[];ed.tempCrop=null;ed.cursor=null;ed.editFill=false;ed.wheelRemainder=0;
  if(t==='fill'&&ed.ops.at(-1)?.tool==='fill')$('tol').value=ed.ops.at(-1).tol;
  if($('checkBg').value==='orig')$('checkBg').value='grid';
- msg('edHint',t==='fill'&&ed.ops.length?'Hay una máscara aplicada. Podés restaurar el fondo para repetir la selección.':'Rueda para zoom · Espacio para mover');syncEd()
+ msg('edHint',t==='fill'&&ed.ops.length?'Hay una máscara aplicada. Podés restaurar el fondo para repetir la selección.':isBrush(t)?'Ctrl + rueda para el pincel · Rueda para zoom':'Rueda para zoom · Espacio para mover');syncEd();
+ if(isBrush(t))previewSize(true)
 }
 $$('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
 function fitEd(){
@@ -2171,7 +2207,7 @@ function drawEd(){
  if(crop&&v!=='orig'){
   const [cx,cy,cw,ch]=crop.map(k=>k*z);
   g.fillStyle='#101d2088';g.beginPath();g.rect(x,y,w,h);g.rect(x+cx,y+cy,cw,ch);g.fill('evenodd');
-  g.strokeStyle='#fff';g.lineWidth=1.5;g.setLineDash([6,4]);g.strokeRect(x+cx,y+cy,cw,ch);g.setLineDash([])
+  if(e.tool!=='crop'){g.strokeStyle='#fff';g.lineWidth=1.5;g.setLineDash([6,4]);g.strokeRect(x+cx,y+cy,cw,ch);g.setLineDash([])}
  }
  g.restore();
  const marks=e.marks.length?e.marks:e.cal&&!e.cal.copied?[e.cal.a,e.cal.b]:[];
@@ -2181,9 +2217,8 @@ function drawEd(){
   if(pts.length===2){g.beginPath();g.moveTo(...pts[0]);g.lineTo(...pts[1]);g.stroke()}
   for(const p of pts){g.beginPath();g.arc(...p,4.5,0,Math.PI*2);g.fill();g.stroke()}g.restore()
  }
- if(e.cursor&&['erase','restore'].includes(e.tool)&&!e.space){
-  g.beginPath();g.arc(e.cursor.x,e.cursor.y,$('brush').value*z/2,0,Math.PI*2);g.lineWidth=3;g.strokeStyle='#182728';g.stroke();g.lineWidth=1.4;g.strokeStyle='#fff';g.stroke()
- }
+ if(e.tool==='crop')drawPhotoCrop(g,e,crop,v!=='orig');
+ updateEditorCursor();positionBrush();
  msg('edZoom',nice(100*z,1)+' %')
 }
 const snapshot=()=>({ops:ed.ops.slice(),crop:ed.crop,cal:ed.cal});
@@ -2203,7 +2238,7 @@ $('clearMask').onclick=()=>{
  commit();ed.ops=[];ed.m.replay([]);$('checkBg').value='grid';
  msg('edHint','Fondo restaurado. Se mantienen el recorte y la calibración.');syncEd()
 };
-$('noCrop').onclick=()=>{commit();ed.crop=null;syncEd()};
+$('noCrop').onclick=()=>{commit();ed.crop=null;msg('edHint','Marco restablecido · Ctrl + Z para deshacer');syncEd()};
 $('setScale').onclick=()=>{
  const [a,b]=ed.marks,cm=Number($('cm').value)/($('unit').value==='mm'?10:1);
  if(!a||!b||cm<=0||cm>1e6||!isFinite(cm)||Math.hypot(b.x-a.x,b.y-a.y)<2){alert('Indicá una medida positiva y marcá dos puntos distintos, al menos a 2 px.');return}
@@ -2212,7 +2247,12 @@ $('setScale').onclick=()=>{
 $('clearCal').onclick=()=>{commit();ed.cal=null;ed.marks=[];syncEd()};
 $('checkBg').onchange=drawEd;$('edFit').onclick=$('edZoom').onclick=fitEd;
 $('edIn').onclick=()=>zoomEd(1.4);$('edOut').onclick=()=>zoomEd(1/1.4);
-$('brush').oninput=()=>{msg('edSize',$('brush').value+' px');drawEd()};
+$('brush').oninput=()=>{syncBrush();previewSize(true)};
+$('brush').onpointerdown=()=>previewSize(true);
+$('brush').onpointerup=()=>previewSize(true);
+$('brush').onpointercancel=()=>clearBrushPreview();
+$('brush').onpointerenter=()=>previewSize(true);
+$('edSide').addEventListener('scroll',()=>{if(ed?.sidePreview)positionBrush()},{passive:true});
 let tolTimer;
 function updateTolerance(){
  clearTimeout(tolTimer);if(!ed?.editFill||ed.ops.at(-1)?.tool!=='fill')return;
@@ -2226,6 +2266,167 @@ $('tol').oninput=()=>{
 };
 $('tol').onchange=updateTolerance;
 const editorCanvas=$('edCanvas');
+function isBrush(t){return t==='erase'||t==='restore'}
+// El aro vive en una capa aparte. Mover el cursor o cambiar el diámetro no
+// vuelve a muestrear la foto ni modifica la máscara o el historial.
+let brushTimer=0;
+function syncBrush(){
+ const n=Number($('brush').value),d=Math.max(2,n*48/300);
+ msg('edSize',n+' px');msg('brushValue','Ø '+n+' px');
+ $('brush').setAttribute('aria-valuetext',n+' píxeles');
+ $('brushSample').style.width=$('brushSample').style.height=d+'px';
+}
+function clearBrushPreview(){
+ clearTimeout(brushTimer);
+ if(ed){ed.sidePreview=false;ed.sizing=false}
+ hide('brushValue');hide('brushRing')
+}
+function positionBrush(){
+ const e=ed,ring=$('brushRing');
+ if(!e?.z||!isBrush(e.tool)||e.space||e.active?.t==='pan'||(!e.cursor&&!e.sidePreview)){
+  hide('brushRing');hide('brushValue');return
+ }
+ const diameter=Number($('brush').value)*e.z,rad=diameter/2;
+ const w=editorCanvas.clientWidth,h=editorCanvas.clientHeight;
+ let pos=e.cursor;
+ if(e.sidePreview){
+  const ctl=$('brush').getBoundingClientRect(),view=editorCanvas.getBoundingClientRect();
+  const y=ctl.top+ctl.height/2-view.top;
+  const dx=Math.min(w/2,Math.max(58,rad+24)),dy=Math.min(h/2,Math.max(44,rad+15));
+  pos={x:w-dx,y:clamp(y>h?h*.55:y,dy,h-dy)}
+ }
+ const x=pos.x,y=pos.y;
+ ring.hidden=false;ring.classList.toggle('sizing',!!e.sizing);
+ ring.style.left=x+'px';ring.style.top=y+'px';
+ ring.style.width=ring.style.height=diameter+'px';
+ hide('brushValue',!e.sizing);
+ if(e.sizing){
+  const tag=$('brushValue'),offset=Math.min(rad+10,h/2);
+  tag.style.left=clamp(x-36,6,w-80)+'px';
+  tag.style.top=clamp(y+offset+30<h?y+offset:y-offset-26,5,h-32)+'px';
+ }
+}
+function previewSize(side){
+ if(!ed||!isBrush(ed.tool))return;
+ ed.sidePreview=side;ed.sizing=true;positionBrush();
+ clearTimeout(brushTimer);
+ brushTimer=setTimeout(()=>{
+  if(!ed)return;
+  if(ed.sidePreview&&$('brush').matches(':active'))return;
+  ed.sidePreview=false;ed.sizing=false;positionBrush()
+ },1200)
+}
+function adjustBrush(ev){
+ const e=ed,range=$('brush'),dy=ev.deltaY;
+ if(!dy)return;
+ // Una muesca convencional equivale a un paso. Acumular deltas pequeños
+ // evita saltos al usar ruedas de giro libre o un panel táctil.
+ const sign=dy<0?1:-1,delta=Math.abs(dy)*(ev.deltaMode===1?32:ev.deltaMode===2?100:1);
+ const first=sign!==e.wheelSign||ev.timeStamp-e.wheelAt>220;
+ e.wheelSign=sign;e.wheelAt=ev.timeStamp;
+ let steps=1;
+ if(delta<40&&!first){
+  e.wheelRemainder=(e.wheelRemainder||0)+delta;
+  steps=Math.floor(e.wheelRemainder/40);e.wheelRemainder%=40
+ }else{e.wheelRemainder=0;steps=Math.min(5,Math.max(1,Math.round(delta/100)))}
+ let value=Number(range.value);
+ for(let i=0;i<steps;i++){
+  const n=sign>0?value:value-1;
+  value=clamp(value+sign*(n<20?1:n<60?2:n<120?5:10),+range.min,+range.max)
+ }
+ range.value=String(value);syncBrush();
+ if(ev.target===editorCanvas)e.cursor=point(ev);
+ previewSize(ev.target!==editorCanvas)
+}
+$('editor').addEventListener('wheel',ev=>{
+ if(!ed)return;
+ if((ev.ctrlKey||ev.metaKey)&&isBrush(ed.tool)){
+  ev.preventDefault();ev.stopPropagation();adjustBrush(ev);return
+ }
+ if(ev.target!==editorCanvas)return;
+ ev.preventDefault();
+ if(ed.active||!ev.deltaY)return;
+ const p=point(ev);ed.cursor=p;clearBrushPreview();
+ zoomEd(ev.deltaY<0?1.2:1/1.2,p.x,p.y)
+},{passive:false,capture:true});
+
+// Los límites de recorte se guardan en la foto original, incluso con zoom.
+// El extremo derecho e inferior es exclusivo. Los tiradores se dibujan en
+// píxeles de pantalla para ofrecer el mismo blanco a cualquier aumento.
+function cornerGrip(g,x,y,active=false){
+ g.save();g.translate(x,y);
+ const r=active?7:6;
+ g.shadowColor='#0b1b20aa';g.shadowBlur=3;g.shadowOffsetY=1;
+ g.fillStyle=active?'#f4a869':'#fff';g.strokeStyle='#0c514d';g.lineWidth=1.5;
+ g.beginPath();g.roundRect(-r,-r,r*2,r*2,2.5);g.fill();
+ g.shadowBlur=0;g.shadowColor='transparent';g.stroke();
+ g.fillStyle='#0c514d';g.fillRect(-2,-2,4,4);g.restore()
+}
+function photoBox(e){return e.tempCrop||e.crop||[0,0,e.it.w,e.it.h]}
+function cropPoints(e){
+ const [x,y,w,h]=photoBox(e);
+ const l=e.tx+x*e.z,t=e.ty+y*e.z,r=l+w*e.z,b=t+h*e.z;
+ return [['nw',l,t],['ne',r,t],['se',r,b],['sw',l,b]]
+}
+function photoHit(e,p,touch=false){
+ if(!p||$('checkBg').value==='orig')return 'new';
+ const pts=cropPoints(e);
+ let nearest='',distance=touch?23:13;
+ for(const [name,x,y] of pts){
+  const d=Math.hypot(p.x-x,p.y-y);
+  if(d<distance){distance=d;nearest=name}
+ }
+ if(nearest)return nearest;
+ if(e.crop&&p.x>pts[0][1]&&p.x<pts[2][1]&&p.y>pts[0][2]&&p.y<pts[2][2])return 'move';
+ return 'new'
+}
+function updateEditorCursor(){
+ const e=ed;if(!e)return;
+ let cursor='crosshair';
+ if(e.active?.t==='pan')cursor='grabbing';
+ else if(e.space||e.tool==='pan')cursor='grab';
+ else if(e.tool==='crop'){
+  const which=e.active?.handle||photoHit(e,e.cursor);
+  cursor=which==='move'?(e.active?'grabbing':'move'):which==='new'?'crosshair':which==='nw'||which==='se'?'nwse-resize':'nesw-resize'
+ }
+ if(editorCanvas.style.cursor!==cursor)editorCanvas.style.cursor=cursor
+}
+function drawPhotoCrop(g,e,crop,visible){
+ const [,,cw,ch]=photoBox(e),ppm=metrics(e);
+ msg('edCropPx',nice(cw,0)+' × '+nice(ch,0)+' px');
+ msg('edCropCm',ppm?nice(cw/ppm,2)+' × '+nice(ch/ppm,2)+' cm en la foto':'');
+ if(!visible)return;
+ const points=cropPoints(e),[,l,t]=points[0],w=cw*e.z,h=ch*e.z;
+ g.save();g.strokeStyle='#112b29c9';g.lineWidth=3;g.strokeRect(l,t,w,h);
+ g.strokeStyle='#fff';g.lineWidth=1.25;g.strokeRect(l,t,w,h);
+ if((crop||e.active?.t==='crop')&&w>55&&h>55){
+  g.beginPath();
+  for(const k of [1/3,2/3]){
+   g.moveTo(l+k*w,t);g.lineTo(l+k*w,t+h);g.moveTo(l,t+k*h);g.lineTo(l+w,t+k*h)
+  }
+  g.strokeStyle='#122c2a44';g.lineWidth=1.6;g.stroke();g.strokeStyle='#ffffff9c';g.lineWidth=.8;g.stroke()
+ }
+ for(const [name,x,y] of points)cornerGrip(g,x,y,e.active?.handle===name);
+ g.restore()
+}
+function dragPhotoCrop(e,a,p){
+ const W=e.it.w,H=e.it.h;
+ if(a.handle==='new'){
+  e.tempCrop=rect(a.q,integer(coords(p)));return
+ }
+ const dx=Math.round((p.x-a.p.x)/e.z),dy=Math.round((p.y-a.p.y)/e.z);
+ const [x,y,w,h]=a.origin;
+ if(a.handle==='move'){
+  e.tempCrop=[clamp(x+dx,0,W-w),clamp(y+dy,0,H-h),w,h];return
+ }
+ let l=x,t=y,r=x+w,b=y+h;
+ const minW=Math.min(w,3),minH=Math.min(h,3);
+ if(a.handle.includes('w'))l=clamp(x+dx,0,r-minW);
+ else r=clamp(x+w+dx,l+minW,W);
+ if(a.handle.includes('n'))t=clamp(y+dy,0,b-minH);
+ else b=clamp(y+h+dy,t+minH,H);
+ e.tempCrop=[l,t,r-l,b-t]
+}
 function point(ev){
  const r=editorCanvas.getBoundingClientRect();return {x:ev.clientX-r.left,y:ev.clientY-r.top}
 }
@@ -2234,21 +2435,21 @@ function coords(p){
 }
 function integer(p){return {x:Math.floor(p.x),y:Math.floor(p.y)}}
 function rect(a,b){return [Math.min(a.x,b.x),Math.min(a.y,b.y),1+Math.abs(a.x-b.x),1+Math.abs(a.y-b.y)]}
-editorCanvas.onwheel=ev=>{ev.preventDefault();const p=point(ev);zoomEd(ev.deltaY<0?1.2:1/1.2,p.x,p.y)};
 editorCanvas.onpointerdown=ev=>{
  if(!ed||ed.active||ev.button===2)return;
  updateTolerance();
  const e=ed,t=ev.button===1||e.space?'pan':e.tool,p=point(ev),s=coords(p),q=integer(s);
- if(t!=='pan'&&(p.x<e.tx||p.y<e.ty||p.x>=e.tx+e.it.w*e.z||p.y>=e.ty+e.it.h*e.z))return;
+ const handle=t==='crop'?photoHit(e,p,ev.pointerType==='touch'):'new';
+ if(t!=='pan'&&handle==='new'&&(p.x<e.tx||p.y<e.ty||p.x>=e.tx+e.it.w*e.z||p.y>=e.ty+e.it.h*e.z))return;
  if($('checkBg').value==='orig'&&t!=='pan'){$('checkBg').value='grid';drawEd();msg('edHint','Vista de edición activa. Repetí el clic para editar.');return}
  editorCanvas.setPointerCapture(ev.pointerId);
- e.cursor=p;
+ clearBrushPreview();e.cursor=p;e.pointer=ev.pointerId;
  if(t==='pan')e.active={t,p};
  if(t==='scale'){
   if(e.marks.length===2)e.marks=[];
   e.marks.push(s);msg('edHint',e.marks.length===2?'Indicá la medida y pulsá Fijar calibración.':'Marcá el segundo punto.')
  }
- if(t==='crop')e.active={t,q};
+ if(t==='crop')e.active={t,q,p,handle,origin:[...photoBox(e)]};
  if(t==='fill'){
   if(!e.m.buf[(q.y*e.it.w+q.x)*4+3]){msg('edHint','Ese píxel ya es transparente.');return}
   commit();const op={tool:t,...q,tol:Number($('tol').value)};
@@ -2261,23 +2462,41 @@ editorCanvas.onpointerdown=ev=>{
  syncEd()
 };
 editorCanvas.onpointermove=ev=>{
- if(!ed)return;const e=ed,p=point(ev),q=integer(coords(p)),a=e.active;e.cursor=p;
+ if(!ed||ed.active&&ev.pointerId!==ed.pointer)return;
+ const e=ed,p=point(ev),q=integer(coords(p)),a=e.active;e.cursor=p;
+ if(e.sidePreview)clearBrushPreview();
  msg('edCursor',q.x+' , '+q.y+' px');
  if(a?.t==='pan'){e.tx+=p.x-a.p.x;e.ty+=p.y-a.p.y;a.p=p}
- if(a?.t==='crop')e.tempCrop=rect(a.q,q);
- if(a?.op){const last=a.op.points.at(-1);if(last.x!==q.x||last.y!==q.y){e.m.stroke(a.op,last,q);a.op.points.push(q)}}
- if(a||e.tool==='erase'||e.tool==='restore')drawEd()
+ if(a?.t==='crop')dragPhotoCrop(e,a,p);
+ if(a?.op){
+  const last=a.op.points.at(-1);
+  if(last.x!==q.x||last.y!==q.y){
+   // Cambiar el grosor durante un trazo solo modifica su próximo tramo.
+   const size=Number($('brush').value);
+   if(a.op.size!==size){a.op={tool:a.t,size,points:[last]};e.ops.push(a.op)}
+   e.m.stroke(a.op,last,q);a.op.points.push(q)
+  }
+ }
+ if(a)drawEd();else if(isBrush(e.tool))positionBrush();else if(e.tool==='crop')updateEditorCursor()
 };
-editorCanvas.onpointerup=editorCanvas.onpointercancel=()=>{
- if(!ed)return;
- if(ed.tempCrop){if(ed.tempCrop[2]>2&&ed.tempCrop[3]>2){commit();ed.crop=ed.tempCrop}ed.tempCrop=null}
- ed.active=null;syncEd()
+editorCanvas.onpointerup=editorCanvas.onpointercancel=editorCanvas.onlostpointercapture=ev=>{
+ if(!ed||ed.pointer!==ev.pointerId)return;
+ const e=ed,a=e.active;
+ if(a?.t==='crop'&&ev.type==='pointerup'){
+  const p=point(ev);e.cursor=p;dragPhotoCrop(e,a,p);
+  const box=e.tempCrop;
+  if(box[2]>2&&box[3]>2&&box.some((v,i)=>v!==a.origin[i])){
+   commit();e.crop=box[0]===0&&box[1]===0&&box[2]===e.it.w&&box[3]===e.it.h?null:box;
+   msg('edHint','Recorte actualizado · Ctrl + Z para deshacer')
+  }
+ }
+ e.tempCrop=null;e.active=null;e.pointer=null;syncEd()
 };
-editorCanvas.onpointerleave=()=>{if(ed){ed.cursor=null;msg('edCursor','');drawEd()}};
+editorCanvas.onpointerleave=()=>{if(ed){ed.cursor=null;msg('edCursor','');positionBrush();updateEditorCursor()}};
 new ResizeObserver(()=>{if(ed&&$('editor').open)fitEd()}).observe($('edViewer'));
 function closeEd(){
  if(!ed)return;
- clearTimeout(tolTimer);ed.src.width=0;ed.m.view.width=0;ed=null;editorCanvas.width=1;$('editor').close()
+ clearTimeout(tolTimer);clearBrushPreview();ed.src.width=0;ed.m.view.width=0;ed=null;editorCanvas.width=1;$('editor').close()
 }
 $('editor').oncancel=e=>{e.preventDefault();closeEd()};$('cancelEd').onclick=closeEd;
 $('cutPng').onclick=()=>work('Preparando el recorte…',async()=>{
@@ -2311,9 +2530,9 @@ function saveProject(){
  if(json.length>48*1024*1024){alert('El registro de trazos es demasiado extenso para un proyecto. Dividí la lámina.');return}
  length.setUint32(0,json.length,true);
  const doc=new Blob([magic,length,json,...items.map(t=>t.blob)],{type:'application/octet-stream'});
- saveAs(doc,fileName()+'-v03.lamina');dirty(false);toast('Descarga del proyecto iniciada · '+nice(doc.size/1048576,1)+' MB')
+ saveAs(doc,fileName()+'-v04.lamina');dirty(false);toast('Descarga del proyecto iniciada · '+nice(doc.size/1048576,1)+' MB')
 }
-function must(ok){if(!ok)throw Error('El archivo está dañado o no corresponde a un proyecto LÁMINA 0.1, 0.2 o 0.3.')}
+function must(ok){if(!ok)throw Error('El archivo está dañado o no corresponde a un proyecto LÁMINA 0.1 a 0.4.')}
 function checkItem(t){
  const {w,h,ops,crop,cal}=t;const ii=Number.isInteger;
  must(ii(w)&&ii(h)&&w>0&&h>0&&w<=16000&&h<=16000&&w*h<=areaLimit);
@@ -2525,8 +2744,8 @@ window.addEventListener('keydown',e=>{
  const k=e.key.toLowerCase(),input=['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName);
  if(working)return;
  if(ed){
-  if(!input&&e.code==='Space'){e.preventDefault();ed.space=true;editorCanvas.style.cursor='grab'}
-  if(!input&&(e.ctrlKey||e.metaKey)&&['z','y'].includes(k)){e.preventDefault();backEd(k==='y'||e.shiftKey)}
+  if((!input||e.target===$('brush'))&&e.code==='Space'){e.preventDefault();ed.space=true;updateEditorCursor();positionBrush()}
+  if((!input||e.target===$('brush'))&&(e.ctrlKey||e.metaKey)&&['z','y'].includes(k)){e.preventDefault();backEd(k==='y'||e.shiftKey)}
   return
  }
  if(document.querySelector('dialog[open]'))return;
@@ -2535,7 +2754,7 @@ window.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&k==='s'){e.preventDefault();saveProject()}
  if(!input&&k==='enter'&&e.target.classList.contains('item')){e.preventDefault();openEdit(Array.from($('list').children).indexOf(e.target))}
 });
-function stopSpace(){if(ed){ed.space=false;editorCanvas.style.cursor=ed.tool==='pan'?'grab':'crosshair'}}
+function stopSpace(){if(ed){ed.space=false;updateEditorCursor();positionBrush()}}
 window.onkeyup=e=>{if(e.code==='Space')stopSpace()};window.onblur=stopSpace;
 window.onbeforeunload=e=>{if(changed||ed?.history.length){e.preventDefault();e.returnValue=true}};
 
