@@ -1,9 +1,11 @@
-﻿LÁMINA 0.7   /   LATDAA
+﻿TESELA 0.7   /   LATDAA
 Figuras científicas y catálogo de revistas
+Antes se llamaba Lámina. Abre sus proyectos .lamina y sus respaldos de revistas.
 
 CÓMO EMPEZAR
-Abrí Lamina-0.7.html con Chrome o Edge. El editor funciona sin conexión
-y no envía tus imágenes. Los enlaces a las normas se abren si tenés internet.
+Abrí index.html con Chrome o Edge, o entrá a emilios81.github.io/tesela.
+El editor funciona sin conexión y no envía tus imágenes. Los enlaces a las
+normas se abren si tenés internet.
 
 Si ya tenés una composición abierta en una versión anterior, usá Guardar en esa
 ventana y después Abrir en 0.7. Seleccioná el archivo .lamina descargado.
@@ -12,7 +14,7 @@ y las escalas al cargar un trabajo de 0.1. Para traer todas tus revistas
 personales, elegí Revistas > Respaldar en la versión anterior y después
 Revistas > Importar en 0.7. Los perfiles incluidos ya vienen en el programa.
 
-Guardar descarga un proyecto con sufijo -v07.lamina para abrir en 0.7.
+Guardar descarga un proyecto con sufijo -v07.tesela para abrir en 0.7.
 No hay guardado automático. El proyecto contiene los originales completos,
 sus posibles metadatos y la ficha activa. Para compartir solo el resultado,
 usá Exportar. Tus fichas y favoritas se guardan por navegador, usuario y

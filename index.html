@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>LÁMINA 0.7 · LATDAA</title>
+<title>TESELA 0.7 · LATDAA</title>
 <style>
 :root{--ink:#1e3435;--dim:#526867;--rule:#dce3e0;--wash:#f4f6f4;--pine:#145d56;--deep:#123a39;--pale:#e4f2ef;--rust:#b04c2a;--paper:white;--shadow:0 4px 16px #132f3115}
 *{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}body,button,input,select,textarea{font-family:"Segoe UI",system-ui,sans-serif}
@@ -242,7 +242,7 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
 </head>
 <body>
 <header>
- <div class="brand"><svg viewBox="0 0 42 44" fill="none" aria-hidden="true"><path d="m3 30 18 10 18-10M3 22l18 10 18-10" stroke="#99c8be" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 14 21 3l19 11-19 11Z" fill="#f0c696"/><path d="m11 14 10-6 10 6-10 6Z" fill="#a94e30"/></svg><div><strong>LÁMINA</strong><span>LATDAA</span></div></div>
+ <div class="brand"><svg viewBox="0 0 42 44" fill="none" aria-hidden="true"><path d="m3 30 18 10 18-10M3 22l18 10 18-10" stroke="#99c8be" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 14 21 3l19 11-19 11Z" fill="#f0c696"/><path d="m11 14 10-6 10 6-10 6Z" fill="#a94e30"/></svg><div><strong>TESELA</strong><span>LATDAA</span></div></div>
  <div class="doc row"><input id="title" aria-label="Nombre del proyecto" maxlength="100" value="Nueva lámina" title="Cambiar el nombre del proyecto"><span id="dirty" hidden title="Cambios sin guardar">●</span></div>
  <div class="row">
  <button id="new" title="Nuevo proyecto" data-icon="new"><span>Nuevo</span></button>
@@ -442,7 +442,7 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
 
 </div>
 <input type="file" id="files" multiple accept="image/jpeg,image/png,image/webp" hidden>
-<input type="file" id="project" accept=".lamina" hidden>
+<input type="file" id="project" accept=".tesela,.lamina" hidden>
 <div id="drop" hidden>Soltá las fotos para agregarlas</div>
 <div id="toast" role="status" hidden></div>
 <dialog id="busy"><div class="spin"></div><span id="busyText"></span></dialog>
@@ -581,7 +581,7 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
  <p class="help">Para seguir editando, guardá también el proyecto con el botón Guardar.</p></div>
  <div class="dFoot"><button data-close>Cancelar</button><button id="download" class="primary" data-icon="download">Descargar figura</button></div>
 </dialog>
-<dialog id="guide"><div class="dHead"><h2>Guía rápida · LÁMINA 0.7</h2><button data-close data-icon="x" class="flat" title="Cerrar"></button></div>
+<dialog id="guide"><div class="dHead"><h2>Guía rápida · TESELA 0.7</h2><button data-close data-icon="x" class="flat" title="Cerrar"></button></div>
  <div class="dBody stack"><ol>
  <li><b>Agregá fotos.</b> Usá JPG, PNG o WebP. El ejemplo inicial contiene ilustraciones simuladas y se reemplaza en la primera importación.</li>
  <li><b>Calibrá.</b> Abrí una pieza con doble clic. Marcá los dos extremos de una distancia conocida en el mismo plano que el objeto, indicá la medida y pulsá Fijar calibración. Si replicás la calibración, verificá la misma escala en píxeles por cm en todas las fotos.</li>
@@ -593,7 +593,7 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
  <li><b>Ubicá los rótulos.</b> Arrastrá las letras, números, textos o escalas. X e Y indican la posición de su centro desde la esquina superior izquierda. Ajustar a 1 mm acerca ese centro a una intersección. Mantené Alt para moverlo libremente. En Diseño también podés desplegar Alineación automática.</li>
  <li><b>Ubicá las escalas.</b> En Escalas, combiná una posición horizontal y otra vertical. La escala común se alinea con el encuadre final. En Individual podés mover todas las barras o solo la de la foto elegida. Arrastrar una barra la vuelve a dejar en posición libre.</li>
  <li><b>Recortá el conjunto.</b> En Recortar conjunto elegí Libre o una proporción fija de ancho por alto. Invertir intercambia ancho y alto. Ajustá los bordes y mové el marco desde adentro. Hoja entera vuelve al modo libre. Confirmá con Aplicar recorte. Quitar recorte recupera toda la hoja.</li>
- <li><b>Revistas.</b> Abrí Explorar catálogo para buscar, revisar y aplicar una revista. Con Agregar revista podés pegar normas, corregir los datos y elegir Solo guardar. Las estrellas marcan favoritas. Al seleccionarlo se ajustan tamaño, resolución, formato y rótulos reconocidos. Revisá las advertencias. Respaldá las revistas antes de cambiar de navegador o mover la aplicación.</li><li><b>Guardá y exportá.</b> El proyecto .lamina incluye las fotos originales y los ajustes. Guardalo antes de cerrar. La salida JPG, PNG o TIFF usa los píxeles disponibles de cada foto y marca la resolución elegida.</li>
+ <li><b>Revistas.</b> Abrí Explorar catálogo para buscar, revisar y aplicar una revista. Con Agregar revista podés pegar normas, corregir los datos y elegir Solo guardar. Las estrellas marcan favoritas. Al seleccionarlo se ajustan tamaño, resolución, formato y rótulos reconocidos. Revisá las advertencias. Respaldá las revistas antes de cambiar de navegador o mover la aplicación.</li><li><b>Guardá y exportá.</b> El proyecto .tesela incluye las fotos originales y los ajustes. Guardalo antes de cerrar. La salida JPG, PNG o TIFF usa los píxeles disponibles de cada foto y marca la resolución elegida.</li>
  </ol><p class="help">La calibración no corrige perspectiva, profundidad ni distorsión óptica. La imagen final usa color sRGB de navegador. Verificá la figura antes de publicar.</p>
  </div><div class="dFoot"><button data-close class="primary">Entendido</button></div>
 </dialog>
@@ -644,7 +644,7 @@ function busyNote(t){msg('busyText',t)}
 async function work(label,fn){
  if(working)return;
  working=true;busyNote(label);$('busy').showModal();
- try{await waitPaint();await fn()}catch(e){console.error(e);alert('LÁMINA · '+e.message)}
+ try{await waitPaint();await fn()}catch(e){console.error(e);alert('TESELA · '+e.message)}
  finally{$('busy').close();working=false}
 }
 $('busy').oncancel=e=>e.preventDefault();
@@ -2278,7 +2278,7 @@ $('delJournal').onclick=()=>{
 $('pickJournal').onchange=e=>setJournal(listProfiles().find(p=>p.name===e.target.value)||null);
 $('applyJournal').onclick=()=>setJournal(art.journal);
 $('profileFoot').onclick=()=>setPane('journals');
-$('backProfiles').onclick=()=>saveAs(new Blob([JSON.stringify(packProfiles(),null,2)],{type:'application/json'}),'Lamina-revistas.json');
+$('backProfiles').onclick=()=>saveAs(new Blob([JSON.stringify(packProfiles(),null,2)],{type:'application/json'}),'Tesela-revistas.json');
 $('readProfiles').onclick=()=>$('profileFile').click();
 $('profileFile').onchange=async e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -2286,7 +2286,7 @@ $('profileFile').onchange=async e=>{
   if(f.size>10000000)throw Error();
   const n=importData(JSON.parse(await f.text()));
   persist();fillProfiles();updateJournal();toast('Perfiles agregados: '+n+'. Se conservaron los existentes.')
- }catch{alert('Elegí un respaldo de revistas de LÁMINA 0.2 a 0.7 en formato JSON.')}
+ }catch{alert('Elegí un respaldo de revistas de Tesela o de Lámina 0.2 a 0.7, en formato JSON.')}
 };
 
 // Detecta solo las condiciones presentes en el fragmento. Los valores en conflicto se revisan.
@@ -2554,7 +2554,7 @@ const isFile=e=>e.dataTransfer.types.includes('Files');
 window.ondragover=e=>{if(isFile(e)){e.preventDefault();if(!document.querySelector('dialog[open]'))hide('drop',false)}};
 window.ondragleave=e=>{if(!e.relatedTarget)hide('drop')};
 window.ondrop=e=>{hide('drop');if(!isFile(e))return;e.preventDefault();if(cropDraft)return;if(document.querySelector('dialog[open]'))return;
- const files=e.dataTransfer.files;if(files.length===1&&files[0].name.toLowerCase().endsWith('.lamina'))openProject(files[0]);else importPhotos(files)
+ const files=e.dataTransfer.files;if(files.length===1&&/\.(tesela|lamina)$/.test(files[0].name.toLowerCase()))openProject(files[0]);else importPhotos(files)
 };
 
 // Editor no destructivo. Coordenadas de trabajo en píxeles de la fuente sin girar.
@@ -2963,7 +2963,7 @@ $('applyEd').onclick=()=>{
  }catch(error){alert(error.message)}
 };
 
-// Formato .lamina v3, admite v1 y v2. Cabecera, JSON de ajustes y archivos originales concatenados.
+// Formato .tesela (antes .lamina) v3, admite v1 y v2. Cabecera, JSON de ajustes y archivos originales concatenados.
 const magic='LAMINA03';
 function saveProject(){
  if(!items.length||cropDraft)return;
@@ -2974,9 +2974,9 @@ function saveProject(){
  if(json.length>48*1024*1024){alert('El registro de trazos es demasiado extenso para un proyecto. Dividí la lámina.');return}
  length.setUint32(0,json.length,true);
  const doc=new Blob([magic,length,json,...items.map(t=>t.blob)],{type:'application/octet-stream'});
- saveAs(doc,fileName()+'-v07.lamina');dirty(false);toast('Descarga del proyecto iniciada · '+nice(doc.size/1048576,1)+' MB')
+ saveAs(doc,fileName()+'-v07.tesela');dirty(false);toast('Descarga del proyecto iniciada · '+nice(doc.size/1048576,1)+' MB')
 }
-function must(ok){if(!ok)throw Error('El archivo está dañado o no corresponde a un proyecto LÁMINA 0.1 a 0.7.')}
+function must(ok){if(!ok)throw Error('El archivo está dañado o no corresponde a un proyecto de Tesela ni de Lámina 0.1 a 0.7.')}
 function checkItem(t){
  const {w,h,ops,crop,cal}=t;const ii=Number.isInteger;
  must(ii(w)&&ii(h)&&w>0&&h>0&&w<=16000&&h<=16000&&w*h<=areaLimit);
@@ -3014,7 +3014,7 @@ function openProject(file){
    await prepare(it);must(it.w===t.w&&it.h===t.h);
    list.push(it);offset+=t.size
   }
-  must(file.size===offset);replace(list,config,doc.title,false,readArt(doc.art,config),['jpeg','tiff'].includes(doc.format)?doc.format:'png',clamp(+doc.figNo||1,1,9999),clamp(+doc.jpegQ||94,60,100));toast(doc.art?'Proyecto abierto':'Proyecto de LÁMINA 0.1 abierto · guardá una copia nueva')
+  must(file.size===offset);replace(list,config,doc.title,false,readArt(doc.art,config),['jpeg','tiff'].includes(doc.format)?doc.format:'png',clamp(+doc.figNo||1,1,9999),clamp(+doc.jpegQ||94,60,100));toast(doc.art?'Proyecto abierto':'Proyecto de Lámina 0.1 abierto · guardá una copia nueva')
  })
 }
 $('save').onclick=saveProject;$('open').onclick=()=>$('project').click();

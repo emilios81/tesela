@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-title: "Lámina: composición de figuras científicas en el navegador"
-message: "Si usás Lámina en una publicación, por favor citalo como se indica."
+title: "Tesela: composición de figuras científicas en el navegador"
+message: "Si usás Tesela en una publicación, por favor citalo como se indica."
 type: software
 authors:
   - family-names: "Villafañez"
     given-names: "Emilio A."
     affiliation: "LATDAA, Escuela de Arqueología, Universidad Nacional de Catamarca / CONICET / Fundación de Historia Natural Félix de Azara"
-repository-code: "https://github.com/emilios81/lamina"
-url: "https://emilios81.github.io/lamina/"
+repository-code: "https://github.com/emilios81/tesela"
+url: "https://emilios81.github.io/tesela/"
 abstract: >-
   Aplicación web para componer figuras científicas a partir de fotografías de
   piezas. Quita el fondo por selección de color conectado (sin IA generativa),

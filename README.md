@@ -1,4 +1,4 @@
-# Lámina
+# Tesela
 
 **Composición de figuras científicas en el navegador: fondo, escalas, rótulos y normas de las revistas.**
 
@@ -13,26 +13,28 @@
 
 Creado por **Dr. Emilio Villafañez** · Escuela de Arqueología (UNCA) · Fundación Azara · CONICET
 
-### ▶ [Abrir Lámina](https://emilios81.github.io/lamina/)
+### ▶ [Abrir Tesela](https://emilios81.github.io/tesela/)
 
 *Las imágenes no salen de tu computadora: el programa no tiene permiso para conectarse a ningún servidor.*
 
 ---
 
-## ¿Qué es Lámina?
+## ¿Qué es Tesela?
 
-Lámina arma las figuras de un artículo a partir de las fotos de las piezas: quita el fondo, calibra cada foto con una distancia conocida, ubica las piezas en una grilla con sus letras y barras de escala, y exporta la figura con el tamaño, la resolución y el formato que pide la revista.
+Una tesela es cada pieza de un mosaico: la figura de un artículo también se arma con piezas sueltas, cada una en su lugar y a su escala.
+
+Tesela arma las figuras de un artículo a partir de las fotos de las piezas: quita el fondo, calibra cada foto con una distancia conocida, ubica las piezas en una grilla con sus letras y barras de escala, y exporta la figura con el tamaño, la resolución y el formato que pide la revista.
 
 - **Fondo.** Selección por color conectado al píxel elegido, con tolerancia, vista de máscara roja y pinceles para borrar y recuperar. No usa IA generativa: no redibuja la pieza.
 - **Escalas.** Calibración con dos clics sobre una referencia. Escala común (las piezas conservan su tamaño relativo), individual (una barra por foto) o sin barra. Ocho estilos de barra y posición por filas o columnas.
 - **Armado.** Rótulos, textos libres, recorte de cada foto y de la figura completa con proporciones fijas, cuadrícula milimetrada y ajuste a 1 mm.
 - **Revistas.** Catálogo de 30 revistas de arqueología y antropología (35 perfiles) de Argentina, Bolivia, Brasil, Chile, Colombia, Costa Rica, Ecuador, México, Perú, Uruguay y *Latin American Antiquity*, cada una con el enlace a sus normas. Al aplicar una ficha se ajustan el tamaño de salida, la resolución y los avisos. Se pueden sumar revistas propias pegando sus normas.
 - **Exportación.** JPG, PNG o TIFF, aviso cuando los píxeles de una foto no alcanzan para el tamaño elegido, copia en escala de grises y epígrafe en DOCX o TXT.
-- **Proyecto.** Guardar descarga un archivo `.lamina` con las fotos originales, las máscaras, las calibraciones y el diseño, para seguir otro día o en otra computadora.
+- **Proyecto.** Guardar descarga un archivo `.tesela` con las fotos originales, las máscaras, las calibraciones y el diseño, para seguir otro día o en otra computadora.
 
 ## Uso
 
-**Opción A — online:** entrá a **[emilios81.github.io/lamina](https://emilios81.github.io/lamina/)**. No requiere instalación ni registro.
+**Opción A — online:** entrá a **[emilios81.github.io/tesela](https://emilios81.github.io/tesela/)**. No requiere instalación ni registro.
 
 **Opción B — sin conexión:** descargá [`index.html`](index.html) (o el repositorio completo: **Code → Download ZIP**) y abrilo con doble clic en Chrome o Edge. Es un único archivo con todo su código; funciona sin internet. Solo los enlaces a las normas de las revistas necesitan conexión.
 
@@ -50,7 +52,9 @@ La guía completa, paso a paso, está en [`GUIA.txt`](GUIA.txt).
 
 ## Versiones
 
-Cada versión está marcada en el historial (`v0.1` … `v0.7`); las anteriores se pueden descargar desde las [etiquetas](https://github.com/emilios81/lamina/tags).
+Cada versión está marcada en el historial (`v0.1` … `v0.7`); las anteriores se pueden descargar desde las [etiquetas](https://github.com/emilios81/tesela/tags).
+
+Antes se llamaba **Lámina** (versiones 0.1 a 0.7). Tesela abre sin cambios los proyectos `.lamina` y los respaldos de revistas de esas versiones.
 
 | Versión | Novedad principal |
 |---|---|
@@ -64,4 +68,4 @@ Cada versión está marcada en el historial (`v0.1` … `v0.7`); las anteriores 
 
 ## Licencia y cita
 
-Código bajo licencia [MIT](LICENSE). Si usás Lámina en una publicación, podés citarlo con los datos de [`CITATION.cff`](CITATION.cff) (GitHub ofrece el formato en el botón **Cite this repository**).
+Código bajo licencia [MIT](LICENSE). Si usás Tesela en una publicación, podés citarlo con los datos de [`CITATION.cff`](CITATION.cff) (GitHub ofrece el formato en el botón **Cite this repository**).
