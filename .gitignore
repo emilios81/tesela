@@ -9,6 +9,7 @@ LEEME.txt
 *.lamina
 *.tesela
 *-grises.*
+*-greyscale.*
 
 # Herramientas locales
 .claude/

@@ -1,0 +1,360 @@
+﻿TESELA 0.7   /   LATDAA
+Scientific figures and journal catalogue
+Formerly called Lámina. It opens Lámina's .lamina projects and journal backups.
+
+GETTING STARTED
+Open index.html in Chrome or Edge, or go to emilios81.github.io/tesela.
+The interface is in Spanish and English: use the ES / EN button in the
+header. On the first visit it follows the browser language.
+The editor works offline and does not send your images anywhere. Links to
+journal guidelines open only if you are online.
+
+If you have a composition open in an earlier version, use Save in that
+window and then Open in 0.7. Select the downloaded .lamina file.
+Photos, masks and calibrations are kept. Check the labels and scale bars
+when you load work from 0.1. To bring over all your own journals, choose
+Journals > Back up in the earlier version and then Journals > Import in 0.7.
+The included profiles already come with the program.
+
+Save downloads a project with the suffix -v07.tesela, to open in 0.7.
+There is no autosave. The project contains the full originals, any
+metadata they carry and the active profile. To share only the result,
+use Export. Your profiles and favourites are stored per browser, user and
+location of the HTML file. They are not synchronised between computers.
+
+ERASE AND RESTORE BRUSHES
+1. In Edit and calibrate, choose Erase or Restore. The circle next to the
+   slider compares sizes. When you move the control, another circle
+   appears beside the image with the diameter at the current zoom.
+2. With the pointer over the photo, hold Ctrl and turn the wheel up to
+   enlarge the brush or down to shrink it. The diameter goes from 1 to
+   300 pixels of the original photo. Small sizes have finer steps.
+   The wheel alone changes the zoom. Space and drag moves the photo.
+3. You can change the size in the middle of a stroke. Ctrl+Z undoes the
+   whole stroke. With Restore you can paint back what you erased by mistake.
+
+CROPPING A PHOTO
+1. In Edit and calibrate choose Crop. You will see four corners and a
+   handle in the middle of each side. If the frame is very small, zoom
+   in with the wheel to see the handles.
+2. Drag a middle handle to adjust only that edge, or a corner to change
+   width and height together. The opposite corner stays fixed.
+   You can also draw a new rectangle on the photo.
+3. Once the crop is drawn, drag from inside to move the frame. Start
+   outside to draw another one, or use Remove crop. If a corner ends up
+   off screen, press Fit to see it again.
+4. The panel shows the frame size in pixels and, if you calibrated,
+   in centimetres. These are not the measurements of the piece. The PNG
+   and the figure leave out any fully transparent margin inside the frame.
+5. Ctrl+Z undoes the last change and Ctrl+Y redoes it. Press Apply to
+   figure to confirm. The calibration is kept even if the ruler is left
+   out. To crop several pieces together use Crop figure.
+
+CROP FIGURE
+1. Press Crop figure and choose a ratio. Free lets you change width and
+   height separately. Switching from a fixed ratio to Free keeps the
+   current frame so you can adjust it.
+2. Ratios are width by height. For example, 3:4 is portrait and 16:9 is
+   landscape. There are also 1:1, 2:3, 4:5 and 6:7. Swap turns 3:4 into
+   4:3, for example, without rotating the photos. 1:1 does not need it.
+3. With a fixed ratio, drag a corner to resize, or a middle handle to
+   adjust one side and centre the change on the other axis. Drag inside
+   to move the frame or outside to draw it again. The sizes in cm and
+   pixels update as you adjust it.
+4. Fit to content tries to include the pieces and annotations at the
+   chosen ratio. If they do not fit, it warns you and leaves the frame as
+   it was. Whole sheet brings back the full surface and selects Free.
+5. Apply crop confirms the framing. Cancel discards the change. Remove
+   crop takes you back to the original sheet. Save the project to keep the
+   frame and its ratio. The exported file uses whole multiples of the fixed
+   ratio, so it may differ by a few pixels from the calculation in
+   centimetres. Check the sizes if the journal sets strict limits.
+
+CHOOSING A JOURNAL
+1. Open Journals > Browse catalogue. Try UNC, UNR, SAA, PUCP or a
+   country. The filter shows your own journals or the starred ones.
+2. Select a title to read the summary and the source. If there are
+   variants, choose the one that applies. You can star the variant.
+3. Apply to my figure sets the output format, the resolution and the other
+   available conditions. It applies to the whole figure. Limits on figures
+   per article refer to the manuscript, not to the photos within a figure.
+   You keep that count when you prepare the submission.
+4. In Journals, check the warnings after any change. Adjust again repeats
+   the calculations. Undo the profile with Ctrl+Z. No profile removes the
+   journal checks and the overall scaling, but keeps the latest layout and
+   format settings.
+5. Read the guidelines when you submit. The profiles were prepared for
+   photographs and compositions of pieces, unless stated otherwise. Text,
+   maps, statistical charts, line drawings, supplements and permissions may
+   have specific requirements. The included profiles are a selection, not
+   a ranking. They are not updated automatically.
+
+ADDING ANOTHER JOURNAL
+1. In Journals, choose Add journal. You can also open the catalogue and
+   create a copy of a similar profile under another name.
+2. Enter the name and, if you like, the country and the link to the
+   source. Paste only the relevant figure guidelines. The URL is kept as a
+   reference; the program does not download its content. You can also
+   enter everything by hand.
+3. When you paste, a local interpretation is proposed. If you typed the
+   guidelines, press Interpret guidelines. This recalculates the profile's
+   fields. Check the alternatives, the width/height order, the exceptions
+   and which data refer to captions or to the article text. Common phrasing
+   in Spanish, Portuguese and English is recognised. An empty condition is
+   left open.
+4. A fixed size is set by repeating the value as minimum and maximum.
+   Open Pixel dimensions for digital limits. The first format is applied
+   by default, and the alternatives can be chosen when exporting.
+5. Save only stores the profile without touching the composition. Save
+   and apply also uses it on the current figure. When a guideline changes,
+   update your profile or create a copy under another name. The original
+   profiles stay available. If you change the name, a new profile is
+   created.
+6. Back up downloads a JSON file with your own profiles and favourites.
+   Import adds it on another computer or version without replacing
+   existing profiles. The project file keeps only its active profile. If
+   you receive a project with someone else's profile, open it and use Edit
+   profile to save it. Check the destination before opening profile links
+   that others share with you.
+
+CHECKS AND EXPORT
+The print size is scaled proportionally without distorting the content,
+creating new crops or changing the calibration. It tries to meet the
+minimums with the pixels actually available. If a height and width
+requirement needs another aspect ratio, check the sheet or Crop figure.
+Resolution is estimated from the source pixels. It does not measure focus
+or detect earlier enlargements. A file that declares 600 dpi does not mean
+that every photo provides that resolution.
+
+File size is measured when the file is created. JPG tries the highest
+quality allowed up to the chosen value, without automatically going below
+60%. PNG and TIFF keep their format. If the limit is exceeded you can
+download a copy for review. TIFF is written as uncompressed RGB, 8 bits per
+channel. A transparent background becomes white in JPG and TIFF.
+
+If the journal asks for colour and greyscale, download the colour version
+first. Go back to Export, tick the greyscale copy and download it. The
+suffix -greyscale is added. Tones are converted to grey in RGB. If a single
+channel, CMYK, a specific ICC profile or TIFF with other compression is
+required, check and complete that conversion in an image editor.
+
+Captions are checked by words or characters when there is a limit.
+The DOCX contains the generated text. Check its formatting, the credits,
+the translation, and whether a single list or a different length is
+required. The warnings tell you what to check. They are not an editorial
+certification.
+
+WORKING WITH TWO PHOTOS ALREADY PREPARED
+1. Open Scale bars and choose Shared if you want to keep the relative size
+   of the pieces. Calibrate both images individually beforehand.
+2. On the sheet, drag the pieces, letters and bars. Double-click an image
+   to review its mask. The shared scale bar does not change when you move
+   a piece. Avoid accidental overlaps.
+3. Press Crop figure, choose Free or a fixed ratio and adjust the edges of
+   the frame until both pieces and their annotations are included.
+4. Press Apply crop. The output box changes and the original images stay
+   untouched. To go back, use Remove crop or Ctrl+Z. Bars and letters left
+   on the edge are moved inside the frame. Check their placement, and the
+   caption if you left a piece out.
+5. Use Ctrl+Z and Ctrl+Y to undo and redo composition actions. Reset grid
+   returns photos, labels and bars to their starting position.
+
+LAYOUT
+In Layout you can set the sheet size, the columns, the spacing, the
+background, the typeface and the labels. Reordering the thumbnails updates
+the letters and the caption.
+
+MILLIMETRE GRID
+1. Press Grid next to the zoom, or the G key, to show or hide it. It stays
+   visible until you turn it off during the session. It is a visual aid.
+   The grid and rulers do not appear in the exported figure.
+2. The divisions are millimetres of the figure at its final print size.
+   Zero is at the top-left corner of the figure, including the crop. The
+   metric scale bar of the piece depends on its calibration and may differ
+   from the ruler of the figure.
+3. Every 5 and 10 mm are highlighted. If there is little room to show each
+   millimetre, the indicator shows the visible spacing. Press + to zoom in
+   and see the fine divisions. Set the contrast of the lines with
+   Intensity. On a black background, light lines are used.
+4. Drag letters, numbers, bars or texts. X and Y give the position of the
+   centre, measured from the left and top edges. To line up A and B by
+   hand, put their centres on the same horizontal line, with equal Y.
+5. Snap to 1 mm is optional. When it is on, the centre of each element you
+   drag moves to the nearest millimetre intersection. Hold Alt to move
+   freely. Photos can always be moved freely.
+6. The shared scale bar is still centred from Scale bars > Position >
+   Centre. Aligning labels by rows or columns is in Layout > Automatic
+   alignment, using the selected label as the reference. Reset under Manual
+   position puts the labels back without moving the photos. Use Ctrl+Z to
+   undo and Ctrl+Y to redo.
+
+Text adds a free annotation. Choose size, typeface, colour, bold, italic,
+alignment and background. Drag it and edit it again with a double-click.
+Captions are generated separately from the project name and the
+descriptions. The Caption button lets you copy the text or download DOCX
+and TXT.
+
+SCALE BARS
+Choose Segmented, Checkerboard, Numbered, Two-tone, Graduated, Solid line,
+Double line or End ticks. The length is the distance from end to end.
+The numbered style leaves out intermediate figures if they do not fit.
+Divisions affect the styles that show them. Choose mm, cm or automatic.
+The bar width follows the calibration and the chosen length. Changing the
+thickness changes the stroke. Double-clicking the bar opens Scale bars.
+
+Individual fits each image to its cell and gives each calibrated photo its
+own bar. No bar sizes each photo freely. Shared requires every photo to be
+calibrated. To calibrate, click two points on a known reference in the
+plane of the piece, then press Set calibration and Apply. Check the
+perspective, and do not copy calibrations if the shot changed.
+
+SCALE BAR POSITION
+1. In Scale bars > Position choose Left, Centre or Right. Combine it with
+   Top, Middle or Bottom if you also want to set the height. For example,
+   Right and Middle puts the bar in the middle of the right-hand side.
+2. In Shared the reference is the final framing, even after cropping. In
+   Individual choose All, or select a piece and press Only B, for example.
+   The sides follow the visible width of each piece. If the bar is longer,
+   the space of the cell is used. Top and Bottom use the limits of the
+   piece's panel, and Middle uses the centre of the photo.
+3. In Individual, with All, use Align by rows to match the height of the
+   bars. The selected one is the guide in its row; in the other rows the
+   first visible bar is used. The horizontal position is kept.
+4. The chosen position is saved in the project. Dragging a bar makes it
+   free again. Reset under Position restores the original placement of the
+   selected scale bars. None of these actions changes the calibration.
+5. Check the contrast and any overlaps with the pieces. If a bar overlaps
+   a label, text or another bar, Position warns you so you can fix it.
+
+PHOTOS AND BACKGROUNDS
+JPG, PNG and WebP. For RAW, develop a copy first. Each image takes one
+cell. With Background, click the outer area and adjust the tolerance.
+Check the edges with Red mask and use Erase and Restore. PNG cut-out
+downloads the single piece with transparency at source resolution. The
+sheet view uses thumbnails; the export uses the source files.
+Perspective is not corrected. The output is the browser's sRGB.
+
+Up to 80 images, 52 MP and 16,000 px per side per photo are accepted.
+Output up to 50 MP and 15,000 px per side, depending on available memory.
+The sample contains simulated illustrations with no archaeological
+attribution.
+
+CATALOGUE AND SOURCES   /   13 DECEMBER 2026
+30 journals and 35 profiles. Variants share their journal's source.
+Journal names are kept in their original language.
+
+ARGENTINA
+
+Arqueología · UBA
+https://revistascientificas.filo.uba.ar/index.php/Arqueologia/Directrices3
+
+Anales de Arqueología y Etnología
+https://revistas.uncu.edu.ar/ojs3/index.php/analarqueyetno/about/submissions
+
+Anuario de Arqueología
+https://revistaanuarioarqueologia.unr.edu.ar/index.php/AA/normas
+
+Comechingonia. Revista de Arqueología
+https://www.scielo.org.ar/revistas/come/einstruc.htm
+
+Cuadernos del INAPL
+https://revistas.inapl.gob.ar/index.php/cuadernos/Instrucciones
+
+Cuadernos del INAPL · Series Especiales
+https://revistas.inapl.gob.ar/index.php/series_especiales/about/submissions
+
+Fragmentos del Pasado / do Passado
+https://plarci.org/index.php/fragmentos/about/submissions
+
+Intersecciones en Antropología
+https://interseccionesantro.soc.unicen.edu.ar/intersecciones/about/submissions
+
+Mundo de Antes
+https://publicaciones.csnat.unt.edu.ar/index.php/mundodeantes/about/submissions
+
+Práctica Arqueológica
+https://plarci.org/index.php/practica-arqueologica/about/submissions
+
+Relaciones de la Sociedad Argentina de Antropología
+https://revistas.unlp.edu.ar/relaciones/about/submissions
+
+Revista Argentina de Antropología Biológica
+https://revistas.unlp.edu.ar/raab/about/submissions
+
+Revista del Museo de Antropología
+https://portal.amelica.org/ameli/static/media/normas/norcol169.html
+
+Revista del Museo de La Plata
+First submission  /  Final version
+https://publicaciones.fcnym.unlp.edu.ar/rmlp/about/submissions
+
+BOLIVIA
+
+Boletín de la Sociedad de Arqueología de La Paz
+https://arqueobolivia.org/normas/
+
+BRAZIL
+
+Revista de Arqueologia · SAB
+https://revista.sabnet.org/ojs/index.php/sab/about/submissions
+
+Revista do Museu de Arqueologia e Etnologia
+One column  /  Two columns  /  Horizontal
+https://revistas.usp.br/revmae/pt_BR/about/submissions
+
+CHILE
+
+Boletín del Museo Chileno de Arte Precolombino
+https://boletinmuseoprecolombino.cl/formalidades-de-la-presentacion/
+
+Chungara. Revista de Antropología Chilena
+https://chungara.cl/ojs/prod/index.php/chungara/about/submissions
+
+Estudios Atacameños
+https://scielo.cl/revistas/eatacam/einstruc.htm
+
+COLOMBIA
+
+Antípoda. Revista de Antropología y Arqueología
+Accepted article  /  Selected visual article
+https://revistas.uniandes.edu.co/index.php/antipoda/editorial-policy
+
+Maguaré
+https://revistas.unal.edu.co/index.php/maguare/about/submissions
+
+Revista Colombiana de Antropología
+https://revistas.icanh.gov.co/index.php/rca/libraryFiles/downloadPublic/112#page=9
+
+COSTA RICA
+
+Cuadernos de Antropología · UCR
+9 cm  /  18 cm
+https://revistas.ucr.ac.cr/index.php/rantropologia/about/submissions
+
+ECUADOR
+
+STRATA. Revista Ecuatoriana de Arqueología y Paleontología
+https://revistas.patrimoniocultural.gob.ec/ojs/index.php/Strata/about/submissions
+
+MEXICO
+
+Arqueología · INAH
+https://www.revistas.inah.gob.mx/index.php/arqueologia/about/submissions
+
+Estudios de Cultura Maya
+https://www.revistas-filologicas.unam.mx/estudios-cultura-maya/index.php/ecm/about/submissions
+
+PERU
+
+Boletín de Arqueología PUCP
+https://revistas.pucp.edu.pe/index.php/boletindearqueologia/normas_autores
+
+URUGUAY
+
+Trama · AUAS
+https://www.auas.org.uy/trama/index.php/Trama/about/submissions
+
+INTERNATIONAL
+
+Latin American Antiquity
+https://documents.saa.org/container/docs/default-source/doc-publications/style-guide/saa-style-guide_english_updated_2021_final08023c15928949dabd02faafb269fb1c.pdf#page=31

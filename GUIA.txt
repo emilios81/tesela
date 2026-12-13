@@ -4,6 +4,8 @@ Antes se llamaba Lámina. Abre sus proyectos .lamina y sus respaldos de revistas
 
 CÓMO EMPEZAR
 Abrí index.html con Chrome o Edge, o entrá a emilios81.github.io/tesela.
+La interfaz está en español e inglés: usá el botón ES / EN de la cabecera.
+La primera vez sigue el idioma del navegador. La guía en inglés es GUIDE.txt.
 El editor funciona sin conexión y no envía tus imágenes. Los enlaces a las
 normas se abren si tenés internet.
 

@@ -238,6 +238,7 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
 @media(max-width:1000px){#editor .dFoot{padding:10px;gap:6px}#edHint{flex:1;min-width:110px}}
 @media(max-width:520px){#editor .dHead{padding:9px}#editor .dFoot button{font-size:12px;padding:0 7px}#cutPng .icon{display:none}#edCursor{display:none}}
 #labCredit{flex-shrink:0;margin-top:auto;padding:12px 14px 13px;border-top:1px solid var(--rule);display:grid;gap:7px;background:#fff}#labCredit a{display:block;width:min(158px,100%);line-height:0}#labCredit img{width:100%;height:auto}#labCredit p{font-size:10.5px;line-height:1.4;color:var(--dim)}#labCredit strong{display:block;font-weight:600;color:var(--ink)}#labCredit span{white-space:nowrap}@media(max-width:1000px){#labCredit{padding:9px 10px}}
+#langBtn{display:inline-flex;align-items:center;height:26px;padding:0 2px;margin-right:6px;border:1px solid #ffffff38;border-radius:999px;font:600 10.5px/1 inherit;letter-spacing:.05em}#langBtn:hover:not(:disabled){background:#ffffff12}header #langBtn span{display:inline-block;padding:4px 6px;border-radius:999px;color:#effaf8a6}header #langBtn span.on{background:#effaf8;color:var(--deep)}
 </style>
 </head>
 <body>
@@ -248,6 +249,7 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
  <button id="new" title="Nuevo proyecto" data-icon="new"><span>Nuevo</span></button>
  <button id="open" title="Abrir proyecto" data-icon="folder"><span>Abrir</span></button>
  <button id="save" title="Guardar proyecto (Ctrl+S)" data-icon="save"><span>Guardar</span></button>
+ <button id="langBtn" title="Idioma · Language" aria-label="Idioma · Language"><span id="lgEs">ES</span><span id="lgEn">EN</span></button>
  <button id="help" title="Guía rápida" data-icon="help"></button>
  <button id="export" class="export" data-icon="download">Exportar</button></div>
 </header>
@@ -599,6 +601,425 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
 </dialog>
 <script>
 'use strict';
+const EN={
+// Encabezado, imágenes y créditos
+"Nuevo":"New","Abrir":"Open","Guardar":"Save","Exportar":"Export","Imágenes":"Images","Ejemplo":"Sample",
+"Agregar fotos":"Add photos","Arrastrá tus JPG, PNG o WebP acá.":"Drag your JPG, PNG or WebP files here.",
+"Pieza":"Piece","Descripción para el epígrafe":"Description for the caption","Girar":"Rotate","Editar y calibrar":"Edit and calibrate",
+"Creado por Dr. Emilio Villafañez":"Created by Dr. Emilio Villafañez","Escuela de Arqueología (UNCA)":"School of Archaeology (UNCA)",
+"Nombre del proyecto":"Project name","Cambiar el nombre del proyecto":"Rename the project","Cambios sin guardar":"Unsaved changes",
+"Nuevo proyecto":"New project","Abrir proyecto":"Open project","Guardar proyecto (Ctrl+S)":"Save project (Ctrl+S)","Guía rápida":"Quick guide",
+"Orden de las imágenes":"Image order","Mover antes":"Move up","Mover después":"Move down","Quitar de la lámina":"Remove from figure",
+"Objeto y procedencia":"Object and provenance","Girar 90 grados":"Rotate 90 degrees",
+"LATDAA · Laboratorio de Tecnologías Digitales Aplicadas a la Arqueología":"LATDAA · Laboratory of Digital Technologies Applied to Archaeology",
+"Trabajo local":"Local work","Soltá las fotos para agregarlas":"Drop the photos to add them",
+"Las fotos que agregues reemplazarán el ejemplo.":"The photos you add will replace the sample.",
+"Arrastrá JPG, PNG o WebP. Doble clic para editar.":"Drag JPG, PNG or WebP files. Double-click to edit.",
+"Sin calibrar":"Not calibrated","Lámina":"Figure","Nueva lámina":"New figure","Figura":"Figure","Fragmento":"Fragment",
+"Fragmento ilustrado":"Illustrated fragment","Cerámica · Ejemplo":"Pottery · Sample",
+// Barra de la hoja
+"Recortar conjunto":"Crop figure","Texto":"Text","Epígrafe":"Caption","Cuadrícula":"Grid","Ajustar":"Fit",
+"Proporción":"Aspect ratio","Libre":"Free","Invertir":"Swap","Mové el marco desde adentro.":"Move the frame from inside.",
+"Ceñir":"Fit to content","Hoja entera":"Whole sheet","Cancelar":"Cancel","Aplicar recorte":"Apply crop",
+"Arrastrá una imagen, un rótulo o una escala.":"Drag an image, a label or a scale bar.","Intensidad":"Intensity",
+"Ajustar a 1 mm":"Snap to 1 mm","Quitar recorte":"Remove crop","Tu primera lámina":"Your first figure",
+"Arrastrá las fotos o elegí archivos de tu equipo. Podés empezar con una sola imagen.":"Drag your photos here or choose files from your computer. You can start with a single image.",
+"Elegir imágenes":"Choose images","Probar el ejemplo de cerámica":"Try the pottery sample","Normas editoriales":"Journal guidelines",
+"Deshacer en la lámina (Ctrl+Z)":"Undo in figure (Ctrl+Z)","Rehacer (Ctrl+Y)":"Redo (Ctrl+Y)","Recortar toda la composición":"Crop the whole composition",
+"Añadir texto libre":"Add free text","Cuadrícula milimetrada (G)":"Millimetre grid (G)","Alejar":"Zoom out","Ajustar a la ventana":"Fit to window","Acercar":"Zoom in",
+"Proporción del recorte, ancho por alto":"Crop ratio, width by height","Ancho por alto":"Width by height","Invertir ancho y alto":"Swap width and height",
+"Ajustar a las piezas y sus rótulos":"Fit to the pieces and their labels","Volver a la hoja completa en modo libre":"Back to the whole sheet in free mode",
+"Distancia entre líneas según el tamaño final de impresión":"Line spacing at the final print size","Intensidad de la cuadrícula":"Grid intensity",
+"Al arrastrar, llevar el centro de rótulos, textos y barras al milímetro más cercano. Alt permite mover libremente.":"While dragging, snap the centre of labels, texts and bars to the nearest millimetre. Alt lets you move freely.",
+"Distancia al borde izquierdo y superior de la figura":"Distance from the left and top edges of the figure",
+"Vista previa de la figura. Doble clic para editar una imagen.":"Figure preview. Double-click to edit an image.",
+"Arrastrá piezas, rótulos y barras. Doble clic para editar.":"Drag pieces, labels and bars. Double-click to edit.",
+"Trazá un marco o ajustá los bordes.":"Draw a frame or adjust the edges.",
+"No se pudo ceñir el conjunto dentro de la hoja.":"Could not fit the figure within the sheet.",
+"Probá invertir la proporción o elegí Libre.":"Try swapping the ratio or choose Free.",
+"El recorte debe incluir al menos una imagen.":"The crop must include at least one image.",
+"Imagen":"Image","Escala":"Scale bar","Rótulo":"Label",
+"Arrastrá para mover o hacé doble clic para editar.":"Drag to move or double-click to edit.",
+"Doble clic para alinear o cambiar el estilo.":"Double-click to align or change the style.",
+"Doble clic para alinear. Arrastrá para mover.":"Double-click to align. Drag to move.",
+"Cada división equivale a 1 mm en la figura final.":"Each division equals 1 mm on the final figure.",
+"Acercá la vista con + para ver divisiones de 1 mm.":"Zoom in with + to see 1 mm divisions.",
+// Panel Diseño
+"Diseño":"Layout","Escalas":"Scale bars","Revistas":"Journals","Hoja":"Sheet","Restablecer grilla":"Reset grid",
+"Ancho (cm)":"Width (cm)","Alto (cm)":"Height (cm)","Columnas":"Columns","Espacio (mm)":"Spacing (mm)","Fondo":"Background",
+"Blanco":"White","Negro":"Black","Gris":"Grey","Transparente":"Transparent","Resolución":"Resolution","Tamaño final":"Final size",
+"Rótulos de piezas":"Piece labels","Rótulos":"Labels","Ninguno":"None","Tamaño (pt)":"Size (pt)","Tipografía":"Typeface",
+"Posición manual":"Manual position","Restablecer":"Reset","Activá":"Turn on",
+"con la tecla G y arrastrá cada rótulo sobre la hoja.":"with the G key and drag each label on the sheet.",
+"Alineación automática":"Automatic alignment","Por filas":"By rows","Por columnas":"By columns","Guía":"Guide",
+"· Hacé clic en otra letra o número para cambiar la referencia.":"· Click another letter or number to change the reference.",
+"Textos libres":"Free text","Agregar":"Add",
+"Restablecer la posición de las fotos, los rótulos y las escalas":"Reset the position of photos, labels and scale bars",
+"Letra sola":"Letter only","Placa blanca":"White box","Círculo":"Circle","Placa negra":"Black box",
+"Restablecer solo la posición de los rótulos":"Reset only the label positions","Alinear rótulos":"Align labels",
+"Igualar la altura de los rótulos en cada fila":"Match label height in each row","Alinear los rótulos en vertical en cada columna":"Align labels vertically in each column",
+"Mayúsculas":"Capitals","Minúsculas":"Lower case","Números":"Numbers",
+// Panel Escalas
+"Escala métrica":"Metric scale","Sin barra":"No bar","Común":"Shared","Longitud de barra":"Bar length","Automática":"Automatic",
+"Replicar calibración":"Copy calibration","Unidad":"Unit","Divisiones":"Divisions","Posición":"Position","Todas":"All",
+"Izquierda":"Left","Centro":"Centre","Derecha":"Right","Arriba":"Top","Medio":"Middle","Abajo":"Bottom","Alinear por filas":"Align by rows",
+"Estilo de escala":"Scale bar style","Grosor":"Thickness","Fino":"Thin","Grueso":"Thick","Color":"Colour","Automático":"Automatic",
+"Petróleo":"Petrol","Terracota":"Terracotta","Fondo blanco bajo la barra":"White background under the bar",
+"La calibración determina la longitud de la barra.":"The calibration sets the bar length.",
+"Segmentada":"Segmented","Damero":"Checkerboard","Numerada":"Numbered","Bicolor":"Two-tone","Graduada":"Graduated",
+"Trazo sólido":"Solid line","Doble línea":"Double line","Terminales":"End ticks",
+"Volver a la posición original de las escalas elegidas":"Return the selected scale bars to their original position",
+"Elegir las escalas que querés mover":"Choose the scale bars you want to move","Posición de la escala":"Scale bar position",
+"Alinear a la izquierda":"Align left","Centrar horizontalmente":"Centre horizontally","Alinear a la derecha":"Align right",
+"Alinear arriba":"Align top","Centrar verticalmente":"Centre vertically","Alinear abajo":"Align bottom",
+"Igualar la altura de las escalas de cada fila":"Match scale bar height in each row",
+"Las piezas conservan su proporción real.":"Pieces keep their true proportions.","Cada imagen se ajusta a su celda.":"Each image fits its cell.",
+"Cada pieza tiene su propia barra.":"Each piece has its own bar.","Calibrá todas para usar escala común.":"Calibrate them all to use a shared scale bar.",
+"Calibrá las imágenes para calcular sus barras.":"Calibrate the images to compute their bars.",
+"Elegí una pieza calibrada y visible.":"Choose a calibrated, visible piece.",
+"Una barra se superpone a un rótulo, texto u otra barra. Podés arrastrarla para separarla.":"A bar overlaps a label, text or another bar. You can drag it apart.",
+"Cada barra se ubica respecto de su pieza. Arrastrala para moverla libremente.":"Each bar is placed relative to its piece. Drag it to move it freely.",
+"La barra se ubica respecto del encuadre final. Arrastrala para moverla libremente.":"The bar is placed relative to the final framing. Drag it to move it freely.",
+// Avisos de armado y exportación
+"El navegador no pudo crear la imagen. Reducí el tamaño de salida.":"The browser could not create the image. Reduce the output size.",
+"Hay cambios sin guardar. ¿Querés reemplazar la lámina actual?":"There are unsaved changes. Replace the current figure?",
+"La imagen excede 52 megapíxeles o 16 000 px de lado. Generá una copia más chica.":"The image exceeds 52 megapixels or 16,000 px per side. Make a smaller copy.",
+"No quedaron píxeles visibles. Deshacé el último cambio o reducí la tolerancia.":"No visible pixels are left. Undo the last change or lower the tolerance.",
+"Hay un elemento más grande que el recorte. Revisá su tamaño.":"An element is larger than the crop. Check its size.",
+"Hay imágenes fuera del encuadre. El epígrafe conserva la lista completa.":"Some images are outside the frame. The caption keeps the full list.",
+"El encuadre no contiene imágenes.":"The frame contains no images.",
+"Calibrá todas las fotos para usar la escala común.":"Calibrate every photo to use the shared scale bar.",
+"Falta espacio. Agrandá la hoja o reducí espacio, columnas o letra.":"Not enough room. Enlarge the sheet or reduce spacing, columns or text size.",
+"La escala no cabe. Probá longitud automática o quitá el recorte.":"The scale bar does not fit. Try automatic length or remove the crop.",
+"Ampliá la hoja o usá menos columnas para que la escala sea legible.":"Enlarge the sheet or use fewer columns so the scale bar is legible.",
+"Hay divisiones muy pequeñas en una escala. Usá menos divisiones o más longitud.":"A scale bar has very small divisions. Use fewer divisions or a longer bar.",
+"Aumentar los píxeles no recupera detalle.":"Adding pixels does not recover detail.",
+"Memoria insuficiente para crear la lámina.":"Not enough memory to create the figure.",
+"Salida demasiado grande. Reducí los cm o los ppp.":"Output too large. Reduce the cm or the dpi.","Salida demasiado grande":"Output too large",
+"Mínimo efectivo":"Effective minimum","Editar texto":"Edit text","Agregar texto":"Add text",
+// Editor de imagen
+"Editar":"Edit","Herramientas":"Tools","Calibrar":"Calibrate","Recortar":"Crop","Mover":"Move","Borrar":"Erase","Recuperar":"Restore",
+"Distancia real":"Real distance","Fijar calibración":"Set calibration","Quitar calibración":"Remove calibration","Tolerancia":"Tolerance",
+"Ajustá el último clic con el deslizador. Hacé otro clic para quitar una isla de fondo.":"Adjust the last click with the slider. Click again to remove another patch of background.",
+"Restaurar todo el fondo":"Restore the whole background","Diámetro":"Diameter","+ rueda para cambiar el tamaño":"+ wheel to change the size",
+"Marco de recorte":"Crop frame","Revisar bordes":"Check edges","Vista previa":"Preview","Transparencia":"Transparency","Máscara roja":"Red mask",
+"Usá la rueda para acercarte o alejarte. Mantené Espacio y arrastrá para mover la foto. La máscara se puede corregir en cualquier momento.":"Use the wheel to zoom in or out. Hold Space and drag to move the photo. The mask can be corrected at any time.",
+"Recorte PNG":"PNG cut-out","Aplicar a la lámina":"Apply to figure","Editor de imagen":"Image editor","Deshacer (Ctrl+Z)":"Undo (Ctrl+Z)",
+"Imagen en edición":"Image being edited","Diámetro del pincel, en píxeles":"Brush diameter, in pixels",
+"Diámetro relativo. Sobre la foto se muestra al zoom actual.":"Relative diameter. On the photo it is shown at the current zoom.",
+"Descargar recorte a resolución original, sin rótulos y antes del giro de la lámina":"Download the cut-out at original resolution, without labels and before the figure is rotated",
+"Cerrar":"Close",
+"Marcá dos extremos de la regla en la foto original y fijá la distancia. El recorte puede dejar la regla afuera.":"Mark two points on the ruler in the original photo and set the distance. The crop can leave the ruler out.",
+"Arrastrá una esquina o el centro de un lado. También podés dibujar el marco sobre la foto.":"Drag a corner or the middle of a side. You can also draw the frame on the photo.",
+"Hacé clic sobre el fondo uniforme. Solo se ocultan píxeles conectados de color similar. Verificá sombras y bordes.":"Click on the plain background. Only connected pixels of a similar colour are hidden. Check shadows and edges.",
+"Pintá para ocultar zonas de la foto. El círculo sobre la imagen indica cuánto vas a borrar.":"Paint to hide areas of the photo. The circle on the image shows how much you will erase.",
+"Pintá sobre la máscara para recuperar los píxeles originales dentro del círculo.":"Paint over the mask to restore the original pixels inside the circle.",
+"Arrastrá la foto para desplazarte. La rueda del mouse cambia el aumento.":"Drag the photo to pan. The mouse wheel changes the zoom.",
+"Abriendo imagen original…":"Opening original image…","Cambios en una copia de trabajo":"Changes on a working copy",
+"Replicada":"Copied","Calibrada":"Calibrated","Sin calibración":"No calibration",
+"Ajustá desde una esquina o el centro de cada lado. Arrastrá adentro para mover el marco o afuera para trazar otro.":"Adjust from a corner or the middle of each side. Drag inside to move the frame or outside to draw a new one.",
+"Hay una máscara aplicada. Podés restaurar el fondo para repetir la selección.":"A mask is applied. You can restore the background to redo the selection.",
+"Ctrl + rueda para el pincel":"Ctrl + wheel for the brush","Rueda para zoom":"Wheel to zoom","Espacio para mover":"Space to pan",
+"Cambio recuperado":"Change redone","Cambio deshecho":"Change undone",
+"Fondo restaurado. Se mantienen el recorte y la calibración.":"Background restored. The crop and calibration are kept.",
+"Marco restablecido":"Frame reset","Ctrl + Z para deshacer":"Ctrl + Z to undo",
+"Indicá una medida positiva y marcá dos puntos distintos, al menos a 2 px.":"Enter a positive measurement and mark two different points at least 2 px apart.",
+"Calibración fijada":"Calibration set","Vista de edición activa. Repetí el clic para editar.":"Edit view active. Click again to edit.",
+"Indicá la medida y pulsá Fijar calibración.":"Enter the measurement and press Set calibration.","Marcá el segundo punto.":"Mark the second point.",
+"Ese píxel ya es transparente.":"That pixel is already transparent.","Revisá el borde.":"Check the edge.",
+"Recorte actualizado":"Crop updated","Preparando el recorte…":"Preparing the cut-out…",
+"Recorte descargado. Aplicá los cambios para conservarlos en la lámina.":"Cut-out downloaded. Apply the changes to keep them in the figure.",
+"Fijá la calibración antes de aplicar o cambiá de herramienta para descartar los puntos.":"Set the calibration before applying, or switch tools to discard the points.",
+"La copia en lote requiere imágenes de idéntico tamaño en píxeles. Calibrá por separado.":"Batch copying requires images with identical pixel dimensions. Calibrate them separately.",
+"Usá esta función solo si todas las fotos tienen la misma relación de píxeles por cm, sin cambios de distancia, focal, plano o tamaño. ¿Reemplazar todas las calibraciones?":"Use this only if every photo has the same pixels-per-cm ratio, with no change in distance, focal length, plane or size. Replace all calibrations?",
+"Calibración replicada. Verificá cada imagen.":"Calibration copied. Check each image.",
+"El límite de esta versión es de 80 imágenes por proyecto.":"This version is limited to 80 images per project.",
+"Leyendo fotos…":"Reading photos…","formato no admitido":"unsupported format","Usá JPG, PNG o WebP estándar.":"Use standard JPG, PNG or WebP.",
+// Texto libre
+"Texto de la lámina":"Figure text","Alineación":"Alignment","Negrita":"Bold","Cursiva":"Italic","Fondo blanco":"White background",
+"Después de aplicar, arrastrá el texto sobre la figura. Doble clic para editarlo.":"After applying, drag the text onto the figure. Double-click to edit it.",
+"Eliminar":"Delete","Aplicar":"Apply","Ej. Borde • Vista externa":"E.g. Rim • Exterior view",
+// Revistas: catálogo
+"Explorar catálogo":"Browse catalogue","Agregar revista":"Add journal","Aplicar un perfil":"Apply a profile","Fuente ↗":"Source ↗",
+"Volver a ajustar":"Adjust again","Mis revistas y favoritas":"My journals and favourites","Respaldar":"Back up","Importar":"Import",
+"Catálogo de revistas":"Journal catalogue","Favoritas":"Favourites","Mis revistas":"My journals","Incluidas":"Included","Limpiar filtros":"Clear filters",
+"No encontramos esa revista":"We could not find that journal",
+"Probá con parte del nombre o creá una ficha a partir de sus normas.":"Try part of the name, or create a profile from its guidelines.",
+"Elegí la modalidad":"Choose the option","Para revisar antes del envío":"To check before submission","Consultar las normas ↗":"Read the guidelines ↗",
+"Aplicar a mi lámina":"Apply to my figure","Favorita":"Favourite","Eliminar mi perfil":"Delete my profile",
+"Buscar por revista, sigla o país…":"Search by journal, acronym or country…","Buscar revistas":"Search journals","País":"Country","Colección":"Collection",
+"Revista o variante":"Journal or variant","Sin país":"No country","Todos los países":"All countries","Sin perfil":"No profile","Ver ficha":"View profile",
+"Brasil":"Brazil","México":"Mexico","Perú":"Peru","Internacional":"International",
+"importada":"imported","Mi revista":"My journal","Del proyecto":"From the project","1 revista":"1 journal",
+"Ancho en píxeles":"Width in pixels","Alto en píxeles":"Height in pixels","Peso máximo":"Maximum file size","Archivo aparte":"Separate file",
+"Copia adicional":"Additional copy","Escala de grises":"Greyscale","Gráfica":"Required","Ancho":"Width","Alto":"Height",
+"Tus fichas y favoritas se guardan en este navegador y en esta ruta. Respaldalas para cambiar de equipo o versión.":"Your profiles and favourites are stored in this browser and at this location. Back them up to change computer or version.",
+"Sin almacenamiento local. Usá Respaldar antes de cerrar.":"No local storage. Use Back up before closing.",
+"★ Favorita":"★ Favourite","☆ Favorita":"☆ Favourite","Quitar de favoritas":"Remove from favourites","Agregar a favoritas":"Add to favourites",
+"Revisá la convocatoria antes de enviar.":"Check the call for papers before submitting.","Verificá la convocatoria antes de enviar.":"Check the call for papers before submitting.",
+"copia":"copy","Consulta":"Consulted","13 dic 2026":"13 Dec 2026","Referencia personal":"Personal reference",
+"Crear una copia":"Create a copy","Editar mi ficha":"Edit my profile","Guardar en mis revistas":"Save to my journals",
+"Personalizar una copia":"Customise a copy","Mi perfil editorial":"My journal profile","Crear copia":"Create copy","Editar ficha":"Edit profile",
+"Buscá por nombre, país o sigla. Para sumar una publicación, pegá sus normas o completá los campos.":"Search by name, country or acronym. To add a publication, paste its guidelines or fill in the fields.",
+"Primer envío":"First submission","Versión final":"Final version","Una columna":"One column","Dos columnas":"Two columns",
+"Artículo aprobado":"Accepted article","Artículo visual seleccionado":"Selected visual article",
+// Revistas: ficha propia
+"Nombre del perfil":"Profile name","País o región":"Country or region","Enlace a las normas o referencia":"Link to the guidelines or reference",
+"Normas para figuras":"Figure guidelines","Interpretar normas":"Interpret guidelines","Dimensiones y archivo":"Dimensions and file",
+"Ancho máx. (cm)":"Max. width (cm)","Alto máx. (cm)":"Max. height (cm)","Resolución (ppp)":"Resolution (dpi)","Ancho mín. (cm)":"Min. width (cm)",
+"Alto mín. (cm)":"Min. height (cm)","PPP exactos":"Exact dpi","Formato de salida":"Output format","Sin especificar":"Not specified",
+"Peso máx. (MB)":"Max. file size (MB)","Copia en grises":"Greyscale copy","Otros formatos admitidos":"Other accepted formats",
+"Medidas en píxeles":"Pixel dimensions","Ancho mín. (px)":"Min. width (px)","Alto mín. (px)":"Min. height (px)","Ancho máx. (px)":"Max. width (px)",
+"Alto máx. (px)":"Max. height (px)","Diseño y epígrafe":"Layout and caption","Posición de rótulos":"Label position",
+"Superior izquierda":"Top left","Superior derecha":"Top right","Inferior izquierda":"Bottom left","Inferior derecha":"Bottom right",
+"Escala gráfica":"Scale bar","Letra mín. (pt)":"Min. text size (pt)","Fuente":"Font","Epígrafe aparte":"Separate caption",
+"Máx. caracteres":"Max. characters","Máx. palabras":"Max. words",
+"Revisá lo detectado antes de guardar. Un campo vacío deja libre esa condición. Para una medida fija, usá el mismo mínimo y máximo. Para otras etapas o tipos de figura guardá otra ficha.":"Check what was detected before saving. An empty field leaves that condition open. For a fixed size, use the same minimum and maximum. For other stages or figure types, save another profile.",
+"Solo guardar":"Save only","Guardar y aplicar":"Save and apply","Opcional":"Optional",
+"Opcional. Para interpretar el contenido, pegá el texto abajo.":"Optional. To interpret the content, paste the text below.",
+"Pegá solo el apartado gráfico o completá los campos a mano. Podés dejar en blanco las condiciones que no se indiquen.":"Paste only the section on figures or fill in the fields by hand. You can leave blank any conditions that are not stated.",
+"Podés modificar los valores.":"You can change the values.","Pegá las pautas gráficas o cargá los campos a mano.":"Paste the figure guidelines or fill in the fields by hand.",
+"El original se conserva. Los campos ya están completos. Interpretá de nuevo solo si pegás otras normas.":"The original is kept. The fields are already filled in. Interpret again only if you paste other guidelines.",
+"Pegá las normas o completá las condiciones a mano.":"Paste the guidelines or fill in the conditions by hand.","verificá los campos.":"check the fields.",
+"Sin coincidencias seguras. Completá los campos manualmente.":"No reliable matches. Fill in the fields by hand.",
+"Revisá los valores y volvé a guardar.":"Check the values and save again.",
+"Ese nombre está reservado para una ficha incluida. Agregá una variante al nombre.":"That name is reserved for an included profile. Add a variant to the name.",
+"¿Reemplazar el perfil guardado con este nombre?":"Replace the saved profile with this name?","Perfil guardado y aplicado.":"Profile saved and applied.",
+"Guardado en Mis revistas. La lámina se conserva sin cambios.":"Saved to My journals. The figure is unchanged.",
+"Perfil disponible en esta sesión. Usá Respaldar.":"Profile available in this session. Use Back up.",
+"Se conservaron los existentes.":"Existing ones were kept.",
+"Elegí un respaldo de revistas de Tesela o de Lámina 0.2 a 0.7, en formato JSON.":"Choose a journal backup from Tesela or from Lámina 0.2 to 0.7, in JSON format.",
+"Verificá si la medida indicada es un máximo o un tamaño fijo.":"Check whether the stated size is a maximum or a fixed size.",
+"Confirmá si las alternativas valen para esta figura.":"Confirm whether the alternatives apply to this figure.","Elegí la aplicable.":"Choose the one that applies.",
+"Revisá también las pautas específicas y los formatos externos.":"Also check the specific guidelines and external formats.",
+"Falta el nombre.":"The name is missing.","Valor editorial no válido.":"Invalid guideline value.","Falta el nombre de la revista.":"The journal name is missing.",
+"El mínimo supera el máximo. Revisá las dimensiones.":"The minimum exceeds the maximum. Check the dimensions.",
+"Indicá la resolución exacta en ppp.":"Enter the exact resolution in dpi.",
+"ancho":"width","alto":"height","ancho mínimo":"minimum width","alto mínimo":"minimum height","ancho en px":"width in px","alto en px":"height in px",
+"ancho mínimo en px":"minimum width in px","alto mínimo en px":"minimum height in px","resolución":"resolution","peso":"file size",
+"extensión del epígrafe":"caption length","palabras":"words","rótulos":"labels","formato":"format","tamaño de letra":"text size",
+"tipografía":"typeface","posición":"position","fondo blanco":"white background","tamaño de impresión":"print size","barras":"bars","fuente":"font","letra":"text size",
+// Revistas: controles
+"Perfil aplicado. Revisá los controles al exportar.":"Profile applied. Review the checks when you export.",
+"Tamaño de impresión":"Print size","Archivo en píxeles":"Pixel dimensions","Formato":"Format","Peso":"File size",
+"Revisá si se movieron rótulos a mano.":"Check whether labels were moved by hand.",
+"Verificá que la barra corresponda a cada pieza.":"Check that each bar matches its piece.",
+"Calibrá las piezas o verificá la escala de la foto original.":"Calibrate the pieces or check the scale in the original photo.",
+"Texto más pequeño":"Smallest text","Se mide al exportar":"Measured on export","Descargalo por separado.":"Download it separately.",
+"Color y grises":"Colour and greyscale","Exportá una versión en color y otra con la opción de grises.":"Export one colour version and another with the greyscale option.",
+"Revisar":"Review","Pendiente":"Pending",
+// Epígrafe y exportación
+"Número de figura":"Figure number","Texto generado":"Generated text",
+"Se actualiza según el nombre del proyecto, el orden y las descripciones. El epígrafe se entrega separado de la imagen.":"It updates with the project name, the order and the descriptions. The caption is delivered separately from the image.",
+"Descargar DOCX":"Download DOCX","Descargar TXT":"Download TXT","Copiar texto":"Copy text","Exportar figura":"Export figure",
+"PNG · Sin pérdidas":"PNG · Lossless","JPG · Fondo opaco":"JPG · Opaque background","TIFF · RGB sin compresión":"TIFF · Uncompressed RGB",
+"Exportar esta copia en escala de grises":"Export this copy in greyscale",
+"Esta revista solicita las dos versiones. Descargá primero la de color y después la de grises.":"This journal asks for both versions. Download the colour one first and then the greyscale one.",
+"Calidad JPG":"JPG quality","Para seguir editando, guardá también el proyecto con el botón Guardar.":"To keep editing later, also save the project with the Save button.",
+"Descargar figura":"Download figure","Acortá el epígrafe para esta revista.":"Shorten the caption for this journal.",
+"TIFF RGB sin compresión. Puede ocupar mucho espacio.":"Uncompressed RGB TIFF. It may take up a lot of space.",
+"Se ajustará la compresión según el límite, con un piso de calidad del 60 %.":"Compression will be adjusted to the limit, with a quality floor of 60%.",
+"JPG comprime con pérdida de detalle.":"JPG compresses with loss of detail.","PNG conserva la composición sin pérdidas.":"PNG keeps the composition lossless.",
+"El fondo quedará blanco.":"The background will be white.","Ajustando la compresión al límite de la revista…":"Adjusting compression to the journal's limit…",
+"Epígrafe copiado":"Caption copied","Usá Ctrl+C para copiar el texto seleccionado.":"Use Ctrl+C to copy the selected text.",
+"Escribiendo la figura…":"Writing the figure…","Generando la figura…":"Generating the figure…","Descarga iniciada":"Download started",
+"La compresión disponible no alcanza.":"The available compression is not enough.","¿Descargar igual para revisión?":"Download it anyway for review?",
+// Proyecto
+"El registro de trazos es demasiado extenso para un proyecto. Dividí la lámina.":"The stroke record is too large for one project. Split the figure.",
+"Descarga del proyecto iniciada":"Project download started",
+"El archivo está dañado o no corresponde a un proyecto de Tesela ni de Lámina 0.1 a 0.7.":"The file is damaged or is not a Tesela or Lámina 0.1–0.7 project.",
+"Abriendo proyecto…":"Opening project…","Proyecto abierto":"Project opened","Proyecto de Lámina 0.1 abierto":"Lámina 0.1 project opened",
+"guardá una copia nueva":"save a new copy","Preparando la colección de ejemplo…":"Preparing the sample collection…",
+// Guía rápida
+"Guía rápida · TESELA 0.7":"Quick guide · TESELA 0.7","Entendido":"Got it",
+"Agregá fotos.":"Add photos.","Usá JPG, PNG o WebP. El ejemplo inicial contiene ilustraciones simuladas y se reemplaza en la primera importación.":"Use JPG, PNG or WebP. The starting sample contains simulated illustrations and is replaced on your first import.",
+"Calibrá.":"Calibrate.","Abrí una pieza con doble clic. Marcá los dos extremos de una distancia conocida en el mismo plano que el objeto, indicá la medida y pulsá Fijar calibración. Si replicás la calibración, verificá la misma escala en píxeles por cm en todas las fotos.":"Double-click a piece to open it. Mark both ends of a known distance in the same plane as the object, enter the measurement and press Set calibration. If you copy the calibration, check that every photo has the same scale in pixels per cm.",
+"Revisá la máscara.":"Check the mask.","Con Fondo hacé clic en el área que querés ocultar. Ajustá la tolerancia y revisá los bordes con Máscara roja. En Borrar y Recuperar usá Ctrl + rueda o el deslizador para cambiar el diámetro. La rueda sola ajusta el zoom.":"With Background, click the area you want to hide. Adjust the tolerance and check the edges with Red mask. In Erase and Restore, use Ctrl + wheel or the slider to change the diameter. The wheel alone zooms.",
+"Recortá la foto.":"Crop the photo.","Arrastrá el centro de un lado para ajustar solo ese borde, o una esquina para cambiar ancho y alto juntos. Mové el marco desde adentro o trazá otro desde afuera. Podés dejar afuera la regla sin perder la calibración. Confirmá con Aplicar a la lámina.":"Drag the middle of a side to adjust only that edge, or a corner to change width and height together. Move the frame from inside or draw a new one from outside. You can leave the ruler out without losing the calibration. Confirm with Apply to figure.",
+"Componé.":"Compose.","Arrastrá las miniaturas para reordenar. En Común se respeta la proporción entre los objetos calibrados. Individual ajusta cada foto a su celda. Sin barra ajusta libremente los tamaños.":"Drag the thumbnails to reorder. Shared keeps the proportions between calibrated objects. Individual fits each photo to its cell. No bar sizes them freely.",
+"Diseñá el conjunto.":"Lay out the figure.","Arrastrá una pieza, letra, barra o texto en la hoja. Usá Ctrl+Z para deshacer.":"Drag a piece, letter, bar or text on the sheet. Use Ctrl+Z to undo.",
+"Activá Cuadrícula.":"Turn on Grid.","Usá el botón junto al zoom o pulsá G. Las divisiones corresponden a milímetros de la figura impresa. Se destacan cada 5 y 10 mm. Acercate con + para ver el detalle en láminas grandes. Las líneas y reglas quedan fuera de la exportación.":"Use the button next to the zoom or press G. The divisions are millimetres of the printed figure. Every 5 and 10 mm are highlighted. Zoom in with + to see the detail on large figures. The lines and rulers are left out of the export.",
+"Ubicá los rótulos.":"Place the labels.","Arrastrá las letras, números, textos o escalas. X e Y indican la posición de su centro desde la esquina superior izquierda. Ajustar a 1 mm acerca ese centro a una intersección. Mantené Alt para moverlo libremente. En Diseño también podés desplegar Alineación automática.":"Drag letters, numbers, texts or scale bars. X and Y give the position of their centre from the top-left corner. Snap to 1 mm moves that centre to the nearest intersection. Hold Alt to move freely. In Layout you can also open Automatic alignment.",
+"Ubicá las escalas.":"Place the scale bars.","En Escalas, combiná una posición horizontal y otra vertical. La escala común se alinea con el encuadre final. En Individual podés mover todas las barras o solo la de la foto elegida. Arrastrar una barra la vuelve a dejar en posición libre.":"In Scale bars, combine a horizontal and a vertical position. The shared scale bar aligns with the final framing. In Individual you can move all the bars or only the one of the selected photo. Dragging a bar sets it back to a free position.",
+"Recortá el conjunto.":"Crop the figure.","En Recortar conjunto elegí Libre o una proporción fija de ancho por alto. Invertir intercambia ancho y alto. Ajustá los bordes y mové el marco desde adentro. Hoja entera vuelve al modo libre. Confirmá con Aplicar recorte. Quitar recorte recupera toda la hoja.":"In Crop figure, choose Free or a fixed width-by-height ratio. Swap exchanges width and height. Adjust the edges and move the frame from inside. Whole sheet returns to free mode. Confirm with Apply crop. Remove crop brings back the whole sheet.",
+"Revistas.":"Journals.","Abrí Explorar catálogo para buscar, revisar y aplicar una revista. Con Agregar revista podés pegar normas, corregir los datos y elegir Solo guardar. Las estrellas marcan favoritas. Al seleccionarlo se ajustan tamaño, resolución, formato y rótulos reconocidos. Revisá las advertencias. Respaldá las revistas antes de cambiar de navegador o mover la aplicación.":"Open Browse catalogue to search, review and apply a journal. With Add journal you can paste guidelines, correct the data and choose Save only. Stars mark favourites. Selecting one adjusts the size, resolution, format and recognised labels. Check the warnings. Back up your journals before changing browsers or moving the application.",
+"Guardá y exportá.":"Save and export.","El proyecto .tesela incluye las fotos originales y los ajustes. Guardalo antes de cerrar. La salida JPG, PNG o TIFF usa los píxeles disponibles de cada foto y marca la resolución elegida.":"The .tesela project includes the original photos and the settings. Save it before closing. JPG, PNG or TIFF output uses the pixels available in each photo and records the chosen resolution.",
+"La calibración no corrige perspectiva, profundidad ni distorsión óptica. La imagen final usa color sRGB de navegador. Verificá la figura antes de publicar.":"Calibration does not correct perspective, depth or lens distortion. The final image uses the browser's sRGB colour. Check the figure before publishing.",
+// Síntesis de las fichas de revistas
+"Perfil fotográfico. Usá mayúsculas para cada parte. Enviá los epígrafes en DOC o DOCX y contá también los espacios. Para mapas o planos revisá el norte, la escala y la ubicación. Pueden solicitar los componentes originales.":"Photographic profile. Use capital letters for each part. Send captions in DOC or DOCX and count spaces too. For maps or plans check the north arrow, the scale and the location. They may ask for the original components.",
+"Se recomiendan JPG, PNG o EPS. Se selecciona JPG como punto de partida. Dejá el epígrafe fuera, acreditá los recursos y adjuntá por separado las figuras complejas. La pauta de figuras consultada no fija una resolución.":"JPG, PNG or EPS are recommended. JPG is selected as a starting point. Keep the caption out, credit your sources and attach complex figures separately. The figure guideline consulted does not set a resolution.",
+"Hasta ocho figuras por manuscrito. Enviá archivos individuales y listá títulos y leyendas en hoja aparte al final del texto. Agregá escala cuando corresponda y norte en mapas. Color para la edición digital.":"Up to eight figures per manuscript. Send individual files and list titles and captions on a separate page at the end of the text. Add a scale where relevant and a north arrow on maps. Colour for the digital edition.",
+"Según la ficha de SciELO, insertá cada figura en su lugar en el texto con su epígrafe y adjuntá además un JPG por separado. Confirmá la vigencia de la caja en el portal de la UNC antes del envío.":"According to the SciELO page, insert each figure in place in the text with its caption and also attach a separate JPG. Confirm the current print area on the UNC portal before submitting.",
+"La guía indica una caja mínima, no máxima. Hasta diez archivos complementarios en total. Señalá la ubicación en el texto, usá letras en figuras compuestas y enviá un listado de leyendas. En mapas incluí escala y norte geográfico.":"The guide sets a minimum print area, not a maximum. Up to ten supplementary files in total. Mark the placement in the text, use letters in composite figures and send a list of captions. On maps include a scale and geographic north.",
+"Numerá también los archivos individuales. Añadí las referencias y los epígrafes al final del texto y revisá los adjuntos del envío. En mapas incluí escala y norte geográfico. El tamaño indicado es un mínimo.":"Number the individual files too. Add the references and captions at the end of the text and check the submission attachments. On maps include a scale and geographic north. The stated size is a minimum.",
+"Entregá cada figura a color y en grises. Insertala en el manuscrito y adjuntala identificada con apellido y número. Prepará una lista Word de epígrafes en Times New Roman de 10 puntos, justificados y sin destacados.":"Provide each figure in colour and in greyscale. Insert it in the manuscript and attach it labelled with surname and number. Prepare a Word list of captions in 10-point Times New Roman, justified and without highlighting.",
+"Hasta cinco figuras por artículo. Adjuntalas por separado y dejá la leyenda fuera. Incluí la escala en las imágenes de piezas y el norte en mapas. Para gráficos de barras o torta enviá el archivo editable.":"Up to five figures per article. Attach them separately and keep the caption out. Include a scale in images of pieces and a north arrow on maps. For bar or pie charts send the editable file.",
+"Hasta diez figuras. Adjuntá JPG en color, una copia liviana en el manuscrito y un listado de leyendas en DOC. Para fotos de piezas incluí escala. Los 16 × 24,7 cm se calcularon restando los márgenes de 2,5 cm a la hoja A4.":"Up to ten figures. Attach colour JPGs, a lightweight copy in the manuscript and a list of captions in DOC. For photos of pieces include a scale. The 16 × 24.7 cm were calculated by subtracting 2.5 cm margins from an A4 page.",
+"Comprobá tanto el tamaño mínimo como el máximo. Insertá una copia liviana en el texto y otra de calidad en los adjuntos. Si la proporción no entra en el intervalo permitido, ajustá la composición.":"Check both the minimum and the maximum size. Insert a lightweight copy in the text and a high-quality one in the attachments. If the aspect ratio falls outside the allowed range, adjust the composition.",
+"JPG es el formato preferido. Insertá las figuras con epígrafes en el texto y adjuntá cada archivo con número y apellido. Entregá también una lista de títulos en Word. Incluí la escala de las piezas y el norte en mapas.":"JPG is the preferred format. Insert the figures with captions in the text and attach each file with number and surname. Also provide a list of titles in Word. Include the scale of the pieces and a north arrow on maps.",
+"Usá una fuente de palo seco a 14 pt y mantené la alineación. Se elige Arial. Revisá las barras de escala y los textos después de reducir la figura. Evitá los marcos. Se prefieren 42 cm de lado, sin imponer esa medida. También admite EPS.":"Use a sans-serif font at 14 pt and keep the alignment. Arial is chosen. Check the scale bars and texts after reducing the figure. Avoid frames. 42 cm per side is preferred, though not required. EPS is also accepted.",
+"Pautas fotográficas de AmeliCA. Hay un tope general de 2 MB y otro específico de 1 MB para fotos. Rige aquí el de fotos. Entregá color y grises, escala gráfica y leyendas bilingües aparte. Consultá al equipo editorial si superás cuatro figuras. Confirmá la versión vigente en la UNC.":"AmeliCA photo guidelines. There is a general limit of 2 MB and a specific 1 MB limit for photos. The photo limit applies here. Provide colour and greyscale versions, a scale bar and separate bilingual captions. Ask the editorial team if you exceed four figures. Confirm the current version at the UNC.",
+"La caja tiene ancho fijo de 17,5 cm y hasta 23 cm de alto. Prepará también la copia en blanco y negro para la edición impresa. Conservá suficiente resolución del original para la etapa final.":"The print area has a fixed width of 17.5 cm and up to 23 cm in height. Also prepare the black-and-white copy for the print edition. Keep enough resolution in the original for the final stage.",
+"Para fotografías. Poné la leyenda debajo de cada imagen a 9 puntos, con numeración correlativa. Incluí las imágenes en el manuscrito y entregá los originales en una carpeta aparte.":"For photographs. Put the caption under each image in 9 point, numbered consecutively. Include the images in the manuscript and provide the originals in a separate folder.",
+"Hasta diez imágenes por manuscrito. Enviá cada archivo por separado. Identificá debajo todas las fuentes, aun las propias y las de cada componente de una composición. Revisá los textos de figura a 10 puntos.":"Up to ten images per manuscript. Send each file separately. Credit every source underneath, including your own and those of each component of a composite. Check figure texts at 10 point.",
+"Para el primer envío. Reservá lugar para la leyenda dentro de la altura permitida. Identificá cada vista abajo a la izquierda y nombrá el archivo con apellido y número. Incluí una copia a 96 ppp en Word. Las figuras originales van aparte.":"For the first submission. Leave room for the caption within the allowed height. Label each view at the bottom left and name the file with surname and number. Include a 96 dpi copy in Word. The original figures go separately.",
+"Para fotos. Hasta quince ilustraciones por trabajo. Incluí una copia liviana en el manuscrito y citá la fuente y las modificaciones en la leyenda. Consigná las medidas de los objetos. Los mapas tienen normas propias.":"For photos. Up to fifteen illustrations per paper. Include a lightweight copy in the manuscript and cite the source and any modifications in the caption. State the dimensions of the objects. Maps have their own guidelines.",
+"Hasta ocho figuras. Adjuntá originales independientes y un Word con sus leyendas y créditos. Explicá los símbolos dentro de la figura. También se admite GIF.":"Up to eight figures. Attach separate originals and a Word file with their captions and credits. Explain the symbols within the figure. GIF is also accepted.",
+"Ficha de SciELO para originales. JPG figura en ambas secciones de las instrucciones. Hasta quince figuras. Usá baja resolución en el Word, originales separados y un listado de leyendas aparte. Para mapas verificá escala, norte y localización regional. Revisá la convocatoria vigente de la UCN.":"SciELO page for originals. JPG appears in both sections of the instructions. Up to fifteen figures. Use low resolution in the Word file, separate originals and a separate list of captions. For maps check the scale, north arrow and regional location. Check the current UCN call for papers.",
+"Esta ficha cubre la entrega tras la aceptación. En la postulación inicial del artículo común usá copias livianas. Numerá las figuras, citalas en el texto y verificá permisos. Los artículos visuales tienen una pauta específica.":"This profile covers delivery after acceptance. For the initial submission of a regular article use lightweight copies. Number the figures, cite them in the text and check permissions. Visual articles have a specific guideline.",
+"Entregá fotos e ilustraciones originales en una carpeta. Verificá las autorizaciones escritas y los créditos de imágenes ajenas. Para tablas y diagramas conservá los archivos originales.":"Provide original photos and illustrations in a folder. Check written permissions and credits for third-party images. For tables and diagrams keep the original files.",
+"La guía indica un tamaño de 17 × 24 cm. Si la proporción difiere, revisá el encuadre. Entregá cada imagen por separado, identificá la fuente al pie y verificá los permisos. Los gráficos estadísticos se entregan en Excel.":"The guide states a size of 17 × 24 cm. If the aspect ratio differs, check the framing. Provide each image separately, credit the source underneath and check permissions. Statistical charts are delivered in Excel.",
+"Las dos listas de formatos del sitio difieren. TIFF es compatible con ambas y se exporta aquí. Elegí uno de los anchos indicados y revisá los pies a 10 puntos en el manuscrito. Enviá además los originales aparte.":"The two format lists on the website differ. TIFF fits both and is exported here. Choose one of the stated widths and check the 10-point captions in the manuscript. Also send the originals separately.",
+"Perfil para entrega general. El PNG se menciona para uso digital. Numerá cada figura y revisá título, nota explicativa, crédito y adjuntos en la plataforma de envío.":"Profile for general submission. PNG is mentioned for digital use. Number each figure and check the title, explanatory note, credit and attachments on the submission platform.",
+"Enviá un archivo por imagen en carpeta aparte y un pie por figura. Prepará dos versiones de Word, una con las figuras y otra sin ellas. El ancho mínimo se comprueba en píxeles de salida.":"Send one file per image in a separate folder and one caption per figure. Prepare two Word versions, one with the figures and one without. The minimum width is checked in output pixels.",
+"Entregá las figuras en el manuscrito y como TIFF RGB separados. Mantené los originales disponibles. El ancho debe estar entre 12 y 20 cm.":"Provide the figures in the manuscript and as separate RGB TIFFs. Keep the originals available. The width must be between 12 and 20 cm.",
+"Hasta quince figuras. Usá textos legibles en castellano. Enviá un Word aparte con autoría y descripción de cada panel. Para mapas comprobá el norte, las coordenadas y la escala. Consultá excepciones para página apaisada.":"Up to fifteen figures. Use legible text in Spanish. Send a separate Word file with the authorship and description of each panel. For maps check the north arrow, the coordinates and the scale. Ask about exceptions for landscape pages.",
+"Para artículos de investigación generales. Incluí las imágenes en su lugar en el manuscrito con fuente. Hasta diez en total, incluidas tablas y gráficas. Para un ensayo fotográfico consultá las instrucciones de esa sección.":"For general research articles. Include the images in place in the manuscript with their source. Up to ten in total, including tables and charts. For a photo essay see that section's instructions.",
+"Guía SAA para fotografías y medios tonos. Caja calculada desde 5,75 × 8 pulgadas. Se prefiere TIFF. Adjuntá las figuras numeradas, los créditos y la escala en las imágenes de piezas. Los dibujos de línea negros sin grises requieren 1200 ppp. Consultá también las condiciones de Cambridge.":"SAA guide for photographs and halftones. Print area calculated from 5.75 × 8 inches. TIFF is preferred. Attach the numbered figures, the credits and a scale in images of pieces. Black line drawings without grey require 1200 dpi. Also check Cambridge's conditions."
+};
+// Frases con números o nombres adentro. Se prueban en orden, después de buscar la frase entera.
+const EN_RE=[
+ [/^([≥≤] )?([\d.,]+) ppp$/,'$1$2 dpi'],
+ [/^Solo ([A-Za-z]|\d+)$/,'Only $1'],
+ [/^Imagen ([A-Za-z]|\d+)$/,'Image $1'],
+ [/^Cambios aplicados a la imagen ([A-Za-z]|\d+)$/,'Changes applied to image $1'],
+ [/^La pieza de menor resolución aporta (\d+) ppp efectivos\.$/,'The lowest-resolution piece provides $1 effective dpi.'],
+ [/^(\d+) imagen\(es\) sin calibrar se exportarán sin barra\.$/,'$1 uncalibrated image(s) will be exported without a bar.'],
+ [/^(\d+) de (\d+) calibradas\.$/,'$1 of $2 calibrated.'],
+ [/^El conjunto no entra en (.+)\.$/,'The figure does not fit in $1.'],
+ [/^Verificá el campo (.+)\.$/,(m,f)=>'Check the field '+trw(f)+'.'],
+ [/^(\d+) revistas$/,'$1 journals'],[/^(\d+) perfiles incluidos$/,'$1 profiles included'],
+ [/^(\d+) incluidas$/,'$1 included'],[/^(\d+) perfiles$/,'$1 profiles'],
+ [/^(\d+) condiciones identificadas$/,'$1 conditions identified'],
+ [/^¿Quitar «(.+)» de este navegador\?$/,'Remove «$1» from this browser?'],
+ [/^¿Quitar (.+) de la lámina\? La foto original se conserva\.$/,'Remove $1 from the figure? The original photo is kept.'],
+ [/^Perfiles agregados: (\d+)\.$/,'Profiles added: $1.'],
+ [/^Se propone (.+)\.$/,'$1 is suggested.'],
+ [/^Hay alternativas para (.+?) \((.*)\)\.$/,(m,a,b)=>'There are alternatives for '+trw(a)+' ('+b+').'],
+ [/^Ajustes · (.+)\.$/,(m,l)=>'Adjusted · '+l.split(', ').map(trw).join(', ')+'.'],
+ [/^Exacta ([\d.,]+) ppp$/,'Exactly $1 dpi'],[/^Mín\. ([\d.,]+) ppp$/,'Min. $1 dpi'],
+ [/^([\d.,]+) de salida$/,'$1 output'],[/^([\d.,]+) efectivos$/,'$1 effective'],
+ [/^Salida (JPG|PNG|TIFF)$/,'Output $1'],[/^Perfil ((?:JPG|PNG|TIFF)(?: \/ (?:JPG|PNG|TIFF))*)$/,'Profile $1'],
+ [/^([\d.,]+) pt efectivos$/,'$1 effective pt'],[/^referencia ([\d.,]+) pt$/,'reference $1 pt'],
+ [/^máx\. (.+)$/,'max. $1'],
+ [/^(\d+) de (\d+) caracteres\.$/,'$1 of $2 characters.'],[/^(\d+) de (\d+) palabras\.$/,'$1 of $2 words.'],
+ [/^([≤≥] )?(\d+(?: \/ \d+)?) caracteres$/,'$1$2 characters'],[/^([≤≥] )?(\d+(?: \/ \d+)?) palabras$/,'$1$2 words'],
+ [/^✓ (.+)$/,(m,a)=>'✓ '+trw(a)],
+ [/^Ancho ([≤≥\d].*)$/,'Width $1'],[/^Alto ([≤≥\d].*)$/,'Height $1'],
+ [/^Preparando (\d+) de (\d+)$/,'Preparing $1 of $2'],[/^Recuperando imagen (\d+) de (\d+)$/,'Recovering image $1 of $2'],
+ [/^Procesando original (\d+) de (\d+)$/,'Processing original $1 of $2'],
+ [/^No se pudo leer (.+)\. Usá JPG, PNG o WebP estándar\.$/,'Could not read $1. Use standard JPG, PNG or WebP.'],
+ [/^(.+) cm en la foto$/,'$1 cm in the photo'],
+ [/^([\d.,]+) píxeles ocultos$/,'$1 pixels hidden'],
+ [/^La figura ocupa (.+) MB y supera el límite de (.+) MB\.$/,'The figure is $1 MB and exceeds the $2 MB limit.'],
+ [/^Fragmento ilustrado (\d+)$/,'Illustrated fragment $1']
+];
+
+// Idioma de la interfaz: español (original) e inglés.
+// La interfaz está escrita en español. El inglés se aplica REEMPLAZANDO FRASES sobre el DOM,
+// como en CeraMetric: no hay claves sembradas en el HTML. tr() busca la frase entera en EN;
+// si no está, prueba las reglas de EN_RE (frases con números o nombres adentro); si tampoco,
+// la corta por « · » y por oraciones y traduce cada parte. Lo que no encuentra queda en español.
+// Un MutationObserver traduce también lo que el programa escribe en vivo (msg, toast, listas),
+// así que el código de la aplicación casi no necesita llamar a tr(). Los avisos de alert y
+// confirm pasan por tr() porque se envuelven más abajo.
+// Al agregar un texto nuevo en español, sumar su traducción en EN; si falta, se ve en español.
+let LANG='es';
+try{const s=localStorage.getItem('tesela-lang');LANG=s==='en'||s==='es'?s:/^es\b/i.test(navigator.language||'es')?'es':'en'}catch{LANG=/^es\b/i.test(navigator.language||'es')?'es':'en'}
+const i18nNorm=s=>s.replace(/\s+/g,' ').trim();
+function trCore(k){
+ let v=EN[k];if(v!==undefined)return v;
+ if(!/[A-Za-zÁÉÍÓÚáéíóúñÑ¿]/.test(k))return;
+ // Una regla no puede tragarse varias oraciones: si lo capturado contiene un punto seguido de
+ // otra oración, se deja para el corte por oraciones de abajo.
+ for(const [re,rep] of EN_RE){const m=k.match(re);
+  if(m&&!m.slice(1).some(g=>g&&/[.?!]\s+[¿A-ZÁÉÍÓÚÑ\d]/.test(g)))return k.replace(re,rep)}
+ for(const sep of [' · ',/(?<=[.?!])\s+(?=[¿A-ZÁÉÍÓÚÑ\d])/]){
+  const parts=k.split(sep);if(parts.length<2)continue;
+  const out=parts.map(p=>trCore(p));if(out.every(x=>x===undefined))continue;
+  return out.map((x,i)=>x===undefined?parts[i]:x).join(typeof sep==='string'?sep:' ')
+ }
+}
+const trw=s=>{const k=i18nNorm(String(s));return trCore(k)??s};
+function tr(s){
+ if(LANG!=='en'||typeof s!=='string')return s;
+ const k=i18nNorm(s);if(!k)return s;
+ const v=trCore(k);return v===undefined?s:s.replace(s.trim(),()=>v)
+}
+// Registro de lo traducido en el DOM, para volver al español sin recargar la página.
+const I18N=[],I18N_ATTRS=['title','placeholder','aria-label','alt'];
+function trText(n){
+ const p=n.parentNode;
+ if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest('svg,datalist,[data-no-tr]'))return;
+ const o=n.nodeValue,v=tr(o);if(v===o)return;
+ // Una opción sin value usa su texto como valor: se fija el original para no cambiar lo que elige.
+ if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',i18nNorm(o));
+ I18N.push({n,a:null,o,v});n.nodeValue=v
+}
+function trAttr(el,a){
+ const o=el.getAttribute(a);if(!o)return;const v=tr(o);
+ if(v!==o){I18N.push({n:el,a,o,v});el.setAttribute(a,v)}
+}
+function trTree(root){
+ if(LANG!=='en')return;
+ if(root.nodeType===3)return trText(root);
+ if(root.nodeType!==1||root.closest('svg'))return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode())trText(n);
+ for(const el of [root,...root.querySelectorAll('[title],[placeholder],[aria-label],[alt]')])
+  for(const a of I18N_ATTRS)if(el.hasAttribute(a))trAttr(el,a)
+}
+new MutationObserver(list=>{
+ if(LANG!=='en')return;
+ for(const m of list){
+  if(m.type==='childList')m.addedNodes.forEach(trTree);
+  else if(m.type==='characterData')trText(m.target);
+  else trAttr(m.target,m.attributeName)
+ }
+ if(I18N.length>6000){const keep=I18N.filter(r=>r.n.isConnected);I18N.length=0;I18N.push(...keep)}
+}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:I18N_ATTRS});
+{const al=window.alert.bind(window),cf=window.confirm.bind(window);
+ window.alert=m=>al(tr(String(m)));window.confirm=m=>cf(tr(String(m)))}
+// Valores iniciales que el programa escribe en campos (no en texto): se cambian de idioma a mano.
+function i18nDefaults(){
+ const t=document.getElementById('title');
+ for(const [es,en] of [['Nueva lámina','New figure'],['Cerámica · Ejemplo','Pottery · Sample']]){
+  if(LANG==='en'&&t.value===es)t.value=en;else if(LANG==='es'&&t.value===en)t.value=es
+ }
+ // items y selected todavía no existen al arrancar (se declaran más abajo): por eso el try.
+ try{
+  // Solo en el ejemplo: nombres de archivo y descripciones de los fragmentos simulados.
+  if(demo)for(const it of items){
+   it.desc=it.desc.replace(/^(?:Fragmento ilustrado|Illustrated fragment) (\d+)$/,(m,n)=>(LANG==='en'?'Illustrated fragment ':'Fragmento ilustrado ')+n);
+   it.name=it.name.replace(/^(?:Fragmento|Fragment) (\d+\.png)$/,(m,f)=>(LANG==='en'?'Fragment ':'Fragmento ')+f)
+  }
+  const d=document.getElementById('desc');if(d&&items[selected])d.value=items[selected].desc
+ }catch{}
+}
+function setLang(l){
+ if(l!=='es'&&l!=='en')return;
+ const prev=LANG;LANG=l;
+ if(l==='en'&&prev!=='en')trTree(document.body);
+ if(l==='es'&&prev!=='es'){
+  for(let i=I18N.length-1;i>=0;i--){const r=I18N[i];if(!r.n.isConnected)continue;
+   if(r.a){if(r.n.getAttribute(r.a)===r.v)r.n.setAttribute(r.a,r.o)}else if(r.n.nodeValue===r.v)r.n.nodeValue=r.o}
+  I18N.length=0
+ }
+ document.documentElement.lang=l==='en'?'en':'es-AR';
+ document.getElementById('lgEs').classList.toggle('on',l==='es');
+ document.getElementById('lgEn').classList.toggle('on',l==='en');
+ try{localStorage.setItem('tesela-lang',l)}catch{}
+ i18nDefaults();
+ try{sync()}catch{}
+}
+// Al arrancar: el HTML ya está armado; si el idioma es inglés se traduce antes de mostrarse.
+document.documentElement.lang=LANG==='en'?'en':'es-AR';
+document.getElementById('lgEs').classList.toggle('on',LANG==='es');
+document.getElementById('lgEn').classList.toggle('on',LANG==='en');
+document.getElementById('langBtn').onclick=()=>setLang(LANG==='es'?'en':'es');
+if(LANG==='en'){trTree(document.body);i18nDefaults()}
+
+
 // Interfaz, estado del documento y utilitarios locales.
 const $=id=>document.getElementById(id), $$=s=>Array.from(document.querySelectorAll(s));
 const icons={
@@ -631,7 +1052,7 @@ for(const b of $$('[data-icon]')){
  icon.innerHTML='<path d="'+icons[b.dataset.icon]+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>';
  if(b.title)b.setAttribute('aria-label',b.title);b.prepend(icon);
 }
-const clamp=(n,a,b)=>Math.max(a,Math.min(n,b)), nice=(n,d=2)=>n.toLocaleString('es-AR',{maximumFractionDigits:d});
+const clamp=(n,a,b)=>Math.max(a,Math.min(n,b)), nice=(n,d=2)=>n.toLocaleString(LANG==='en'?'en-US':'es-AR',{maximumFractionDigits:d});
 const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 const waitPaint=()=>new Promise(resolve=>setTimeout(resolve,18));
 const blobby=(c,m='image/png',q)=>new Promise((ok,fail)=>c.toBlob(b=>b?ok(b):fail(Error('El navegador no pudo crear la imagen. Reducí el tamaño de salida.')),m,q));
@@ -649,7 +1070,7 @@ async function work(label,fn){
 }
 $('busy').oncancel=e=>e.preventDefault();
 $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-const title=()=>$('title').value.trim()||'Lámina';
+const title=()=>$('title').value.trim()||tr('Lámina');
 const fileName=()=>title().replace(/[<>:"/\\|?*]/g,'-').slice(0,95);
 function saveAs(blob,name){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
@@ -2221,7 +2642,7 @@ function journalEditor(p=null){
   const f=$(id);
   if(f.type==='checkbox')f.checked=!!p?.[key];else f.value=p?.[key]||''
  }
- if(base)$('jName').value=p.name.slice(0,100)+' · copia';
+ if(base)$('jName').value=p.name.slice(0,100)+' · '+tr('copia');
  $('pixels').open=!!(p&&(p.minPx||p.minPy||p.pxW||p.pxH));
  msg('formTitle',base?'Personalizar una copia':p?'Mi perfil editorial':'Agregar revista');
  msg('parseInfo',p?'Podés modificar los valores.':'Pegá las pautas gráficas o cargá los campos a mano.');
@@ -2524,7 +2945,7 @@ function replace(list,config,projectName,example=false,artState=fresh(),fmt='png
  items=list;cfg=config;demo=example;selected=0;zoom=1;$('title').value=projectName;
  dirty(false);sync();$('list').scrollTop=0
 }
-$('new').onclick=()=>{if(canReplace())replace([],defaults(),'Nueva lámina')};
+$('new').onclick=()=>{if(canReplace())replace([],defaults(),tr('Nueva lámina'))};
 $('import').onclick=$('start').onclick=()=>$('files').click();
 function importPhotos(files){
  if(!files.length||working||cropDraft)return;
@@ -2542,7 +2963,7 @@ function importPhotos(files){
   }
   if(tmp.length){
    if(!demo)checkpoint();
-   if(demo){const profile=art.journal;replace([],defaults(),'Nueva lámina');art.journal=profile;fillProfiles()}
+   if(demo){const profile=art.journal;replace([],defaults(),tr('Nueva lámina'));art.journal=profile;fillProfiles()}
    selected=items.length;items.push(...tmp);if(cfg.mode==='same')cfg.mode='each';
    dirty();refresh();reveal();if(art.journal){const restorePane=document.querySelector('[data-pane][aria-pressed=true]').dataset.pane;setJournal(art.journal);setPane(restorePane)}
   }
@@ -2949,7 +3370,7 @@ $('cutPng').onclick=()=>work('Preparando el recorte…',async()=>{
  const out=canvas(box[2],box[3]);
  try{
   out.getContext('2d').drawImage(m.view,...box,0,0,out.width,out.height);
-  saveAs(await blobby(out),it.name.replace(/\.[^.]+$/,'')+'-recorte.png');
+  saveAs(await blobby(out),it.name.replace(/\.[^.]+$/,'')+(LANG==='en'?'-cutout.png':'-recorte.png'));
   msg('edHint','Recorte descargado. Aplicá los cambios para conservarlos en la lámina.')
  }finally{out.width=0}
 });
@@ -3042,7 +3463,7 @@ function docxCaption(text){
 }
 function makeCaption(){
  const body=items.map((t,i)=>(cfg.labels==='off'?'':ref(i)+') ')+(t.desc.trim()||t.name)).join('. ');
- return 'Figura '+Math.max(1,Math.floor(Number($('figNo').value)))+'. '+title()+'. '+body.replace(/[.]+$/,'')+'.'
+ return tr('Figura')+' '+Math.max(1,Math.floor(Number($('figNo').value)))+'. '+title()+'. '+body.replace(/[.]+$/,'')+'.'
 }
 function captionText(){
  const text=makeCaption(),n=Array.from(text).length,max=art.journal?.max,words=art.journal?.words,m=wordCount(text);
@@ -3193,7 +3614,7 @@ $('download').onclick=()=>{
  $('expDlg').close();work('Generando la figura…',async()=>{
   const blob=await exportFigure(),p=art.journal;
   if(p?.mb&&blob.size>p.mb*1e6&&!confirm('La figura ocupa '+nice(blob.size/1e6,3)+' MB y supera el límite de '+nice(p.mb,3)+' MB. La compresión disponible no alcanza. ¿Descargar igual para revisión?'))return;
-  saveAs(blob,fileName()+($('grayOut').checked?'-grises':'')+'-'+cfg.dpi+'ppp.'+({ 'image/jpeg':'jpg','image/png':'png','image/tiff':'tif' }[blob.type]));
+  saveAs(blob,fileName()+($('grayOut').checked?(LANG==='en'?'-greyscale':'-grises'):'')+'-'+cfg.dpi+(LANG==='en'?'dpi.':'ppp.')+({ 'image/jpeg':'jpg','image/png':'png','image/tiff':'tif' }[blob.type]));
   toast('Descarga iniciada · '+nice(blob.size/1e6,3)+' MB · '+cfg.dpi+' ppp'+(lastExport.quality?' · JPG '+lastExport.quality+' %':''))
  })
 };
@@ -3311,7 +3732,7 @@ async function specimen(i){
  for(let k=1;k<=3;k+=2)g.fillRect(x+len*k/4,982,len/4-2,26);
  g.fillStyle='#222';g.font='32px Arial';g.textAlign='center';g.fillText('2 cm',700,1055);
  const blob=await blobby(c);c.width=0;
- const t=baseItem(blob,'Fragmento 0'+(i+1)+'.png');t.desc='Fragmento ilustrado '+(i+1);
+ const t=baseItem(blob,tr('Fragmento')+' 0'+(i+1)+'.png');t.desc=tr('Fragmento ilustrado')+' '+(i+1);
  t.crop=[0,0,1400,950];t.cal={a:{x,y:995},b:{x:x+len,y:995},cm:2};
  t.ops=[{tool:'fill',x:1,y:1,tol:14}];return prepare(t)
 }
@@ -3319,7 +3740,7 @@ function loadExample(){
  if(!canReplace())return;
  work('Preparando la colección de ejemplo…',async()=>{
   const samples=[];for(let i=0;i<6;i++)samples.push(await specimen(i));
-  replace(samples,{...defaults(),mode:'same',cols:3},'Cerámica · Ejemplo',true)
+  replace(samples,{...defaults(),mode:'same',cols:3},tr('Cerámica · Ejemplo'),true)
  })
 }
 $('demo').onclick=$('try').onclick=loadExample;
