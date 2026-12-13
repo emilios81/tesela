@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>LÁMINA 0.4 · LATDAA</title>
+<title>LÁMINA 0.5 · LATDAA</title>
 <style>
 :root{--ink:#1e3435;--dim:#526867;--rule:#dce3e0;--wash:#f4f6f4;--pine:#145d56;--deep:#123a39;--pale:#e4f2ef;--rust:#b04c2a;--paper:white;--shadow:0 4px 16px #132f3115}
 *{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}body,button,input,select,textarea{font-family:"Segoe UI",system-ui,sans-serif}
@@ -61,7 +61,14 @@ header{height:64px}header .export{background:#f4c99c}
 .bar .tiny{font-size:12.5px;font-weight:600}
 .bar .row{gap:3px}.sep{width:1px;height:16px;background:#d2dcda;margin:0 5px}
 #zm{margin-left:auto}#context{font-size:12px;color:var(--dim);padding:5px 15px;min-height:36px;background:#f4f7f6;border-bottom:1px solid var(--rule)}
-#cropBar{font-size:12px;font-weight:600;background:#ffebd3;border-bottom:1px solid #eab584;padding:9px 15px;color:#623621}
+#cropBar{container-type:inline-size;flex:none;font-size:12px;background:#f1f7f5;border-bottom:1px solid #bdcfca;padding:8px 12px;color:var(--pine);box-shadow:inset 3px 0 #1f746b}
+#cropBar .row{gap:6px}#cropBar .spread{gap:5px}#cropBar .spread+.spread{margin-top:6px}
+#cropBar label{color:var(--pine);font-weight:650}#cropRatio{width:98px;font-size:13px;color:var(--pine);font-weight:650;height:30px;padding-left:9px;border-color:#9fbdb6}
+#cropMsg{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}#cropHint{font-size:11.5px;color:#46635d}
+#cropBar button{gap:4px}#cropBar .icon{width:15px}
+@container (max-width:540px){#cropHint{display:none}#cropBar .spread:last-child{justify-content:flex-end}}
+@container (max-width:430px){#cropBar .tiny{font-size:11px;padding:0 6px}#cropBar .row{gap:4px}#cropRatio{width:73px;padding-left:5px}#cropBar label{font-size:11px}#flipCrop span{display:none}#cropMsg{font-size:11px}}
+@container (max-width:345px){#cropBar .spread:last-child{justify-content:space-between}#cropBar .tiny{padding:0 4px}#cropBar .spread:last-child .icon{display:none}#cropBar .row{gap:2px}#cropBar label{font-size:0}}
 #desk{background-color:#e7ecea;background-image:radial-gradient(#9dafab70 .85px,transparent .9px);background-size:17px 17px}
 #plate{touch-action:none;user-select:none}
 #sheetFrame{overflow:hidden}#hoverCell{border:1.5px dashed #117e72;box-shadow:0 0 0 1px #ffffffa0}
@@ -240,9 +247,24 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
     <button class="tiny square flat" id="plus" data-icon="plus" title="Acercar"></button>
    </div>
   </div>
-  <div id="cropBar" class="spread wrap" hidden>
-    <span id="cropMsg"></span>
-    <div class="row wrap"><button id="snug" class="tiny">Ceñir</button><button class="tiny" id="uncrop">Hoja entera</button><button class="tiny flat" id="stopCrop">Cancelar</button><button class="primary tiny" id="keepCrop" data-icon="check">Aplicar recorte</button></div>
+  <div id="cropBar" hidden>
+    <div class="spread wrap">
+     <div class="row">
+      <label class="row" for="cropRatio">Proporción
+       <select id="cropRatio" aria-label="Proporción del recorte, ancho por alto" title="Ancho por alto">
+        <option value="free">Libre</option><option>1:1</option>
+        <optgroup label="Vertical"><option>2:3</option><option>3:4</option><option>4:5</option><option>6:7</option><option>9:16</option></optgroup>
+        <optgroup label="Horizontal"><option>3:2</option><option>4:3</option><option>5:4</option><option>7:6</option><option>16:9</option></optgroup>
+       </select>
+      </label>
+      <button id="flipCrop" class="tiny" data-icon="swapRatio" title="Invertir ancho y alto" aria-label="Invertir ancho y alto"><span>Invertir</span></button>
+     </div>
+     <span id="cropMsg"></span>
+    </div>
+    <div class="spread wrap">
+     <span id="cropHint">Mové el marco desde adentro.</span>
+     <div class="row wrap"><button id="snug" class="tiny" title="Ajustar a las piezas y sus rótulos">Ceñir</button><button class="tiny" id="uncrop" title="Volver a la hoja completa en modo libre">Hoja entera</button><button class="tiny flat" id="stopCrop">Cancelar</button><button class="primary tiny" id="keepCrop" data-icon="check">Aplicar recorte</button></div>
+    </div>
   </div>
   <div class="spread wrap" id="context">
    <span class="row"><span id="sample" class="tag" hidden>Ejemplo</span><span id="how">Arrastrá una imagen, un rótulo o una escala.</span></span>
@@ -330,7 +352,7 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
    </div>
   </div>
 
-  <div id="credit" class="spread"><small class="row"><i data-icon="lock"></i>Trabajo local</small><small>LATDAA · 0.4</small></div>
+  <div id="credit" class="spread"><small class="row"><i data-icon="lock"></i>Trabajo local</small><small>LATDAA · 0.5</small></div>
  </aside>
 
 </div>
@@ -474,14 +496,16 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
  <p class="help">Para seguir editando, guardá también el proyecto con el botón Guardar.</p></div>
  <div class="dFoot"><button data-close>Cancelar</button><button id="download" class="primary" data-icon="download">Descargar figura</button></div>
 </dialog>
-<dialog id="guide"><div class="dHead"><h2>Guía rápida · LÁMINA 0.4</h2><button data-close data-icon="x" class="flat" title="Cerrar"></button></div>
+<dialog id="guide"><div class="dHead"><h2>Guía rápida · LÁMINA 0.5</h2><button data-close data-icon="x" class="flat" title="Cerrar"></button></div>
  <div class="dBody stack"><ol>
  <li><b>Agregá fotos.</b> Usá JPG, PNG o WebP. El ejemplo inicial contiene ilustraciones simuladas y se reemplaza en la primera importación.</li>
  <li><b>Calibrá.</b> Abrí una pieza con doble clic. Marcá los dos extremos de una distancia conocida en el mismo plano que el objeto, indicá la medida y pulsá Fijar calibración. Si replicás la calibración, verificá la misma escala en píxeles por cm en todas las fotos.</li>
  <li><b>Revisá la máscara.</b> Con Fondo hacé clic en el área que querés ocultar. Ajustá la tolerancia y revisá los bordes con Máscara roja. En Borrar y Recuperar usá Ctrl + rueda o el deslizador para cambiar el diámetro. La rueda sola ajusta el zoom.</li>
- <li><b>Recortá la foto.</b> Arrastrá cualquiera de las cuatro esquinas del marco o dibujá otro rectángulo. Una vez definido, arrastrá su interior para moverlo. Podés dejar afuera la regla sin perder la calibración. Confirmá con Aplicar a la lámina.</li>
+ <li><b>Recortá la foto.</b> Arrastrá el centro de un lado para ajustar solo ese borde, o una esquina para cambiar ancho y alto juntos. Mové el marco desde adentro o trazá otro desde afuera. Podés dejar afuera la regla sin perder la calibración. Confirmá con Aplicar a la lámina.</li>
  <li><b>Componé.</b> Arrastrá las miniaturas para reordenar. En Común se respeta la proporción entre los objetos calibrados. Individual ajusta cada foto a su celda. Sin barra ajusta libremente los tamaños.</li>
- <li><b>Diseñá el conjunto.</b> Arrastrá una pieza, letra, barra o texto en la hoja. Con Recortar conjunto trazá el marco y pulsá Aplicar recorte. Quitar recorte recupera toda la hoja. Usá Ctrl+Z para deshacer.</li><li><b>Revistas.</b> Abrí Explorar catálogo para buscar, revisar y aplicar una revista. Con Agregar revista podés pegar normas, corregir los datos y elegir Solo guardar. Las estrellas marcan favoritas. Al seleccionarlo se ajustan tamaño, resolución, formato y rótulos reconocidos. Revisá las advertencias. Respaldá las revistas antes de cambiar de navegador o mover la aplicación.</li><li><b>Guardá y exportá.</b> El proyecto .lamina incluye las fotos originales y los ajustes. Guardalo antes de cerrar. La salida JPG, PNG o TIFF usa los píxeles disponibles de cada foto y marca la resolución elegida.</li>
+ <li><b>Diseñá el conjunto.</b> Arrastrá una pieza, letra, barra o texto en la hoja. Usá Ctrl+Z para deshacer.</li>
+ <li><b>Recortá el conjunto.</b> En Recortar conjunto elegí Libre o una proporción fija de ancho por alto. Invertir intercambia ancho y alto. Ajustá los bordes y mové el marco desde adentro. Hoja entera vuelve al modo libre. Confirmá con Aplicar recorte. Quitar recorte recupera toda la hoja.</li>
+ <li><b>Revistas.</b> Abrí Explorar catálogo para buscar, revisar y aplicar una revista. Con Agregar revista podés pegar normas, corregir los datos y elegir Solo guardar. Las estrellas marcan favoritas. Al seleccionarlo se ajustan tamaño, resolución, formato y rótulos reconocidos. Revisá las advertencias. Respaldá las revistas antes de cambiar de navegador o mover la aplicación.</li><li><b>Guardá y exportá.</b> El proyecto .lamina incluye las fotos originales y los ajustes. Guardalo antes de cerrar. La salida JPG, PNG o TIFF usa los píxeles disponibles de cada foto y marca la resolución elegida.</li>
  </ol><p class="help">La calibración no corrige perspectiva, profundidad ni distorsión óptica. La imagen final usa color sRGB de navegador. Verificá la figura antes de publicar.</p>
  </div><div class="dFoot"><button data-close class="primary">Entendido</button></div>
 </dialog>
@@ -490,6 +514,7 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
 // Interfaz, estado del documento y utilitarios locales.
 const $=id=>document.getElementById(id), $$=s=>Array.from(document.querySelectorAll(s));
 const icons={
+swapRatio:'M4 8h16l-4-4M20 16H4l4 4',
 addtext:'M4 7V4h16v3M12 4v16M8 20h8',read:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
 plus:'M5 12h14M12 5v14',minus:'M5 12h14',x:'M6 6l12 12M6 18 18 6',new:'M13 3H5v18h14V9Zm0 0v6h6M9 14h6m-3-3v6',
 save:'M3 3h14l4 4v14H3ZM7 3v6h9V3M7 21v-8h10v8',folder:'M2 18V5h7l3 3h8v3M2 19l3-8h17l-3 8Z',
@@ -633,7 +658,7 @@ async function prepare(it){
 // Geometría compartida entre pantalla y exportación. Todas las distancias se calculan en mm.
 // El espacio de edición siempre usa mm de la hoja completa.
 // El encuadre determina qué parte se ve. La reducción editorial solo cambia el tamaño de impresión.
-const fresh=()=>({cut:null,ratio:1,anchor:'tl',badge:'plain',style:'blocks',thick:1,scaleColor:'auto',division:5,units:'auto',contrast:false,texts:[],common:null,journal:null});
+const fresh=()=>({cut:null,cutPreset:'free',ratio:1,anchor:'tl',badge:'plain',style:'blocks',thick:1,scaleColor:'auto',division:5,units:'auto',contrast:false,texts:[],common:null,journal:null});
 let art=fresh(),cropDraft=null,drag=null,hot=null,wordIndex=-1,profileSize=null,redraw=0;
 let past=[],future=[],lastProfileMessage='';
 const styles={blocks:'Segmentada',chess:'Damero',numeric:'Numerada',survey:'Bicolor',rules:'Graduada',line:'Trazo sólido',twin:'Doble línea',classic:'Terminales'};
@@ -666,9 +691,25 @@ function sheetBox(W=cfg.width*10,H=cfg.height*10){
 function actual(){
  const box=sheetBox();return [box.w*art.ratio/10,box.h*art.ratio/10]
 }
-function outputSize(){
+function outputSize(cm=actual(),preset=art.cutPreset){
  const caps=[art.journal?.w,art.journal?.h];
- return actual().map((v,i)=>{
+ if(preset!=='free'){
+  // El par de enteros conserva la proporción exacta también en el archivo.
+  const unit=preset.split(':').map(Number);
+  let lo=1,hi=Infinity;
+  for(const i of [0,1]){
+   const min=i?art.journal?.minH:art.journal?.minW,step=cfg.dpi/(2.54*unit[i]);
+   const maxPx=i?art.journal?.pxH:art.journal?.pxW,minPx=i?art.journal?.minPy:art.journal?.minPx;
+   const px=cm[i]*cfg.dpi/2.54;
+   if(maxPx&&px<=maxPx+1e-7)hi=Math.min(hi,Math.floor(maxPx/unit[i]));
+   if(minPx&&px>=minPx-1e-7)lo=Math.max(lo,Math.ceil(minPx/unit[i]));
+   if(caps[i]&&cm[i]<=caps[i]+1e-7)hi=Math.min(hi,Math.floor(caps[i]*step+1e-7));
+   if(min&&cm[i]>=min-1e-7)lo=Math.max(lo,Math.ceil(min*step-1e-7))
+  }
+  const n=clamp(Math.round(cm[0]*cfg.dpi/(2.54*unit[0])),lo<=hi?lo:1,hi);
+  return unit.map(v=>v*n)
+ }
+ return cm.map((v,i)=>{
   const px=v*cfg.dpi/2.54,n=Math.round(px);
   const floor=i?art.journal?.minH:art.journal?.minW;
   if(floor&&floor!==caps[i]&&v>=floor-1e-7&&n<floor*cfg.dpi/2.54)return Math.ceil(px-1e-7);
@@ -878,18 +919,23 @@ function fitSheet(){
 function syncArt(){
  for(const key of ['anchor','badge','style'])for(const b of $$('[data-'+key+']'))b.setAttribute('aria-pressed',b.dataset[key]===art[key]);
  $('thick').value=art.thick;$('scaleColor').value=art.scaleColor;$('division').value=art.division;$('units').value=art.units;$('contrast').checked=art.contrast;
- hide('fullAgain',!art.cut||!!cropDraft);hide('cropBar',!cropDraft);hide('context',!!cropDraft);
+ hide('fullAgain',(!art.cut&&art.cutPreset==='free')||!!cropDraft);hide('cropBar',!cropDraft);hide('context',!!cropDraft);
  $('cropFig').setAttribute('aria-pressed',!!cropDraft);
  hide('cropOverlay',!cropDraft);
  $('newTxt').disabled=$('moreText').disabled=$('cropFig').disabled=!items.length;
  $('centerAll').disabled=!items.length;
  historyUI();
 }
+function showDimensions(cm=actual(),preset=art.cutPreset){
+ const [w,h]=outputSize(cm,preset),out=cm.map(k=>nice(k,2)).join(' × ')+' cm';
+ msg('sheetDim',out+'  ·  '+w+' × '+h+' px');msg('finalMeasure',out);
+ if(cropDraft)msg('cropMsg',out);
+ return [w,h]
+}
 function render(){
  const n=items.length;hide('blank',!!n);hide('sheetFrame',!n);hide('hoverCell');
  $('export').disabled=$('save').disabled=$('caption').disabled=!n||!!cropDraft;
- const [w,h]=outputSize(),out=actual().map(k=>nice(k,2)).join(' × ')+' cm';
- msg('sheetDim',out+'  ·  '+w+' × '+h+' px');msg('finalMeasure',out);
+ const [w,h]=showDimensions();
  const count=items.filter(it=>metrics(it)>0).length;
  $('copyCal').disabled=n<2||!metrics(items[selected]||{});
  $$('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===cfg.mode);b.disabled=b.dataset.mode==='same'&&(!n||count!==n)});
@@ -1008,63 +1054,110 @@ function paintCrop(){
  for(let i=1;i<=2;i++){
   g.beginPath();g.moveTo(x+i*a/3,y);g.lineTo(x+i*a/3,y+b);g.moveTo(x,y+i*b/3);g.lineTo(x+a,y+i*b/3);g.stroke()
  }
- // Las cuatro esquinas se distinguen de las guías para ajustar un solo borde.
- g.fillStyle='#fff';g.strokeStyle='#0e6158';g.lineWidth=1.4;
- for(const [cx,cy,dx,dy] of [[x,y+b/2,5,15],[x+a,y+b/2,5,15],[x+a/2,y,15,5],[x+a/2,y+b,15,5]]){
-  if((dx===5?b:a)<48)continue;
-  const xx=clamp(cx,dx/2+1,w-dx/2-1)-dx/2,yy=clamp(cy,dy/2+1,h-dy/2-1)-dy/2;
-  g.fillRect(xx,yy,dx,dy);g.strokeRect(xx,yy,dx,dy)
- }
+ for(const [side,cx,cy] of midpoints(x,y,a,b))edgeGrip(g,side,clamp(cx,5,w-5),clamp(cy,5,h-5),drag?.handle===side);
  for(const cx of [x,x+a])for(const cy of [y,y+b])cornerGrip(g,clamp(cx,7,w-7),clamp(cy,7,h-7));
- msg('cropMsg',nice(cropDraft[2]*cfg.width*art.ratio)+' × '+nice(cropDraft[3]*cfg.height*art.ratio)+' cm · Arrastrá los bordes o trazá un marco nuevo.')
+ showDimensions([cropDraft[2]*cfg.width*art.ratio,cropDraft[3]*cfg.height*art.ratio],ratioMenu.value);
+ msg('cropHint',isFull(cropDraft)?'Trazá un marco o ajustá los bordes.':'Mové el marco desde adentro.')
 }
-function cropHandle(p){
+// Los límites se expresan como fracciones de la hoja. El formato se mide en cm.
+const ratioMenu=$('cropRatio'),isFull=box=>box[2]>1-1e-10&&box[3]>1-1e-10;
+let cropBasis=null;
+function normalRatio(key,config=cfg){
+ if(key==='free')return 0;
+ const [a,b]=key.split(':').map(Number);
+ return a*config.height/(b*config.width)
+}
+function fitPreset(box,key,enclose=false){
+ const [x,y,w,h]=box,k=normalRatio(key);
+ if(!k)return [...box];
+ // Cambiar de formato conserva el centro y, si hay espacio, el área del marco.
+ const maxW=Math.min(1,k),minW=.015*Math.max(1,k);
+ const a=clamp(enclose?Math.max(w,h*k):Math.sqrt(w*h*k),minW,maxW),b=a/k;
+ return [clamp(x+(w-a)/2,0,1-a),clamp(y+(h-b)/2,0,1-b),a,b]
+}
+function choosePreset(key){
+ ratioMenu.value=key;
+ $('flipCrop').disabled=key==='free'||key==='1:1';
+ if(key!=='free')cropDraft=fitPreset(cropBasis,key);
+ paintCrop()
+}
+ratioMenu.onchange=()=>choosePreset(ratioMenu.value);
+$('flipCrop').onclick=()=>choosePreset(ratioMenu.value.split(':').reverse().join(':'));
+function cropHandle(p,touch=false){
  const [x,y,w,h]=cropDraft,X=p.x/layout.W,Y=p.y/layout.H;
- const sx=11/$('plate').clientWidth,sy=11/$('plate').clientHeight;
- const col=Math.abs(X-x)<sx?'w':Math.abs(X-x-w)<sx?'e':'',row=Math.abs(Y-y)<sy?'n':Math.abs(Y-y-h)<sy?'s':'';
- const on=Y>=y-sy&&Y<=y+h+sy&&X>=x-sx&&X<=x+w+sx;
- return on&&row+col?row+col:'new'
+ const radius=touch?21:11,sx=radius/plate.clientWidth,sy=radius/plate.clientHeight;
+ const col=Math.min(Math.abs(X-x),Math.abs(X-x-w))<=sx?(X<x+w/2?'w':'e'):'';
+ const row=Math.min(Math.abs(Y-y),Math.abs(Y-y-h))<=sy?(Y<y+h/2?'n':'s'):'';
+ if(X>=x-sx&&X<=x+w+sx&&Y>=y-sy&&Y<=y+h+sy&&(row||col))return row+col;
+ if(!isFull(cropDraft)&&X>x&&X<x+w&&Y>y&&Y<y+h)return 'move';
+ return 'new'
+}
+function resizeFrame(origin,handle,start,p,k){
+ const [x,y,w,h]=origin,dx=p.x-start.x,dy=p.y-start.y;
+ if(handle==='move')return [clamp(x+dx,0,1-w),clamp(y+dy,0,1-h),w,h];
+ const fresh=handle==='new';
+ // Signo de la esquina móvil. Cero identifica el eje centrado de un tirador lateral.
+ const sx=fresh?(dx<0?-1:1):handle.includes('w')?-1:handle.includes('e')?1:0;
+ const sy=fresh?(dy<0?-1:1):handle.includes('n')?-1:handle.includes('s')?1:0;
+ const ax=fresh?start.x:x+(1-sx)*w/2,ay=fresh?start.y:y+(1-sy)*h/2;
+ const room=(pos,sign)=>sign>0?1-pos:sign<0?pos:2*Math.min(pos,1-pos);
+ const maxW=room(ax,sx),maxH=room(ay,sy);
+ let a=fresh?Math.abs(dx):w+sx*dx,b=fresh?Math.abs(dy):h+sy*dy;
+ if(k){
+  // Proyección sobre la diagonal en medidas físicas. El lado opuesto queda fijo.
+  const q=k*cfg.width/cfg.height;
+  const target=!sx?b*k:!sy?a:fresh?Math.max(a,b*k):(a*q*q+b*k)/(1+q*q);
+  const limit=Math.min(maxW,maxH*k),minimum=.015*Math.max(1,k);
+  if(limit<minimum-1e-10||fresh&&target<minimum)return null;
+  a=Math.min(limit,Math.max(minimum,target));b=a/k
+ }else{
+  if(fresh&&(a<.015||b<.015))return null;
+  a=Math.min(maxW,Math.max(.015,a));b=Math.min(maxH,Math.max(.015,b))
+ }
+ return [clamp(ax-(1-sx)*a/2,0,1-a),clamp(ay-(1-sy)*b/2,0,1-b),a,b]
 }
 function cropMove(p){
  const {start,handle,origin}=drag;
- const X=clamp(p.x/layout.W,0,1),Y=clamp(p.y/layout.H,0,1);
- let [l,t,w,h]=origin,r=l+w,b=t+h;
- if(handle==='new'){
-  l=start.x/layout.W;t=start.y/layout.H;r=X;b=Y
- }else{
-  if(handle.includes('w'))l=X;if(handle.includes('e'))r=X;
-  if(handle.includes('n'))t=Y;if(handle.includes('s'))b=Y
- }
- if(Math.abs(r-l)>.015&&Math.abs(b-t)>.015){
-  cropDraft=[Math.max(0,Math.min(l,r)),Math.max(0,Math.min(t,b)),Math.abs(r-l),Math.abs(b-t)];paintCrop()
- }
+ const norm=t=>({x:clamp(t.x/layout.W,0,1),y:clamp(t.y/layout.H,0,1)});
+ const frame=resizeFrame(origin,handle,norm(start),norm(p),normalRatio(ratioMenu.value));
+ if(frame){cropBasis=cropDraft=frame;paintCrop()}
 }
 function toggleCrop(start){
- drag=null;cropDraft=start?(art.cut?[...art.cut]:[0,0,1,1]):null;
+ drag=null;cropBasis=cropDraft=start?(art.cut?[...art.cut]:[0,0,1,1]):null;
+ ratioMenu.value=art.cutPreset;
+ $('flipCrop').disabled=art.cutPreset==='free'||art.cutPreset==='1:1';
  for(const el of $$('aside,header,#toolsFig'))el.inert=start;
- $('plate').style.cursor=start?'crosshair':'default';msg('how',baseHint);
+ plate.style.cursor=start?'crosshair':'default';msg('how',baseHint);
  render()
 }
 $('cropFig').onclick=()=>toggleCrop(true);$('stopCrop').onclick=()=>toggleCrop(false);
-$('uncrop').onclick=()=>{cropDraft=[0,0,1,1];paintCrop()};
+$('uncrop').onclick=()=>{cropBasis=cropDraft=[0,0,1,1];choosePreset('free')};
 $('snug').onclick=()=>{
  const q=layout.layers,dx=1.4;
  const x=Math.max(0,Math.min(...q.map(a=>a.x-a.w/2))-dx),y=Math.max(0,Math.min(...q.map(a=>a.y-a.h/2))-dx);
  const r=Math.min(layout.W,Math.max(...q.map(a=>a.x+a.w/2))+dx),b=Math.min(layout.H,Math.max(...q.map(a=>a.y+a.h/2))+dx);
- cropDraft=[x/layout.W,y/layout.H,(r-x)/layout.W,(b-y)/layout.H];paintCrop()
+ const bounds=[x/layout.W,y/layout.H,(r-x)/layout.W,(b-y)/layout.H];
+ if(bounds[2]<=.01||bounds[3]<=.01)return toast('No se pudo ceñir el conjunto dentro de la hoja.');
+ const frame=fitPreset(bounds,ratioMenu.value,true);
+ if(frame[2]+1e-9<bounds[2]||frame[3]+1e-9<bounds[3])return toast('El conjunto no entra en '+ratioMenu.value+'. Probá invertir la proporción o elegí Libre.');
+ cropBasis=cropDraft=frame;paintCrop()
 };
 $('keepCrop').onclick=()=>{
- const previous=art.cut;art.cut=cropDraft[2]>.99999&&cropDraft[3]>.99999?null:[...cropDraft];
- const check=buildLayout();const cut=art.cut;art.cut=previous;
+ const cut=isFull(cropDraft)?null:[...cropDraft],previous=art.cut;
+ art.cut=cut;const check=buildLayout();art.cut=previous;
  if(check.error||!check.cells.some(c=>c.show)){alert(check.error||'El recorte debe incluir al menos una imagen.');return}
- checkpoint();art.cut=cut;dirty();toggleCrop(false);if(check.warnings.length)toast(check.warnings[0])
+ checkpoint();art.cut=cut;art.cutPreset=ratioMenu.value;dirty();toggleCrop(false);if(check.warnings.length)toast(check.warnings[0])
 };
-$('fullAgain').onclick=()=>{checkpoint();art.cut=null;dirty();render()};
+$('fullAgain').onclick=()=>{checkpoint();art.cut=null;art.cutPreset='free';dirty();render()};
 const plate=$('plate');
 plate.onpointerdown=ev=>{
  if(ev.button!==0||drag||!layout?.layers)return;
  const start=onPaper(ev);plate.setPointerCapture(ev.pointerId);
- if(cropDraft){drag={start,handle:cropHandle(start),origin:[...cropDraft]};return}
+ if(cropDraft){
+  const handle=cropHandle(start,ev.pointerType==='touch');
+  drag={start,handle,origin:[...cropDraft],id:ev.pointerId,basis:cropBasis};
+  plate.style.cursor=handle==='move'?'grabbing':gripCursor(handle);paintCrop();return
+ }
  const a=hitLayer(start);if(!a)return;
  if(a.i>=0&&a.kind!=='text')select(a.i);
  const prev=a.kind==='piece'?(moveOf(items[a.i]).shift||[0,0]):null;
@@ -1074,8 +1167,8 @@ plate.onpointermove=ev=>{
  if(!layout?.layers)return;
  const p=onPaper(ev);
  if(cropDraft){
-  if(drag)cropMove(p);
-  else{const h=cropHandle(p);plate.style.cursor=h==='new'?'crosshair':h+'-resize'}
+  if(drag){if(drag.id===ev.pointerId)cropMove(p)}
+  else plate.style.cursor=gripCursor(cropHandle(p));
   return
  }
  if(!drag){
@@ -1089,8 +1182,14 @@ plate.onpointermove=ev=>{
  plate.style.cursor='grabbing';positionLayer(a,dx,dy);
  if(!redraw)redraw=requestAnimationFrame(()=>{redraw=0;if(!drag?.a)return;layout=buildLayout();preview();outline(layout.layers.find(b=>b.kind===a.kind&&b.i===a.i))})
 };
-function finishDrag(){
+function finishDrag(ev){
  if(!drag)return;
+ if(cropDraft){
+  if(ev.pointerId!==drag.id)return;
+  if(ev.type==='pointerup')cropMove(onPaper(ev));
+  else{cropDraft=drag.origin;cropBasis=drag.basis}
+  drag=null;plate.style.cursor=gripCursor(cropHandle(onPaper(ev)));paintCrop();return
+ }
  if(redraw){cancelAnimationFrame(redraw);redraw=0}
  const moved=drag.moved;drag=null;
  if(moved)render();plate.style.cursor=cropDraft?'crosshair':'grab'
@@ -1870,7 +1969,7 @@ $('profileFile').onchange=async e=>{
   if(f.size>10000000)throw Error();
   const n=importData(JSON.parse(await f.text()));
   persist();fillProfiles();updateJournal();toast('Perfiles agregados: '+n+'. Se conservaron los existentes.')
- }catch{alert('Elegí un respaldo de revistas de LÁMINA 0.2, 0.3 o 0.4 en formato JSON.')}
+ }catch{alert('Elegí un respaldo de revistas de LÁMINA 0.2 a 0.5 en formato JSON.')}
 };
 
 // Detecta solo las condiciones presentes en el fragmento. Los valores en conflicto se revisan.
@@ -2089,6 +2188,10 @@ for(const k of Object.keys(defaults()))if($(k))$(k).onchange=e=>{
  const f=e.target;checkpoint();
  if(typeof cfg[k]==='number')cfg[k]=f.value===''?cfg[k]:clamp(Number(f.value),Number(f.min||0),Number(f.max||9999));
  else cfg[k]=f.value;
+ if((k==='width'||k==='height')&&art.cutPreset!=='free'){
+  art.cut=fitPreset(art.cut||[0,0,1,1],art.cutPreset);
+  if(isFull(art.cut))art.cut=null
+ }
  f.value=String(cfg[k]);dirty();if(k==='labels')refresh();else render()
 };
 $$('[data-mode]').forEach(b=>b.onclick=()=>{checkpoint();cfg.mode=b.dataset.mode;dirty();render()});
@@ -2139,7 +2242,7 @@ window.ondrop=e=>{hide('drop');if(!isFile(e))return;e.preventDefault();if(cropDr
 // Editor no destructivo. Coordenadas de trabajo en píxeles de la fuente sin girar.
 const hints={
  scale:'Marcá dos extremos de la regla en la foto original y fijá la distancia. El recorte puede dejar la regla afuera.',
- crop:'Arrastrá una esquina o trazá un rectángulo. La calibración se conserva.',
+ crop:'Arrastrá una esquina o el centro de un lado. También podés dibujar el marco sobre la foto.',
  fill:'Hacé clic sobre el fondo uniforme. Solo se ocultan píxeles conectados de color similar. Verificá sombras y bordes.',
  erase:'Pintá para ocultar zonas de la foto. El círculo sobre la imagen indica cuánto vas a borrar.',
  restore:'Pintá sobre la máscara para recuperar los píxeles originales dentro del círculo.',
@@ -2167,7 +2270,7 @@ function syncEd(){
  $('undo').disabled=!e.history.length;$('redo').disabled=!e.future.length;
  msg('edTol',$('tol').value);syncBrush();
  msg('calInfo',e.cal?(e.cal.copied?'Replicada · ':'Calibrada · ')+nice(metrics(e),3)+' px/cm':'Sin calibración');
- msg('toolHint',t==='crop'&&e.crop?'Arrastrá una esquina para ajustar el marco, adentro para moverlo o afuera para trazar uno nuevo.':hints[t]);$$('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t));
+ msg('toolHint',t==='crop'&&e.crop?'Ajustá desde una esquina o el centro de cada lado. Arrastrá adentro para mover el marco o afuera para trazar otro.':hints[t]);$$('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t));
  updateEditorCursor();
  if(e.z)drawEd()
 }
@@ -2363,6 +2466,28 @@ function cornerGrip(g,x,y,active=false){
  g.fillStyle='#0c514d';g.fillRect(-2,-2,4,4);g.restore()
 }
 function photoBox(e){return e.tempCrop||e.crop||[0,0,e.it.w,e.it.h]}
+function midpoints(x,y,w,h){
+ const p=[];
+ if(w>=42)p.push(['n',x+w/2,y],['s',x+w/2,y+h]);
+ if(h>=42)p.push(['w',x,y+h/2],['e',x+w,y+h/2]);
+ return p
+}
+function edgeGrip(g,side,x,y,active){
+ g.save();g.translate(x,y);
+ if(side==='e'||side==='w')g.rotate(Math.PI/2);
+ g.shadowColor='#0b1b20aa';g.shadowBlur=3;g.shadowOffsetY=1;
+ g.fillStyle=active?'#f4a869':'#fff';g.strokeStyle='#0c514d';g.lineWidth=1.4;
+ g.beginPath();g.roundRect(-10,-3.5,20,7,3);g.fill();
+ g.shadowColor='transparent';g.stroke();
+ g.fillStyle='#0c514d';g.fillRect(-5,-.7,10,1.4);g.restore()
+}
+function gripCursor(handle){
+ if(handle==='new')return 'crosshair';
+ if(handle==='move')return 'move';
+ if(handle==='e'||handle==='w')return 'ew-resize';
+ if(handle==='n'||handle==='s')return 'ns-resize';
+ return handle==='nw'||handle==='se'?'nwse-resize':'nesw-resize'
+}
 function cropPoints(e){
  const [x,y,w,h]=photoBox(e);
  const l=e.tx+x*e.z,t=e.ty+y*e.z,r=l+w*e.z,b=t+h*e.z;
@@ -2370,14 +2495,14 @@ function cropPoints(e){
 }
 function photoHit(e,p,touch=false){
  if(!p||$('checkBg').value==='orig')return 'new';
- const pts=cropPoints(e);
+ const pts=cropPoints(e),[,l,t]=pts[0],[,r,b]=pts[2];
  let nearest='',distance=touch?23:13;
- for(const [name,x,y] of pts){
+ for(const [name,x,y] of [...pts,...midpoints(l,t,r-l,b-t)]){
   const d=Math.hypot(p.x-x,p.y-y);
   if(d<distance){distance=d;nearest=name}
  }
  if(nearest)return nearest;
- if(e.crop&&p.x>pts[0][1]&&p.x<pts[2][1]&&p.y>pts[0][2]&&p.y<pts[2][2])return 'move';
+ if(e.crop&&p.x>l&&p.x<r&&p.y>t&&p.y<b)return 'move';
  return 'new'
 }
 function updateEditorCursor(){
@@ -2387,7 +2512,7 @@ function updateEditorCursor(){
  else if(e.space||e.tool==='pan')cursor='grab';
  else if(e.tool==='crop'){
   const which=e.active?.handle||photoHit(e,e.cursor);
-  cursor=which==='move'?(e.active?'grabbing':'move'):which==='new'?'crosshair':which==='nw'||which==='se'?'nwse-resize':'nesw-resize'
+  cursor=which==='move'&&e.active?'grabbing':gripCursor(which)
  }
  if(editorCanvas.style.cursor!==cursor)editorCanvas.style.cursor=cursor
 }
@@ -2406,6 +2531,7 @@ function drawPhotoCrop(g,e,crop,visible){
   }
   g.strokeStyle='#122c2a44';g.lineWidth=1.6;g.stroke();g.strokeStyle='#ffffff9c';g.lineWidth=.8;g.stroke()
  }
+ for(const [name,x,y] of midpoints(l,t,w,h))edgeGrip(g,name,x,y,e.active?.handle===name);
  for(const [name,x,y] of points)cornerGrip(g,x,y,e.active?.handle===name);
  g.restore()
 }
@@ -2422,9 +2548,9 @@ function dragPhotoCrop(e,a,p){
  let l=x,t=y,r=x+w,b=y+h;
  const minW=Math.min(w,3),minH=Math.min(h,3);
  if(a.handle.includes('w'))l=clamp(x+dx,0,r-minW);
- else r=clamp(x+w+dx,l+minW,W);
+ else if(a.handle.includes('e'))r=clamp(x+w+dx,l+minW,W);
  if(a.handle.includes('n'))t=clamp(y+dy,0,b-minH);
- else b=clamp(y+h+dy,t+minH,H);
+ else if(a.handle.includes('s'))b=clamp(y+h+dy,t+minH,H);
  e.tempCrop=[l,t,r-l,b-t]
 }
 function point(ev){
@@ -2530,9 +2656,9 @@ function saveProject(){
  if(json.length>48*1024*1024){alert('El registro de trazos es demasiado extenso para un proyecto. Dividí la lámina.');return}
  length.setUint32(0,json.length,true);
  const doc=new Blob([magic,length,json,...items.map(t=>t.blob)],{type:'application/octet-stream'});
- saveAs(doc,fileName()+'-v04.lamina');dirty(false);toast('Descarga del proyecto iniciada · '+nice(doc.size/1048576,1)+' MB')
+ saveAs(doc,fileName()+'-v05.lamina');dirty(false);toast('Descarga del proyecto iniciada · '+nice(doc.size/1048576,1)+' MB')
 }
-function must(ok){if(!ok)throw Error('El archivo está dañado o no corresponde a un proyecto LÁMINA 0.1 a 0.4.')}
+function must(ok){if(!ok)throw Error('El archivo está dañado o no corresponde a un proyecto LÁMINA 0.1 a 0.5.')}
 function checkItem(t){
  const {w,h,ops,crop,cal}=t;const ii=Number.isInteger;
  must(ii(w)&&ii(h)&&w>0&&h>0&&w<=16000&&h<=16000&&w*h<=areaLimit);
@@ -2570,7 +2696,7 @@ function openProject(file){
    await prepare(it);must(it.w===t.w&&it.h===t.h);
    list.push(it);offset+=t.size
   }
-  must(file.size===offset);replace(list,config,doc.title,false,readArt(doc.art),['jpeg','tiff'].includes(doc.format)?doc.format:'png',clamp(+doc.figNo||1,1,9999),clamp(+doc.jpegQ||94,60,100));toast(doc.art?'Proyecto abierto':'Proyecto de LÁMINA 0.1 abierto · guardá una copia nueva')
+  must(file.size===offset);replace(list,config,doc.title,false,readArt(doc.art,config),['jpeg','tiff'].includes(doc.format)?doc.format:'png',clamp(+doc.figNo||1,1,9999),clamp(+doc.jpegQ||94,60,100));toast(doc.art?'Proyecto abierto':'Proyecto de LÁMINA 0.1 abierto · guardá una copia nueva')
  })
 }
 $('save').onclick=saveProject;$('open').onclick=()=>$('project').click();
@@ -2609,8 +2735,15 @@ function captionText(){
 
 }
 $('docx').onclick=()=>saveAs(docxCaption(makeCaption()),fileName()+'-epigrafe.docx');
-function readArt(v){
+function readArt(v,config=cfg){
  const a=fresh();if(!v)return a;
+ if(Object.hasOwn(v,'cutPreset')){
+  must(Array.from($('cropRatio').options).some(o=>o.value===v.cutPreset));
+  if(v.cutPreset!=='free'){
+   const [,,w,h]=v.cut||[0,0,1,1];
+   must(Math.abs(w/h-normalRatio(v.cutPreset,config))<1e-7)
+  }
+ }
  const pos=p=>p==null||(Array.isArray(p)&&p.length===2&&p.every(t=>Number.isFinite(t)&&Math.abs(t)<10));
  if(v.cut)must(Array.isArray(v.cut)&&v.cut.length===4&&v.cut.every(n=>Number.isFinite(n)&&n>=0&&n<1.0001)&&v.cut[2]>.01&&v.cut[3]>.01&&v.cut[0]+v.cut[2]<=1.0001&&v.cut[1]+v.cut[3]<=1.0001);
  must(Number.isFinite(v.ratio)&&v.ratio>0&&v.ratio<=100&&['tl','tr','bl','br'].includes(v.anchor)&&['plain','box','dot','solid'].includes(v.badge));
@@ -2749,7 +2882,12 @@ window.addEventListener('keydown',e=>{
   return
  }
  if(document.querySelector('dialog[open]'))return;
- if(cropDraft){if((e.ctrlKey||e.metaKey)&&k==='s')e.preventDefault();if(k==='escape')toggleCrop(false);if(k==='enter')$('keepCrop').click();return}
+ if(cropDraft){
+  if((e.ctrlKey||e.metaKey)&&k==='s')e.preventDefault();
+  if(k==='escape')toggleCrop(false);
+  if(k==='enter'&&!e.target.closest('button,select')){e.preventDefault();$('keepCrop').click()}
+  return
+ }
  if(!input&&(e.ctrlKey||e.metaKey)&&['z','y'].includes(k)){e.preventDefault();timeTravel(k==='y'||e.shiftKey);return}
  if((e.ctrlKey||e.metaKey)&&k==='s'){e.preventDefault();saveProject()}
  if(!input&&k==='enter'&&e.target.classList.contains('item')){e.preventDefault();openEdit(Array.from($('list').children).indexOf(e.target))}

@@ -1,18 +1,18 @@
-﻿LÁMINA 0.4   /   LATDAA
+﻿LÁMINA 0.5   /   LATDAA
 Figuras científicas y catálogo de revistas
 
 CÓMO EMPEZAR
-Abrí Lamina-0.4.html con Chrome o Edge. El editor funciona sin conexión
+Abrí Lamina-0.5.html con Chrome o Edge. El editor funciona sin conexión
 y no envía tus imágenes. Los enlaces a las normas se abren si tenés internet.
 
-Si ya tenés una composición abierta en 0.1, 0.2 o 0.3, usá Guardar en esa
-ventana y después Abrir en 0.4. Seleccioná el archivo .lamina descargado.
+Si ya tenés una composición abierta en 0.1, 0.2, 0.3 o 0.4, usá Guardar en esa
+ventana y después Abrir en 0.5. Seleccioná el archivo .lamina descargado.
 Las fotos, las máscaras y las calibraciones se conservan. Revisá los rótulos
 y las escalas al cargar un trabajo de 0.1. Para traer todas tus revistas
 personales, elegí Revistas > Respaldar en la versión anterior y después
-Revistas > Importar en 0.4. Los perfiles incluidos ya vienen en el programa.
+Revistas > Importar en 0.5. Los perfiles incluidos ya vienen en el programa.
 
-Guardar descarga un proyecto con sufijo -v04.lamina para abrir en 0.4.
+Guardar descarga un proyecto con sufijo -v05.lamina para abrir en 0.5.
 No hay guardado automático. El proyecto contiene los originales completos,
 sus posibles metadatos y la ficha activa. Para compartir solo el resultado,
 usá Exportar. Tus fichas y favoritas se guardan por navegador, usuario y
@@ -30,10 +30,12 @@ PINCELES DE BORRADO Y RECUPERACIÓN
    completo. Con Recuperar podés repintar lo que borraste por error.
 
 RECORTE DE UNA FOTO
-1. Elegí Recortar en el editor de la foto. Aparecen cuatro esquinas en el
-   marco actual o, si todavía no hay recorte, en los extremos de la foto.
-2. Arrastrá cualquier esquina para cambiar el ancho y el alto. La esquina
-   opuesta queda fija. También podés dibujar un rectángulo sobre la foto.
+1. En Editar y calibrar elegí Recortar. Vas a ver cuatro esquinas y un
+   tirador en el medio de cada lado. Si el marco es muy chico, acercá
+   la imagen con la rueda para ver los tiradores.
+2. Arrastrá un tirador central para ajustar solo ese borde o una esquina
+   para cambiar el ancho y el alto juntos. La esquina opuesta queda fija.
+   También podés dibujar un rectángulo nuevo sobre la foto.
 3. Una vez hecho el recorte, arrastrá desde el interior para desplazar el
    marco. Empezá afuera para trazar otro o usá Quitar recorte. Si alguna
    esquina queda fuera de la pantalla, pulsá Ajustar para volver a verla.
@@ -43,6 +45,26 @@ RECORTE DE UNA FOTO
 5. Ctrl+Z deshace el último cambio y Ctrl+Y lo recupera. Pulsá Aplicar
    a la lámina para confirmar. Se conserva la calibración aunque la regla
    quede fuera. Para recortar varias piezas juntas usá Recortar conjunto.
+
+RECORTAR CONJUNTO
+1. Pulsá Recortar conjunto y elegí una proporción. Libre permite cambiar
+   el ancho y el alto por separado. Al pasar de fija a Libre se conserva
+   el marco actual para que puedas ajustarlo.
+2. Las proporciones indican ancho y alto. Por ejemplo, 3:4 es vertical
+   y 16:9 es horizontal. También hay 1:1, 2:3, 4:5 y 6:7. Invertir pasa
+   de 3:4 a 4:3, por ejemplo, sin girar las fotos. En 1:1 no hace falta.
+3. En formato fijo, arrastrá una esquina para ajustar el tamaño, o un
+   tirador central para ajustar un lado y centrar el cambio en el otro eje.
+   Arrastrá adentro para mover el marco o afuera para dibujarlo de nuevo.
+   Las medidas en cm y píxeles se actualizan a medida que lo ajustás.
+4. Ceñir intenta incluir las piezas y anotaciones con la proporción elegida.
+   Si no caben, te avisa y deja el marco como estaba. Hoja entera recupera
+   la superficie completa y selecciona Libre.
+5. Aplicar recorte confirma el encuadre. Cancelar descarta el ajuste.
+   Con Quitar recorte volvés a la hoja original. Guardá el proyecto para
+   conservar el marco y su proporción. El archivo exportado usa múltiplos
+   enteros de la proporción fija. Puede variar unos píxeles respecto del
+   cálculo en centímetros. Revisá las medidas si la revista exige límites.
 
 ELEGIR UNA PUBLICACIÓN
 1. Abrí Revistas > Explorar catálogo. Probá con UNC, UNR, SAA, PUCP o
@@ -118,9 +140,8 @@ TRABAJAR CON DOS FOTOS YA PREPARADAS
 2. En la hoja, arrastrá las piezas, letras y barras. Con doble clic sobre
    una imagen podés revisar su máscara. La escala común no cambia cuando
    movés una pieza. Evitá superposiciones accidentales.
-3. Arriba, pulsá Recortar conjunto. Trazá un rectángulo que abarque ambas
-   piezas o arrastrá los bordes del marco. Ceñir intenta quitar el margen
-   exterior a partir de las cajas de las piezas y sus anotaciones.
+3. Pulsá Recortar conjunto, elegí Libre o una proporción fija y ajustá
+   los bordes del marco hasta incluir las dos piezas y sus anotaciones.
 4. Pulsá Aplicar recorte. La caja de salida cambia y las imágenes originales
    quedan intactas. Para volver, usá Quitar recorte o Ctrl+Z. Las barras
    y letras que quedan en el borde se ajustan dentro del encuadre.
