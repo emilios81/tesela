@@ -1,18 +1,18 @@
-﻿LÁMINA 0.6   /   LATDAA
+﻿LÁMINA 0.7   /   LATDAA
 Figuras científicas y catálogo de revistas
 
 CÓMO EMPEZAR
-Abrí Lamina-0.6.html con Chrome o Edge. El editor funciona sin conexión
+Abrí Lamina-0.7.html con Chrome o Edge. El editor funciona sin conexión
 y no envía tus imágenes. Los enlaces a las normas se abren si tenés internet.
 
-Si ya tenés una composición abierta en 0.1 a 0.5, usá Guardar en esa
-ventana y después Abrir en 0.6. Seleccioná el archivo .lamina descargado.
+Si ya tenés una composición abierta en una versión anterior, usá Guardar en esa
+ventana y después Abrir en 0.7. Seleccioná el archivo .lamina descargado.
 Las fotos, las máscaras y las calibraciones se conservan. Revisá los rótulos
 y las escalas al cargar un trabajo de 0.1. Para traer todas tus revistas
 personales, elegí Revistas > Respaldar en la versión anterior y después
-Revistas > Importar en 0.6. Los perfiles incluidos ya vienen en el programa.
+Revistas > Importar en 0.7. Los perfiles incluidos ya vienen en el programa.
 
-Guardar descarga un proyecto con sufijo -v06.lamina para abrir en 0.6.
+Guardar descarga un proyecto con sufijo -v07.lamina para abrir en 0.7.
 No hay guardado automático. El proyecto contiene los originales completos,
 sus posibles metadatos y la ficha activa. Para compartir solo el resultado,
 usá Exportar. Tus fichas y favoritas se guardan por navegador, usuario y
@@ -154,20 +154,29 @@ En Diseño podés configurar el tamaño de la hoja, las columnas, el espacio,
 el fondo, la tipografía y los rótulos. Al reordenar miniaturas se actualizan
 las letras y el epígrafe.
 
-ALINEAR RÓTULOS
-1. Arrastrá las letras o números a mano. Hacé clic en el rótulo que mejor
-   quedó. El panel Diseño muestra cuál es la guía. Un doble clic sobre el
-   rótulo te lleva directo a los controles de alineación.
-2. En Alinear rótulos, pulsá Por filas. Si elegiste B, A y C se colocan
-   a su altura dentro de esa fila, sin cambiar su posición horizontal.
-   Por columnas alinea en vertical y conserva la altura de cada rótulo.
-3. Se respetan las filas y las columnas de la grilla original. En los otros
-   grupos se usa como guía el primer rótulo visible. Una fila incompleta
-   solo comparte columnas con las celdas que tienen el mismo centro.
-   Las líneas de ayuda desaparecen solas y quedan fuera de la exportación.
-4. Restablecer en Alinear rótulos devuelve únicamente las letras o números
-   a su posición inicial o a la indicada por el perfil editorial.
-   Ctrl+Z deshace la última acción. Ctrl+Y la recupera.
+CUADRÍCULA MILIMETRADA
+1. Pulsá Cuadrícula junto al zoom o la tecla G para mostrarla u ocultarla.
+   Permanece visible hasta que la apagues durante la sesión. Es una ayuda
+   visual. La cuadrícula y las reglas no aparecen en la figura exportada.
+2. Las divisiones indican milímetros de la lámina en su tamaño final de
+   impresión. El cero se ubica en la esquina superior izquierda de la
+   figura, incluido el recorte. La escala métrica de la pieza depende de
+   su calibración y puede ser distinta de la regla de la lámina.
+3. Se destacan los 5 y 10 mm. Si hay poco espacio para mostrar cada
+   milímetro, el indicador muestra la separación visible. Pulsá + para
+   acercarte y ver las divisiones finas. Regulá el contraste de las líneas
+   con Intensidad. Sobre un fondo negro se usan líneas claras.
+4. Arrastrá letras, números, barras o textos. X e Y indican la posición
+   del centro, medida desde el borde izquierdo y el superior. Para emparejar
+   A y B a mano, dejá sus centros en la misma línea horizontal, con igual Y.
+5. Ajustar a 1 mm es opcional. Al activarlo, el centro de cada elemento
+   que arrastres se acerca a una intersección de milímetros. Mantené Alt
+   para mover libremente. Las fotos se pueden mover siempre de forma libre.
+6. La escala común se sigue centrando desde Escalas > Posición > Centro.
+   Si querés usar la alineación de rótulos por filas o columnas, está en
+   Diseño > Alineación automática. Tomá como referencia el rótulo elegido.
+   Restablecer en Posición manual vuelve a ubicar los rótulos sin mover las
+   fotos. Usá Ctrl+Z para deshacer y Ctrl+Y para rehacer.
 
 Texto agrega una anotación libre. Elegí tamaño, tipografía, color, negrita,
 cursiva, alineación y fondo. Arrastrala y volvé a editarla con doble clic.
