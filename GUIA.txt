@@ -1,17 +1,90 @@
-LÁMINA 0.2   /   LATDAA
-Edición de figuras científicas y perfiles de revistas
+﻿LÁMINA 0.3   /   LATDAA
+Figuras científicas y catálogo de revistas
 
-ABRIR TU TRABAJO
-Si usás la versión 0.1 con fotos abiertas, pulsá Guardar en esa ventana.
-En Windows, abrí Lamina-0.2.html con Chrome o Edge. Pulsá Abrir y elegí el
-archivo .lamina descargado. Se conservan los originales, las calibraciones,
-las máscaras, los giros, las descripciones y los recortes individuales.
-Revisá el diseño porque cambió el espacio reservado para las escalas.
+CÓMO EMPEZAR
+Abrí Lamina-0.3.html con Chrome o Edge. El editor funciona sin conexión
+y no envía tus imágenes. Los enlaces a las normas se abren si tenés internet.
 
-El botón Guardar descarga un proyecto con el sufijo -v02.lamina. Abrilo
-con esta versión. No hay guardado automático. El proyecto incluye las
-fotos originales completas, sus posibles metadatos y el texto del perfil
-activo. Para compartir una figura sin revelar los originales, exportala.
+Si ya tenés una composición abierta en 0.1 o 0.2, usá Guardar en esa
+ventana y después Abrir en 0.3. Seleccioná el archivo .lamina descargado.
+Las fotos, las máscaras y las calibraciones se conservan. Revisá los rótulos
+y las escalas al cargar un trabajo de 0.1. Para traer todas tus revistas
+personales de 0.2, elegí Revistas > Respaldar en 0.2 y después Revistas >
+Importar en 0.3. Los perfiles incluidos ya vienen en el programa.
+
+Guardar descarga un proyecto con sufijo -v03.lamina para abrir en 0.3.
+No hay guardado automático. El proyecto contiene los originales completos,
+sus posibles metadatos y la ficha activa. Para compartir solo el resultado,
+usá Exportar. Tus fichas y favoritas se guardan por navegador, usuario y
+ubicación del archivo HTML. No se sincronizan entre equipos del NAS.
+
+ELEGIR UNA PUBLICACIÓN
+1. Abrí Revistas > Explorar catálogo. Probá con UNC, UNR, SAA, PUCP o
+   un país. El filtro permite ver tus revistas o las marcadas con estrella.
+2. Seleccioná un título para leer la síntesis y la fuente. Si hay variantes,
+   elegí la que corresponde. Podés marcar la variante como favorita.
+3. Aplicar a mi lámina configura el formato de salida, la resolución y las
+   demás condiciones disponibles. Se aplica a la figura completa. Los límites
+   de figuras por artículo se refieren al manuscrito, no a las fotos dentro
+   de una figura. Ese recuento lo hacés al preparar el envío.
+4. En Revistas revisá los avisos tras cualquier cambio. Volver a ajustar
+   repite los cálculos. Deshacé la aplicación con Ctrl+Z. Sin perfil quita
+   el control editorial y la reducción o ampliación general, pero conserva
+   los últimos ajustes de diseño y formato.
+5. Consultá las normas al enviar. Las fichas se prepararon para fotografías
+   y composiciones de piezas, salvo indicación expresa. Textos, mapas,
+   gráficos estadísticos, dibujos lineales, suplementos y permisos pueden
+   tener requisitos específicos. Las fichas incluidas son una selección,
+   no un ranking. No se actualizan automáticamente.
+
+SUMAR OTRA REVISTA
+1. En Revistas, elegí Agregar revista. También podés entrar al catálogo
+   y crear una copia de una ficha parecida, con otro nombre.
+2. Indicá el nombre y, si querés, el país y el enlace a la fuente. Pegá
+   solamente las pautas gráficas pertinentes. La URL queda como referencia.
+   El programa no descarga su contenido. También podés ingresar todo a mano.
+3. Al pegar, se propone una interpretación local. Si escribiste las normas,
+   pulsá Interpretar normas. Esto vuelve a calcular los campos de la ficha.
+   Revisá las alternativas, el orden ancho/alto, las excepciones y qué datos
+   se refieren a las leyendas o al texto del artículo. Se reconocen expresiones
+   frecuentes en español, portugués e inglés. Una condición vacía queda libre.
+4. Una dimensión fija se configura repitiendo el valor como mínimo y máximo.
+   Desplegá Medidas en píxeles para los topes digitales. El primer formato se
+   aplica por defecto y las alternativas se pueden elegir al exportar.
+5. Solo guardar registra la ficha sin afectar la composición. Guardar y
+   aplicar también la usa en la lámina actual. Cuando cambie una norma,
+   actualizá tu ficha o creá una copia con otro nombre. Las fichas originales
+   quedan disponibles. Si modificás el nombre, se crea otra ficha.
+6. Respaldar descarga un JSON con fichas personales y favoritas. Importar
+   lo incorpora en otro equipo o versión sin reemplazar perfiles existentes.
+   El archivo de proyecto conserva únicamente su ficha activa. Si recibís
+   un proyecto con un perfil ajeno, abrilo y usá Editar ficha para guardarlo.
+   Revisá el destino antes de abrir enlaces de perfiles que te compartan.
+
+CONTROL Y EXPORTACIÓN
+El tamaño de impresión se ajusta proporcionalmente sin deformar el contenido,
+crear cortes nuevos ni cambiar la calibración. Se intenta cumplir los mínimos
+con los píxeles reales disponibles. Si un requisito de alto y ancho exige otra
+proporción, revisá la hoja o Recortar conjunto. La resolución se estima con
+los píxeles de origen. No mide el foco ni detecta ampliaciones previas.
+Que el archivo declare 600 ppp no implica que cada foto aporte esa resolución.
+
+El peso se mide al generar el archivo. JPG intenta la mayor calidad permitida
+hasta el valor elegido, sin bajar automáticamente del 60 %. Para PNG y TIFF
+no se cambia el formato. Si se supera el tope podés descargar una copia
+para revisión. En TIFF se escribe RGB sin compresión, a 8 bits por canal.
+El fondo transparente queda blanco en JPG y TIFF.
+
+Si la revista solicita color y grises, descargá primero la versión en color.
+Volvé a Exportar, marcá la copia en escala de grises y descargala. Se añade
+el sufijo -grises. Los tonos se convierten a grises en RGB. Si exigen un
+canal único, CMYK, un perfil ICC específico o TIFF con otra compresión,
+comprobá y completá esa conversión en un editor de imagen.
+
+Los epígrafes se controlan por palabras o caracteres si hay un límite.
+El DOCX contiene el texto generado. Revisá su formato, los créditos, la
+traducción y si se exige una lista única o una extensión distinta.
+Los avisos indican qué comprobar. No implican una certificación editorial.
 
 TRABAJAR CON DOS FOTOS YA PREPARADAS
 1. Abrí Escalas y elegí Común si querés conservar el tamaño relativo
@@ -54,38 +127,6 @@ las fotos estén calibradas. Para calibrar tocá dos puntos de una referencia
 conocida en el plano de la pieza y luego pulsá Fijar calibración y Aplicar.
 Verificá la perspectiva y no repliques calibraciones si cambió la toma.
 
-PERFILES DE REVISTAS
-1. Elegí Revistas y Nueva revista. Identificá la publicación, anotá la fuente
-   y pegá solo las instrucciones gráficas pertinentes. Al pegar se interpretan
-   localmente. Con texto escrito o modificado pulsá Interpretar normas.
-2. Revisá los campos. Se reconocen expresiones comunes en español e inglés.
-   Los campos vacíos no imponen restricciones. Si hay variantes por tipo
-   de figura o columna, creá un perfil por variante. La interpretación
-   no consulta sitios web ni sustituye la revisión de las normas.
-3. Guardar y aplicar registra el perfil y ajusta la composición. Elegirlo
-   más tarde vuelve a aplicar las reglas. Si cambiás las dimensiones o las
-   fotos después, usá Volver a ajustar. Podés deshacer con Ctrl+Z.
-4. El programa conserva el encuadre. Para respetar máximos de tamaño y
-   detalle disponible, puede reducir proporcionalmente el tamaño de impresión.
-   Consultá Tamaño final. Si un criterio no se puede cumplir, revisá las
-   advertencias. La resolución efectiva está estimada a partir de los píxeles
-   disponibles. No garantiza nitidez ni detecta ampliaciones anteriores.
-5. El peso se comprueba sobre el archivo generado. En JPG se intenta la mayor
-   calidad hasta la elegida, con un piso automático de 60 %. Si aún se supera
-   el límite, se solicita confirmación para descargar una copia de revisión.
-   El formato TIFF requiere una herramienta externa. El PNG no se transforma
-   silenciosamente en JPG para reducir el peso.
-6. Usá Respaldar para guardar un JSON con tus perfiles e Importar para
-   trasladarlos. El guardado local depende del navegador, el perfil de usuario
-   y la ruta del HTML. Conservá el respaldo si usás el NAS en varias máquinas.
-   El archivo .lamina incluye el perfil activo.
-
-ARQUEOLOGÍA · UBA
-El perfil incluido está pensado para figuras fotográficas. Se revisaron las
-directrices el 13 de diciembre de 2026. Es una referencia editable como copia.
-Verificá las pautas específicas de mapas, planos y gráficos vectoriales.
-https://revistascientificas.filo.uba.ar/index.php/Arqueologia/Directrices3
-
 FOTOS Y FONDOS
 JPG, PNG y WebP. Para RAW, revelá primero una copia. Cada imagen ocupa
 una celda. Con Fondo, señalá el área exterior y ajustá la tolerancia.
@@ -94,6 +135,125 @@ descarga la pieza individual transparente a resolución de origen. La vista
 de la hoja usa miniaturas. La exportación usa los archivos de origen.
 No se corrige la perspectiva. La salida es sRGB del navegador.
 
-Límites de esta edición: 80 imágenes, 52 MP y 16 000 px por lado por foto.
+Se admiten hasta 80 imágenes, 52 MP y 16 000 px por lado por foto.
 Salida de hasta 50 MP y 15 000 px por lado, según memoria disponible.
 El ejemplo contiene ilustraciones simuladas, sin atribución arqueológica.
+
+CATÁLOGO Y FUENTES   /   13 DE DICIEMBRE DE 2026
+30 revistas y 35 perfiles. Las variantes comparten la fuente de su revista.
+
+ARGENTINA
+
+Arqueología · UBA
+https://revistascientificas.filo.uba.ar/index.php/Arqueologia/Directrices3
+
+Anales de Arqueología y Etnología
+https://revistas.uncu.edu.ar/ojs3/index.php/analarqueyetno/about/submissions
+
+Anuario de Arqueología
+https://revistaanuarioarqueologia.unr.edu.ar/index.php/AA/normas
+
+Comechingonia. Revista de Arqueología
+https://www.scielo.org.ar/revistas/come/einstruc.htm
+
+Cuadernos del INAPL
+https://revistas.inapl.gob.ar/index.php/cuadernos/Instrucciones
+
+Cuadernos del INAPL · Series Especiales
+https://revistas.inapl.gob.ar/index.php/series_especiales/about/submissions
+
+Fragmentos del Pasado / do Passado
+https://plarci.org/index.php/fragmentos/about/submissions
+
+Intersecciones en Antropología
+https://interseccionesantro.soc.unicen.edu.ar/intersecciones/about/submissions
+
+Mundo de Antes
+https://publicaciones.csnat.unt.edu.ar/index.php/mundodeantes/about/submissions
+
+Práctica Arqueológica
+https://plarci.org/index.php/practica-arqueologica/about/submissions
+
+Relaciones de la Sociedad Argentina de Antropología
+https://revistas.unlp.edu.ar/relaciones/about/submissions
+
+Revista Argentina de Antropología Biológica
+https://revistas.unlp.edu.ar/raab/about/submissions
+
+Revista del Museo de Antropología
+https://portal.amelica.org/ameli/static/media/normas/norcol169.html
+
+Revista del Museo de La Plata
+Primer envío  /  Versión final
+https://publicaciones.fcnym.unlp.edu.ar/rmlp/about/submissions
+
+BOLIVIA
+
+Boletín de la Sociedad de Arqueología de La Paz
+https://arqueobolivia.org/normas/
+
+BRASIL
+
+Revista de Arqueologia · SAB
+https://revista.sabnet.org/ojs/index.php/sab/about/submissions
+
+Revista do Museu de Arqueologia e Etnologia
+Una columna  /  Dos columnas  /  Horizontal
+https://revistas.usp.br/revmae/pt_BR/about/submissions
+
+CHILE
+
+Boletín del Museo Chileno de Arte Precolombino
+https://boletinmuseoprecolombino.cl/formalidades-de-la-presentacion/
+
+Chungara. Revista de Antropología Chilena
+https://chungara.cl/ojs/prod/index.php/chungara/about/submissions
+
+Estudios Atacameños
+https://scielo.cl/revistas/eatacam/einstruc.htm
+
+COLOMBIA
+
+Antípoda. Revista de Antropología y Arqueología
+Artículo aprobado  /  Artículo visual seleccionado
+https://revistas.uniandes.edu.co/index.php/antipoda/editorial-policy
+
+Maguaré
+https://revistas.unal.edu.co/index.php/maguare/about/submissions
+
+Revista Colombiana de Antropología
+https://revistas.icanh.gov.co/index.php/rca/libraryFiles/downloadPublic/112#page=9
+
+COSTA RICA
+
+Cuadernos de Antropología · UCR
+9 cm  /  18 cm
+https://revistas.ucr.ac.cr/index.php/rantropologia/about/submissions
+
+ECUADOR
+
+STRATA. Revista Ecuatoriana de Arqueología y Paleontología
+https://revistas.patrimoniocultural.gob.ec/ojs/index.php/Strata/about/submissions
+
+MÉXICO
+
+Arqueología · INAH
+https://www.revistas.inah.gob.mx/index.php/arqueologia/about/submissions
+
+Estudios de Cultura Maya
+https://www.revistas-filologicas.unam.mx/estudios-cultura-maya/index.php/ecm/about/submissions
+
+PERÚ
+
+Boletín de Arqueología PUCP
+https://revistas.pucp.edu.pe/index.php/boletindearqueologia/normas_autores
+
+URUGUAY
+
+Trama · AUAS
+https://www.auas.org.uy/trama/index.php/Trama/about/submissions
+
+INTERNACIONAL
+
+Latin American Antiquity
+https://documents.saa.org/container/docs/default-source/doc-publications/style-guide/saa-style-guide_english_updated_2021_final08023c15928949dabd02faafb269fb1c.pdf#page=31

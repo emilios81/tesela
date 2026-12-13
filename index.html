@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>LÁMINA 0.2 · LATDAA</title>
+<title>LÁMINA 0.3 · LATDAA</title>
 <style>
 :root{--ink:#1e3435;--dim:#526867;--rule:#dce3e0;--wash:#f4f6f4;--pine:#145d56;--deep:#123a39;--pale:#e4f2ef;--rust:#b04c2a;--paper:white;--shadow:0 4px 16px #132f3115}
 *{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}body,button,input,select,textarea{font-family:"Segoe UI",system-ui,sans-serif}
@@ -115,6 +115,59 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
 @media(max-width:800px){#app{height:auto;grid-template-columns:1fr 1fr}main{min-height:400px;height:59dvh}#credit{padding:8px}.bar .tiny{font-size:12px}.tabs{position:static}header{height:auto}#journalDlg .grid3{grid-template-columns:1fr 1fr}#context{min-height:30px}#how{font-size:11px}}
 @media(max-width:520px){#app{display:flex}#journalDlg .grid2{grid-template-columns:1fr}#journalDlg .dBody{padding:12px}#journalDlg .grid3{gap:8px}#context .row{flex-wrap:wrap;gap:4px}#context .tag{display:none}#desk{min-height:155px}.bar #toolsFig{justify-content:center}.bar{min-height:66px}.bar .tiny{font-size:11px}.bar .sep{display:none}.bar .tiny .icon{width:13px}.tabs{position:sticky}#zm{flex-basis:100%;justify-content:center}}
 
+#catalogDlg{width:min(946px,95vw);max-width:96vw;height:min(692px,92dvh);overflow:hidden}
+#catalogDlg[open]{display:flex;flex-direction:column}
+#catTitle{font:600 24px/1.2 Georgia,serif;color:var(--deep);margin-bottom:4px}
+#finder{display:grid;grid-template-columns:minmax(0,1fr) 190px 145px;gap:10px;background:#f3f6f5;padding:14px 20px;border-bottom:1px solid var(--rule)}
+#catalogGrid{display:grid;grid-template-columns:39% 1fr;min-height:0;flex:1}
+#results{display:flex;min-height:0;flex-direction:column;border-right:1px solid var(--rule)}
+#results>.spread{padding:6px 12px 6px 18px;font-size:12px;color:var(--dim)}
+#journalList,#inspection{overflow:auto;scrollbar-width:thin;scrollbar-color:#adbfba transparent}
+#journalList{padding:0 8px 8px}
+#journalList button{display:block;white-space:normal;text-align:left;overflow-wrap:anywhere;padding:10px 12px;border:1px solid transparent;width:100%;height:auto;line-height:1.35;font-size:14px;letter-spacing:-.15px}
+#journalList button small{display:block;font-weight:400;margin-top:4px;letter-spacing:.05px}
+#journalList button[aria-pressed=true]{background:#e6f2ef;border-color:#aacfc6;box-shadow:inset 3px 0 var(--pine)}
+#journalList button[aria-pressed=true] small{color:var(--pine)}
+#inspection{padding:20px 24px 24px;overflow-wrap:anywhere}
+#selectedJournal{gap:15px}
+#detailCountry{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--rust);font-weight:700}
+#inspection h2{font:600 25px/1.16 Georgia,serif;letter-spacing:-.4px;color:var(--deep)}
+#detailNote,#nothing p{font-size:13px;line-height:1.58;margin:7px 0 0;color:#415754;white-space:pre-line}
+#nothing p{margin-bottom:16px}
+.src{color:var(--pine);font-size:13px;font-weight:600;text-underline-offset:3px}
+#specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px;border-radius:9px;background:#f0f5f3}
+#specs div{display:flex;flex-direction:column;gap:3px;font-size:13px}
+#specs b{font-weight:600;color:var(--deep)}
+#catCopy{margin-right:auto}
+#selectionInfo:empty,#savedJournals:empty{display:none}
+#policyHint,#currentJournal{overflow-wrap:anywhere}
+#currentJournal{font-size:15px}
+#policyHint{max-height:172px;overflow:auto}
+#profileBtns{gap:6px}
+#profileBtns .row{gap:4px;flex-wrap:wrap}
+#profileBtns .src{margin-left:auto}
+#pinActive{font-size:19px;flex-shrink:0}
+#pinActive[aria-pressed=true],#pinDetail[aria-pressed=true]{background:#fff0dc;color:#8c421a;border-color:#e5ba96}
+#journals .count{white-space:nowrap}
+#applyNote{color:var(--pine)}
+#journalDlg .grid3 .check{align-self:center}
+#journalDlg h3{border-top:1px solid var(--rule);padding-top:14px}
+#journalDlg summary{cursor:pointer;font-size:13px;color:var(--pine);font-weight:600;padding-bottom:8px}
+#journalDlg .dFoot,#catalogDlg .dFoot{gap:7px}
+#catNew{flex-shrink:0}
+#catalogDlg .dHead>div:first-child{min-width:0}
+#grayHelp{color:#905128}
+@media(max-width:690px){
+ #catalogDlg{height:94dvh}#catalogDlg .dHead,#catalogDlg .dFoot,#journalDlg .dFoot{padding:10px;gap:5px}
+ #catTitle{font-size:18px;white-space:normal}
+ #catalogDlg .dHead button,#catalogDlg .dFoot button,#journalDlg .dFoot button{padding:0 6px;font-size:12px}
+ #finder{grid-template-columns:1fr 1fr;padding:8px;gap:5px}#finder input{grid-column:1/-1}
+ #catalogGrid{grid-template-columns:minmax(0,1fr);grid-template-rows:35% 65%}
+ #results{border-right:0;border-bottom:1px solid var(--rule)}#results>.spread{padding:1px 9px}
+ #inspection{padding:12px}#inspection h2{font-size:20px}#journalList button{font-size:13px;padding:6px 9px}
+ #specs{padding:10px}#selectedJournal{gap:9px}#catalogDlg .dFoot button .icon,#journalDlg .dFoot button .icon{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -186,7 +239,7 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
    <div class="grid2"><label>Columnas<select id="cols"><option value="0">Auto</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
    <label>Espacio (mm)<input type="number" min="0" max="25" id="gap" step=".5"></label></div>
    <div class="grid2"><label>Fondo<select id="back"><option value="white">Blanco</option><option value="black">Negro</option><option value="gray">Gris</option><option value="clear">Transparente</option></select></label>
-   <label>Resolución<select id="dpi"><option value="300">300 ppp</option><option value="600">600 ppp</option><option value="1200">1200 ppp</option></select></label></div>
+   <label>Resolución<select id="dpi"><option value="150">150 ppp</option><option value="300" selected>300 ppp</option><option value="400">400 ppp</option><option value="600">600 ppp</option><option value="1200">1200 ppp</option></select></label></div>
     <div class="spread"><span class="help">Tamaño final</span><strong class="outsize" id="finalMeasure"></strong></div>
    </div>
    <div class="block stack">
@@ -231,23 +284,29 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
    </div>
   </div>
   <div id="journals" class="pane" hidden>
-    <div class="block stack">
-     <div class="spread"><h3>Perfil editorial</h3><button class="tiny flat" id="addJournal" data-icon="plus">Nueva revista</button></div>
-     <label>Revista<select id="pickJournal"></select></label>
-     <div class="row" id="profileBtns"><button id="editJournal" class="tiny" data-icon="edit">Revisar normas</button><button id="delJournal" class="tiny flat bad" data-icon="trash" title="Eliminar el perfil"></button></div>
-     <p id="policyHint" class="help"></p>
-     <div id="checks"></div>
-     <button id="applyJournal" class="primary" data-icon="check">Volver a ajustar</button>
-     <span class="help" id="applyNote"></span>
+   <div class="block stack">
+    <div class="spread"><h3>Revistas</h3><span class="count" id="catalogCount"></span></div>
+    <button id="browse" class="primary" data-icon="read">Explorar catálogo</button>
+    <button id="addJournal" data-icon="plus">Agregar revista</button>
+    <label>Aplicar un perfil<select id="pickJournal"></select></label>
+    <div id="profileBtns" class="stack">
+     <div class="spread"><strong id="currentJournal"></strong><button id="pinActive" class="tiny square" title="Favorita"></button></div>
+     <div class="row"><button id="editJournal" class="tiny" data-icon="edit"><span id="editLabel"></span></button>
+     <button id="delJournal" class="tiny flat bad" data-icon="trash" title="Eliminar mi perfil"></button><a class="src" id="activeSource" target="_blank" rel="noopener noreferrer">Fuente ↗</a></div>
     </div>
-    <div class="block stack">
-     <h3>Mis revistas</h3><div id="savedJournals"></div>
-     <div class="grid2"><button class="tiny" id="backProfiles" data-icon="download">Respaldar</button><button class="tiny" id="readProfiles" data-icon="folder">Importar</button></div>
-     <input hidden type="file" id="profileFile" accept=".json,application/json">
-     <p id="persistNote" class="help"></p>
-    </div>
+    <p id="policyHint" class="help"></p>
+    <button id="applyJournal" data-icon="check">Volver a ajustar</button>
+    <span class="help" id="applyNote"></span><div id="checks"></div>
+   </div>
+   <div class="block stack">
+    <h3>Mis revistas y favoritas</h3><div id="savedJournals"></div>
+    <div class="grid2"><button class="tiny" id="backProfiles" data-icon="download">Respaldar</button><button class="tiny" id="readProfiles" data-icon="folder">Importar</button></div>
+    <input hidden type="file" id="profileFile" accept=".json,application/json">
+    <p id="persistNote" class="help"></p>
+   </div>
   </div>
-  <div id="credit" class="spread"><small class="row"><i data-icon="lock"></i>Trabajo local</small><small>LATDAA · 0.2</small></div>
+
+  <div id="credit" class="spread"><small class="row"><i data-icon="lock"></i>Trabajo local</small><small>LATDAA · 0.3</small></div>
  </aside>
 
 </div>
@@ -306,49 +365,91 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
  </div>
  <div class="dFoot"><button id="deleteTxt" class="bad flat" data-icon="trash">Eliminar</button><button data-close>Cancelar</button><button class="primary" id="applyTxt">Aplicar</button></div>
 </dialog>
-<dialog id="journalDlg">
- <div class="dHead"><h2>Normas gráficas de la revista</h2><button class="flat" data-close data-icon="x" title="Cerrar"></button></div>
- <div class="dBody stack">
-  <div class="grid2"><label>Nombre de la revista<input id="jName" placeholder="Nombre o edición" maxlength="110"></label>
-  <label>Fuente o enlace (opcional)<input id="jLink" placeholder="URL o fecha de consulta" maxlength="500"></label></div>
-  <label>Fragmento de las normas sobre figuras<textarea id="jText" rows="6" maxlength="40000" placeholder="Pegá el texto de la revista. Por ejemplo, tamaño máximo 16 × 21 cm, JPG, mínimo 300 dpi, hasta 2 MB, letras mayúsculas."></textarea></label>
-  <div class="row wrap"><button class="editBtn" id="interpret" data-icon="read">Interpretar normas</button><small id="parseInfo" role="status"></small></div>
-  <div class="help" id="parseWarnings"></div>
-  <div class="grid3">
-   <label>Ancho máx. (cm)<input id="jW" type="number" step="any" min=".1" max="300"></label>
-   <label>Alto máx. (cm)<input id="jH" type="number" step="any" min=".1" max="300"></label>
-   <label>Mínimo de ppp<input id="jDpi" type="number" min="20" max="4800"></label>
-   <label>Formato ráster<select id="jFmt"><option value="">Sin especificar</option><option value="jpeg">JPG</option><option value="png">PNG</option><option value="tiff">TIFF · externo</option></select></label>
-   <label>Peso máx. (MB)<input id="jMb" type="number" step="any" min=".001" max="10000"></label>
-   <label>Rótulos<select id="jLabels"><option value="">Sin especificar</option><option value="abc">A, B, C</option><option value="lower">a, b, c</option><option value="num">1, 2, 3</option></select></label>
-   <label>Epígrafe (máx.)<input type="number" id="jMax" min="1" max="500000" placeholder="Caracteres"></label>
-   <label>Letra mín. (pt)<input id="jPt" type="number" min="1" max="72" step="any"></label>
-   <label>Fuente<select id="jFont"><option value="">Sin especificar</option><option>Arial</option><option>Georgia</option><option>Times New Roman</option><option>Verdana</option></select></label>
-  </div>
-  <label class="check"><input type="checkbox" id="jSeparate">Epígrafe en archivo separado</label>
-  <p class="help">La interpretación local reconoce expresiones frecuentes. Revisá los valores y completá lo que falte. Un campo vacío queda sin restricción. Si hay requisitos diferentes para fotografías y dibujos, guardalos como perfiles distintos.</p>
+<dialog id="catalogDlg" aria-labelledby="catTitle">
+ <div class="dHead"><div><h2 id="catTitle">Catálogo de revistas</h2><small id="collection"></small></div>
+ <div class="row"><button id="catNew" class="primary" data-icon="plus">Agregar revista</button><button data-close data-icon="x" class="flat" title="Cerrar"></button></div></div>
+ <div id="finder">
+  <input id="findJournal" type="search" placeholder="Buscar por revista, sigla o país…" aria-label="Buscar revistas" autocomplete="off">
+  <select id="region" aria-label="País"></select>
+  <select id="kind" aria-label="Colección"><option value="all">Todas</option><option value="pins">Favoritas</option><option value="mine">Mis revistas</option><option value="base">Incluidas</option></select>
  </div>
- <div class="dFoot"><button data-close>Cancelar</button><button class="primary" id="storeJournal" data-icon="save">Guardar y aplicar</button></div>
+ <div id="catalogGrid"><section id="results"><div class="spread"><strong id="nFound" role="status"></strong><button class="tiny flat" id="clearFilters">Limpiar filtros</button></div><div id="journalList"></div></section>
+ <section id="inspection">
+  <div id="nothing" hidden><h2>No encontramos esa revista</h2><p>Probá con parte del nombre o creá una ficha a partir de sus normas.</p><button id="emptyNew" data-icon="plus">Agregar revista</button></div>
+  <div id="selectedJournal" class="stack">
+   <div class="spread"><span id="detailCountry"></span><button class="tiny" id="pinDetail"></button></div>
+   <h2 id="detailTitle"></h2>
+   <label id="variantRow">Elegí la modalidad<select id="variants"></select></label>
+   <div id="specs"></div>
+   <div><h3>Para revisar antes del envío</h3><p id="detailNote"></p></div>
+   <div class="spread wrap"><a class="src" id="goSource" target="_blank" rel="noopener noreferrer">Consultar las normas ↗</a><small id="dateSource"></small></div>
+  </div>
+ </section></div>
+ <div class="dFoot"><button class="flat" id="catCopy" data-icon="edit"></button><button id="catApply" class="primary" data-icon="check">Aplicar a mi lámina</button></div>
 </dialog>
+<dialog id="journalDlg" aria-labelledby="formTitle">
+ <div class="dHead"><h2 id="formTitle">Agregar revista</h2><button class="flat" data-close data-icon="x" title="Cerrar"></button></div>
+ <div class="dBody stack">
+   <div class="grid2"><label>Nombre del perfil<input id="jName" placeholder="Revista o variante" maxlength="110" required></label>
+   <label>País o región<input id="jCountry" list="countries" maxlength="60" placeholder="Opcional"><datalist id="countries"></datalist></label></div>
+   <label>Enlace a las normas o referencia<input id="jLink" placeholder="Opcional. Para interpretar el contenido, pegá el texto abajo." maxlength="500"></label>
+   <label>Normas para figuras<textarea id="jText" rows="4" maxlength="40000" placeholder="Pegá solo el apartado gráfico o completá los campos a mano. Podés dejar en blanco las condiciones que no se indiquen."></textarea></label>
+   <div class="row wrap"><button class="editBtn" id="interpret" data-icon="read">Interpretar normas</button><small id="parseInfo" role="status"></small></div>
+   <div class="help" id="parseWarnings"></div>
+   <h3>Dimensiones y archivo</h3>
+   <div class="grid3">
+    <label>Ancho máx. (cm)<input id="jW" type="number" step="any" min=".1" max="300"></label>
+    <label>Alto máx. (cm)<input id="jH" type="number" step="any" min=".1" max="300"></label>
+    <label>Resolución (ppp)<input id="jDpi" type="number" min="20" max="4800"></label>
+    <label>Ancho mín. (cm)<input id="jMW" type="number" step="any" min=".1" max="300"></label>
+    <label>Alto mín. (cm)<input id="jMH" type="number" step="any" min=".1" max="300"></label>
+    <label class="check"><input id="jExact" type="checkbox">PPP exactos</label>
+    <label>Formato de salida<select id="jFmt"><option value="">Sin especificar</option><option value="jpeg">JPG</option><option value="png">PNG</option><option value="tiff">TIFF</option></select></label>
+    <label>Peso máx. (MB)<input id="jMb" type="number" step="any" min=".001" max="10000"></label>
+    <label class="check"><input type="checkbox" id="jGray">Copia en grises</label>
+   </div>
+   <div class="row wrap"><small>Otros formatos admitidos</small><label class="check"><input id="jAltJ" type="checkbox">JPG</label><label class="check"><input id="jAltP" type="checkbox">PNG</label><label class="check"><input id="jAltT" type="checkbox">TIFF</label></div>
+   <details id="pixels"><summary>Medidas en píxeles</summary><div class="grid2">
+    <label>Ancho mín. (px)<input id="jMinX" type="number" min="1" max="100000"></label>
+    <label>Alto mín. (px)<input id="jMinY" type="number" min="1" max="100000"></label>
+    <label>Ancho máx. (px)<input id="jMaxX" type="number" min="1" max="100000"></label>
+    <label>Alto máx. (px)<input id="jMaxY" type="number" min="1" max="100000"></label></div></details>
+   <h3>Diseño y epígrafe</h3>
+   <div class="grid3">
+    <label>Rótulos<select id="jLabels"><option value="">Sin especificar</option><option value="abc">A, B, C</option><option value="lower">a, b, c</option><option value="num">1, 2, 3</option></select></label>
+    <label>Posición de rótulos<select id="jCorner"><option value="">Libre</option><option value="tl">Superior izquierda</option><option value="tr">Superior derecha</option><option value="bl">Inferior izquierda</option><option value="br">Inferior derecha</option></select></label>
+    <label class="check"><input type="checkbox" id="jScale">Escala gráfica</label>
+    <label>Letra mín. (pt)<input id="jPt" type="number" min="1" max="72" step="any"></label>
+    <label>Fuente<select id="jFont"><option value="">Sin especificar</option><option>Arial</option><option>Georgia</option><option>Times New Roman</option><option>Verdana</option></select></label>
+    <label class="check"><input type="checkbox" id="jSeparate">Epígrafe aparte</label>
+    <label>Máx. caracteres<input type="number" id="jMax" min="1" max="500000"></label>
+    <label>Máx. palabras<input type="number" id="jWords" min="1" max="500000"></label>
+   </div>
+   <p class="help">Revisá lo detectado antes de guardar. Un campo vacío deja libre esa condición. Para una medida fija, usá el mismo mínimo y máximo. Para otras etapas o tipos de figura guardá otra ficha.</p>
+ </div>
+ <div class="dFoot"><button data-close class="flat">Cancelar</button><button id="saveOnly">Solo guardar</button><button class="primary" id="storeJournal" data-icon="save">Guardar y aplicar</button></div>
+</dialog>
+
 <dialog id="capDlg"><div class="dHead"><h2>Epígrafe</h2><button class="flat" data-close title="Cerrar" data-icon="x"></button></div>
  <div class="dBody stack"><label>Número de figura<input id="figNo" type="number" value="1" min="1" max="9999"></label><label>Texto generado<textarea rows="7" id="capText" readonly></textarea></label><p id="charCount" class="help"></p><p class="help">Se actualiza según el nombre del proyecto, el orden y las descripciones. El epígrafe se entrega separado de la imagen.</p></div>
  <div class="dFoot"><button id="docx">Descargar DOCX</button><button id="capSave">Descargar TXT</button><button id="capCopy" class="primary">Copiar texto</button></div>
 </dialog>
 <dialog id="expDlg"><div class="dHead"><h2>Exportar figura</h2><button data-close data-icon="x" class="flat" title="Cerrar"></button></div>
  <div class="dBody stack"><div class="readout" id="outDims"></div>
- <label>Formato<select id="fmt"><option value="png">PNG · Sin pérdidas</option><option value="jpeg">JPG · Fondo opaco</option></select></label>
+ <label>Formato<select id="fmt"><option value="png">PNG · Sin pérdidas</option><option value="jpeg">JPG · Fondo opaco</option><option value="tiff">TIFF · RGB sin compresión</option></select></label>
+  <label class="check"><input id="grayOut" type="checkbox">Exportar esta copia en escala de grises</label><small id="grayHelp">Esta revista solicita las dos versiones. Descargá primero la de color y después la de grises.</small>
  <label id="qbox" hidden><span>Calidad JPG <span id="jpegQ"></span></span><input id="jpeg" type="range" min="60" max="100" value="94"></label>
  <p class="help" id="expNote"></p><div id="expWarn" class="warn" hidden></div>
  <p class="help">Para seguir editando, guardá también el proyecto con el botón Guardar.</p></div>
  <div class="dFoot"><button data-close>Cancelar</button><button id="download" class="primary" data-icon="download">Descargar figura</button></div>
 </dialog>
-<dialog id="guide"><div class="dHead"><h2>Guía rápida · LÁMINA 0.2</h2><button data-close data-icon="x" class="flat" title="Cerrar"></button></div>
+<dialog id="guide"><div class="dHead"><h2>Guía rápida · LÁMINA 0.3</h2><button data-close data-icon="x" class="flat" title="Cerrar"></button></div>
  <div class="dBody stack"><ol>
  <li><b>Agregá fotos.</b> Usá JPG, PNG o WebP. El ejemplo inicial contiene ilustraciones simuladas y se reemplaza en la primera importación.</li>
  <li><b>Calibrá.</b> Abrí una pieza con doble clic. Marcá los dos extremos de una distancia conocida en el mismo plano que el objeto, indicá la medida y pulsá Fijar calibración. Si replicás la calibración, verificá la misma escala en píxeles por cm en todas las fotos.</li>
  <li><b>Revisá el recorte.</b> Con Fondo hacé clic en el área que querés ocultar. Ajustá la tolerancia. Verificá el resultado en Máscara roja y corregí con Borrar o Recuperar. Con Recortar podés excluir la regla. Confirmá con Aplicar.</li>
  <li><b>Componé.</b> Arrastrá las miniaturas para reordenar. En Común se respeta la proporción entre los objetos calibrados. Individual ajusta cada foto a su celda. Sin barra ajusta libremente los tamaños.</li>
- <li><b>Diseñá el conjunto.</b> Arrastrá una pieza, letra, barra o texto en la hoja. Con Recortar conjunto trazá el marco y pulsá Aplicar recorte. Quitar recorte recupera toda la hoja. Usá Ctrl+Z para deshacer.</li><li><b>Revistas.</b> Pegá las pautas de figuras, revisá la interpretación y guardá el perfil. Al seleccionarlo se ajustan tamaño, resolución, formato y rótulos reconocidos. Revisá las advertencias. Respaldá las revistas antes de cambiar de navegador o mover la aplicación.</li><li><b>Guardá y exportá.</b> El proyecto .lamina incluye las fotos originales y los ajustes. Guardalo antes de cerrar. La salida JPG o PNG usa los píxeles disponibles de cada foto y marca la resolución elegida.</li>
+ <li><b>Diseñá el conjunto.</b> Arrastrá una pieza, letra, barra o texto en la hoja. Con Recortar conjunto trazá el marco y pulsá Aplicar recorte. Quitar recorte recupera toda la hoja. Usá Ctrl+Z para deshacer.</li><li><b>Revistas.</b> Abrí Explorar catálogo para buscar, revisar y aplicar una revista. Con Agregar revista podés pegar normas, corregir los datos y elegir Solo guardar. Las estrellas marcan favoritas. Al seleccionarlo se ajustan tamaño, resolución, formato y rótulos reconocidos. Revisá las advertencias. Respaldá las revistas antes de cambiar de navegador o mover la aplicación.</li><li><b>Guardá y exportá.</b> El proyecto .lamina incluye las fotos originales y los ajustes. Guardalo antes de cerrar. La salida JPG, PNG o TIFF usa los píxeles disponibles de cada foto y marca la resolución elegida.</li>
  </ol><p class="help">La calibración no corrige perspectiva, profundidad ni distorsión óptica. La imagen final usa color sRGB de navegador. Verificá la figura antes de publicar.</p>
  </div><div class="dFoot"><button data-close class="primary">Entendido</button></div>
 </dialog>
@@ -537,7 +638,9 @@ function outputSize(){
  const caps=[art.journal?.w,art.journal?.h];
  return actual().map((v,i)=>{
   const px=v*cfg.dpi/2.54,n=Math.round(px);
-  return Math.max(1,caps[i]&&v<=caps[i]+1e-7&&n>caps[i]*cfg.dpi/2.54?Math.floor(px):n)
+  const floor=i?art.journal?.minH:art.journal?.minW;
+  if(floor&&floor!==caps[i]&&v>=floor-1e-7&&n<floor*cfg.dpi/2.54)return Math.ceil(px-1e-7);
+  return Math.max(1,caps[i]&&floor!==caps[i]&&v<=caps[i]+1e-7&&n>caps[i]*cfg.dpi/2.54?Math.floor(px+1e-7):n)
  })
 }
 function fontFor(t,k=1){return (t.italic?'italic ':'')+(t.bold?'bold ':'')+(t.size*25.4/72*k)+'px "'+t.font+'"'}
@@ -618,7 +721,7 @@ function buildLayout(){
   if(!val||val*k>limit*.99||val*k<1){error='La escala no cabe. Probá longitud automática o quitá el recorte.';return}
   const mm=art.units==='mm'||(art.units==='auto'&&val<1);
   const text=mm?nice(val*10,8)+' mm':nice(val,8)+' cm';
-  const fontSize=Math.min(pt*.83,limit/(text.length*.64));
+  const fontSize=Math.min(pt*(art.journal?.pt?1:.83),limit/(text.length*.64));
   if(fontSize<1.3){error='Ampliá la hoja o usá menos columnas para que la escala sea legible.';return}
   if(val*k/art.division<.45&&['numeric','survey','rules','blocks','chess'].includes(art.style))warnings.push('Hay divisiones muy pequeñas en una escala. Usá menos divisiones o más longitud.');
   bars.push({cx,cy,len:val*k,text,fontSize,i})
@@ -966,19 +1069,26 @@ plate.ondblclick=e=>{
  else setPane(a.kind==='bar'?'scales':'design')
 };
 
-// Perfiles portátiles. La interpretación es local, con reglas explícitas y campos editables.
-const uba={name:'Arqueología · UBA',source:'https://revistascientificas.filo.uba.ar/index.php/Arqueologia/Directrices3',text:'Figuras fotográficas en JPG, mínimo 300 dpi reales. Caja máxima de 16 cm de ancho y 21 cm de alto. Cada archivo admite hasta 2 MB. En figuras compuestas usar letras mayúsculas. Epígrafes separados en Word, hasta 500 caracteres por epígrafe, incluidos espacios. Para mapas y planos revisar la escala, el norte y el mapa de ubicación. La revista puede pedir las partes individuales. Consulta del 13/12/2026.',w:16,h:21,dpi:300,fmt:'jpeg',mb:2,labels:'abc',max:500,pt:0,font:'',separate:true};
-const profileKey='latdaa.lamina.perfiles.v2',fonts=['Arial','Georgia','Times New Roman','Verdana'];
-const jFields={name:'jName',source:'jLink',text:'jText',w:'jW',h:'jH',dpi:'jDpi',fmt:'jFmt',mb:'jMb',labels:'jLabels',max:'jMax',pt:'jPt',font:'jFont',separate:'jSeparate'};
-let profiles=[],localOK=true,editingName='',interpreted='',lastExport=null;
+// Catálogo local de figuras. Cada variante conserva las reglas y la fuente de su revista.
+const fonts=['Arial','Georgia','Times New Roman','Verdana'];
+const profileKey='latdaa.lamina.perfiles.v3';
+const jFields={name:'jName',country:'jCountry',source:'jLink',text:'jText',w:'jW',h:'jH',minW:'jMW',minH:'jMH',minPx:'jMinX',minPy:'jMinY',pxW:'jMaxX',pxH:'jMaxY',dpi:'jDpi',fmt:'jFmt',mb:'jMb',labels:'jLabels',max:'jMax',pt:'jPt',font:'jFont',separate:'jSeparate',words:'jWords',scale:'jScale',gray:'jGray',exact:'jExact',altJ:'jAltJ',altP:'jAltP',altT:'jAltT',corner:'jCorner'};
+const corners={tl:'Superior izquierda',tr:'Superior derecha',bl:'Inferior izquierda',br:'Inferior derecha'};
+const formatName={jpeg:'JPG',png:'PNG',tiff:'TIFF'};
+const formatKeys={jpeg:'altJ',png:'altP',tiff:'altT'};
+const labelName={abc:'Mayúsculas',num:'Números',lower:'Minúsculas'};
+const fmtList=p=>[...new Set([p.fmt,...Object.keys(formatKeys).filter(k=>p[formatKeys[k]])].filter(Boolean))];
+const standard=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+let profiles=[],pins=new Set(),localOK=true,editingName='',interpreted='',lastExport=null,detail=null,shown=[];
 function cleanProfile(p){
+ if(!p||typeof p!=='object'||typeof p.name!=='string')throw Error('Falta el nombre.');
  const clean={};
- for(const key of Object.keys(jFields)){
-  let v=p[key];const f=$(jFields[key]);
-  if(f.type==='checkbox')v=!!v;
+ for(const [key,id] of Object.entries(jFields)){
+  let v=p[key];const f=$(id);
+  if(f.type==='checkbox')v=v===true;
   else if(f.type==='number'){
-   v=Number(v)||0;
-   if(v&&(v<Number(f.min)||v>Number(f.max)||!Number.isFinite(v)))throw Error('Verificá el campo '+f.parentElement.firstChild.textContent+'.')
+   v=v==null||v===''?0:Number(v);
+   if(!Number.isFinite(v)||v&&(v<Number(f.min)||v>Number(f.max)||(f.step!=='any'&&!Number.isInteger(v))))throw Error('Verificá el campo '+f.parentElement.firstChild.textContent+'.')
   }else{
    v=String(v||'').trim().slice(0,f.maxLength>0?f.maxLength:40000);
    if(f.tagName==='SELECT'&&!Array.from(f.options).some(o=>o.value===v))throw Error('Valor editorial no válido.')
@@ -986,90 +1096,697 @@ function cleanProfile(p){
   clean[key]=v
  }
  if(!clean.name)throw Error('Falta el nombre de la revista.');
+ for(const [min,max] of [['minW','w'],['minH','h'],['minPx','pxW'],['minPy','pxH']])if(clean[max]&&clean[min]>clean[max])throw Error('El mínimo supera el máximo. Revisá las dimensiones.');
+ if(clean.exact&&!clean.dpi)throw Error('Indicá la resolución exacta en ppp.');
+ if(!clean.fmt&&fmtList(clean).length)clean.fmt=fmtList(clean)[0];
+ if(clean.fmt)clean[formatKeys[clean.fmt]]=false;
  return clean
 }
-function standard(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
-function interpretRules(raw){
- const s=standard(raw).replace(/(\d)\s*,\s*(?=\d)/g,'$1.').replace(/\b(puntos|pixeles) por pulgada\b/g,'ppp').replace(/\bcentimetros?\b/g,'cm').replace(/\bmilimetros?\b/g,'mm').replace(/\b(pulgadas?|inches)\b/g,'in');
- const guesses={w:[],h:[],mb:[],dpi:[],max:[],fmt:[],pt:[],labels:[],font:[]},notes=[];
- function push(k,v){if(v&&!guesses[k].includes(v))guesses[k].push(v)}
- const cm=(n,u)=>Number((Number(n)*(u==='mm'?.1:u==='in'?2.54:1)).toFixed(5));
- const pairs=/(\d+(?:\.\d+)?)\s*(cm|mm|in)?\s*[x×✕*]\s*(\d+(?:\.\d+)?)\s*(cm|mm|in)\b/g;
- for(const m of s.matchAll(pairs)){
-  const reverse=/alto\s*(?:x|×|por)\s*ancho/.test(s.slice(Math.max(0,m.index-32),m.index+m[0].length+32));
-  push(reverse?'h':'w',cm(m[1],m[2]||m[4]));push(reverse?'w':'h',cm(m[3],m[4]))
+const originals=[
+ {
+  "country": "Argentina",
+  "title": "Arqueología · UBA",
+  "source": "https://revistascientificas.filo.uba.ar/index.php/Arqueologia/Directrices3",
+  "text": "Perfil fotográfico. Usá mayúsculas para cada parte. Enviá los epígrafes en DOC o DOCX y contá también los espacios. Para mapas o planos revisá el norte, la escala y la ubicación. Pueden solicitar los componentes originales.",
+  "keys": "FFyL Buenos Aires",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "w": 16,
+  "h": 21,
+  "mb": 2,
+  "labels": "abc",
+  "max": 500,
+  "separate": true,
+  "stage": "",
+  "name": "Arqueología · UBA"
+ },
+ {
+  "country": "Argentina",
+  "title": "Anales de Arqueología y Etnología",
+  "source": "https://revistas.uncu.edu.ar/ojs3/index.php/analarqueyetno/about/submissions",
+  "text": "Se recomiendan JPG, PNG o EPS. Se selecciona JPG como punto de partida. Dejá el epígrafe fuera, acreditá los recursos y adjuntá por separado las figuras complejas. La pauta de figuras consultada no fija una resolución.",
+  "keys": "UNCuyo Mendoza",
+  "w": 13.5,
+  "h": 19,
+  "fmt": "jpeg",
+  "altP": true,
+  "stage": "",
+  "name": "Anales de Arqueología y Etnología"
+ },
+ {
+  "country": "Argentina",
+  "title": "Anuario de Arqueología",
+  "source": "https://revistaanuarioarqueologia.unr.edu.ar/index.php/AA/normas",
+  "text": "Hasta ocho figuras por manuscrito. Enviá archivos individuales y listá títulos y leyendas en hoja aparte al final del texto. Agregá escala cuando corresponda y norte en mapas. Color para la edición digital.",
+  "keys": "UNR Rosario",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altT": true,
+  "w": 13.5,
+  "h": 17.5,
+  "stage": "",
+  "name": "Anuario de Arqueología"
+ },
+ {
+  "country": "Argentina",
+  "title": "Comechingonia. Revista de Arqueología",
+  "source": "https://www.scielo.org.ar/revistas/come/einstruc.htm",
+  "text": "Según la ficha de SciELO, insertá cada figura en su lugar en el texto con su epígrafe y adjuntá además un JPG por separado. Confirmá la vigencia de la caja en el portal de la UNC antes del envío.",
+  "keys": "Córdoba UNC CONICET",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "w": 13,
+  "h": 18.5,
+  "stage": "",
+  "name": "Comechingonia. Revista de Arqueología"
+ },
+ {
+  "country": "Argentina",
+  "title": "Cuadernos del INAPL",
+  "source": "https://revistas.inapl.gob.ar/index.php/cuadernos/Instrucciones",
+  "text": "La guía indica una caja mínima, no máxima. Hasta diez archivos complementarios en total. Señalá la ubicación en el texto, usá letras en figuras compuestas y enviá un listado de leyendas. En mapas incluí escala y norte geográfico.",
+  "keys": "Instituto Nacional de Antropología y Pensamiento Latinoamericano CINAPL",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altT": true,
+  "minW": 15,
+  "minH": 18,
+  "separate": true,
+  "stage": "",
+  "name": "Cuadernos del INAPL"
+ },
+ {
+  "country": "Argentina",
+  "title": "Cuadernos del INAPL · Series Especiales",
+  "source": "https://revistas.inapl.gob.ar/index.php/series_especiales/about/submissions",
+  "text": "Numerá también los archivos individuales. Añadí las referencias y los epígrafes al final del texto y revisá los adjuntos del envío. En mapas incluí escala y norte geográfico. El tamaño indicado es un mínimo.",
+  "keys": "Instituto Nacional de Antropología y Pensamiento Latinoamericano CINAPL SE",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altT": true,
+  "minW": 15,
+  "minH": 18,
+  "stage": "",
+  "name": "Cuadernos del INAPL · Series Especiales"
+ },
+ {
+  "country": "Argentina",
+  "title": "Fragmentos del Pasado / do Passado",
+  "source": "https://plarci.org/index.php/fragmentos/about/submissions",
+  "text": "Entregá cada figura a color y en grises. Insertala en el manuscrito y adjuntala identificada con apellido y número. Prepará una lista Word de epígrafes en Times New Roman de 10 puntos, justificados y sin destacados.",
+  "keys": "",
+  "fmt": "jpeg",
+  "dpi": 400,
+  "altT": true,
+  "exact": true,
+  "w": 14,
+  "h": 19,
+  "separate": true,
+  "gray": true,
+  "stage": "",
+  "name": "Fragmentos del Pasado / do Passado"
+ },
+ {
+  "country": "Argentina",
+  "title": "Intersecciones en Antropología",
+  "source": "https://interseccionesantro.soc.unicen.edu.ar/intersecciones/about/submissions",
+  "text": "Hasta cinco figuras por artículo. Adjuntalas por separado y dejá la leyenda fuera. Incluí la escala en las imágenes de piezas y el norte en mapas. Para gráficos de barras o torta enviá el archivo editable.",
+  "keys": "UNICEN Olavarría",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altT": true,
+  "scale": true,
+  "stage": "",
+  "name": "Intersecciones en Antropología"
+ },
+ {
+  "country": "Argentina",
+  "title": "Mundo de Antes",
+  "source": "https://publicaciones.csnat.unt.edu.ar/index.php/mundodeantes/about/submissions",
+  "text": "Hasta diez figuras. Adjuntá JPG en color, una copia liviana en el manuscrito y un listado de leyendas en DOC. Para fotos de piezas incluí escala. Los 16 × 24,7 cm se calcularon restando los márgenes de 2,5 cm a la hoja A4.",
+  "keys": "UNT Tucumán ISES IAM NOA",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "w": 16,
+  "h": 24.7,
+  "separate": true,
+  "scale": true,
+  "stage": "",
+  "name": "Mundo de Antes"
+ },
+ {
+  "country": "Argentina",
+  "title": "Práctica Arqueológica",
+  "source": "https://plarci.org/index.php/practica-arqueologica/about/submissions",
+  "text": "Comprobá tanto el tamaño mínimo como el máximo. Insertá una copia liviana en el texto y otra de calidad en los adjuntos. Si la proporción no entra en el intervalo permitido, ajustá la composición.",
+  "keys": "AAPRA",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altT": true,
+  "w": 16,
+  "h": 24,
+  "minW": 15,
+  "minH": 15,
+  "stage": "",
+  "name": "Práctica Arqueológica"
+ },
+ {
+  "country": "Argentina",
+  "title": "Relaciones de la Sociedad Argentina de Antropología",
+  "source": "https://revistas.unlp.edu.ar/relaciones/about/submissions",
+  "text": "JPG es el formato preferido. Insertá las figuras con epígrafes en el texto y adjuntá cada archivo con número y apellido. Entregá también una lista de títulos en Word. Incluí la escala de las piezas y el norte en mapas.",
+  "keys": "SAA Relaciones UNLP",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "w": 13,
+  "h": 20,
+  "separate": true,
+  "scale": true,
+  "stage": "",
+  "name": "Relaciones de la Sociedad Argentina de Antropología"
+ },
+ {
+  "country": "Argentina",
+  "title": "Revista Argentina de Antropología Biológica",
+  "source": "https://revistas.unlp.edu.ar/raab/about/submissions",
+  "text": "Usá una fuente de palo seco a 14 pt y mantené la alineación. Se elige Arial. Revisá las barras de escala y los textos después de reducir la figura. Evitá los marcos. Se prefieren 42 cm de lado, sin imponer esa medida. También admite EPS.",
+  "keys": "RAAB AABA UNLP",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altT": true,
+  "font": "Arial",
+  "pt": 14,
+  "stage": "",
+  "name": "Revista Argentina de Antropología Biológica"
+ },
+ {
+  "country": "Argentina",
+  "title": "Revista del Museo de Antropología",
+  "source": "https://portal.amelica.org/ameli/static/media/normas/norcol169.html",
+  "text": "Pautas fotográficas de AmeliCA. Hay un tope general de 2 MB y otro específico de 1 MB para fotos. Rige aquí el de fotos. Entregá color y grises, escala gráfica y leyendas bilingües aparte. Consultá al equipo editorial si superás cuatro figuras. Confirmá la versión vigente en la UNC.",
+  "keys": "RMA UNC Córdoba",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altT": true,
+  "mb": 1,
+  "w": 15,
+  "h": 22,
+  "scale": true,
+  "gray": true,
+  "separate": true,
+  "stage": "",
+  "name": "Revista del Museo de Antropología"
+ },
+ {
+  "country": "Argentina",
+  "title": "Revista del Museo de La Plata",
+  "source": "https://publicaciones.fcnym.unlp.edu.ar/rmlp/about/submissions",
+  "text": "La caja tiene ancho fijo de 17,5 cm y hasta 23 cm de alto. Prepará también la copia en blanco y negro para la edición impresa. Conservá suficiente resolución del original para la etapa final.",
+  "keys": "RMLP UNLP",
+  "fmt": "jpeg",
+  "minW": 17.5,
+  "w": 17.5,
+  "h": 23,
+  "gray": true,
+  "stage": "Primer envío",
+  "name": "Revista del Museo de La Plata · Primer envío",
+  "dpi": 300
+ },
+ {
+  "country": "Argentina",
+  "title": "Revista del Museo de La Plata",
+  "source": "https://publicaciones.fcnym.unlp.edu.ar/rmlp/about/submissions",
+  "text": "La caja tiene ancho fijo de 17,5 cm y hasta 23 cm de alto. Prepará también la copia en blanco y negro para la edición impresa. Conservá suficiente resolución del original para la etapa final.",
+  "keys": "RMLP UNLP",
+  "fmt": "jpeg",
+  "minW": 17.5,
+  "w": 17.5,
+  "h": 23,
+  "gray": true,
+  "stage": "Versión final",
+  "name": "Revista del Museo de La Plata · Versión final",
+  "dpi": 600,
+  "exact": true
+ },
+ {
+  "country": "Bolivia",
+  "title": "Boletín de la Sociedad de Arqueología de La Paz",
+  "source": "https://arqueobolivia.org/normas/",
+  "text": "Para fotografías. Poné la leyenda debajo de cada imagen a 9 puntos, con numeración correlativa. Incluí las imágenes en el manuscrito y entregá los originales en una carpeta aparte.",
+  "keys": "SIALP Bolivia",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altP": true,
+  "stage": "",
+  "name": "Boletín de la Sociedad de Arqueología de La Paz"
+ },
+ {
+  "country": "Brasil",
+  "title": "Revista de Arqueologia · SAB",
+  "source": "https://revista.sabnet.org/ojs/index.php/sab/about/submissions",
+  "text": "Hasta diez imágenes por manuscrito. Enviá cada archivo por separado. Identificá debajo todas las fuentes, aun las propias y las de cada componente de una composición. Revisá los textos de figura a 10 puntos.",
+  "keys": "Sociedade de Arqueologia Brasileira",
+  "fmt": "png",
+  "altJ": true,
+  "altT": true,
+  "dpi": 300,
+  "stage": "",
+  "name": "Revista de Arqueologia · SAB"
+ },
+ {
+  "country": "Brasil",
+  "title": "Revista do Museu de Arqueologia e Etnologia",
+  "source": "https://revistas.usp.br/revmae/pt_BR/about/submissions",
+  "text": "Para el primer envío. Reservá lugar para la leyenda dentro de la altura permitida. Identificá cada vista abajo a la izquierda y nombrá el archivo con apellido y número. Incluí una copia a 96 ppp en Word. Las figuras originales van aparte.",
+  "keys": "MAE USP São Paulo",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altT": true,
+  "labels": "abc",
+  "corner": "bl",
+  "stage": "Una columna",
+  "name": "Revista do Museu de Arqueologia e Etnologia · Una columna",
+  "w": 8.2,
+  "minW": 8.2,
+  "h": 22
+ },
+ {
+  "country": "Brasil",
+  "title": "Revista do Museu de Arqueologia e Etnologia",
+  "source": "https://revistas.usp.br/revmae/pt_BR/about/submissions",
+  "text": "Para el primer envío. Reservá lugar para la leyenda dentro de la altura permitida. Identificá cada vista abajo a la izquierda y nombrá el archivo con apellido y número. Incluí una copia a 96 ppp en Word. Las figuras originales van aparte.",
+  "keys": "MAE USP São Paulo",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altT": true,
+  "labels": "abc",
+  "corner": "bl",
+  "stage": "Dos columnas",
+  "name": "Revista do Museu de Arqueologia e Etnologia · Dos columnas",
+  "w": 17,
+  "minW": 17,
+  "h": 22
+ },
+ {
+  "country": "Brasil",
+  "title": "Revista do Museu de Arqueologia e Etnologia",
+  "source": "https://revistas.usp.br/revmae/pt_BR/about/submissions",
+  "text": "Para el primer envío. Reservá lugar para la leyenda dentro de la altura permitida. Identificá cada vista abajo a la izquierda y nombrá el archivo con apellido y número. Incluí una copia a 96 ppp en Word. Las figuras originales van aparte.",
+  "keys": "MAE USP São Paulo",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altT": true,
+  "labels": "abc",
+  "corner": "bl",
+  "stage": "Horizontal",
+  "name": "Revista do Museu de Arqueologia e Etnologia · Horizontal",
+  "w": 22,
+  "minW": 22,
+  "h": 17
+ },
+ {
+  "country": "Chile",
+  "title": "Boletín del Museo Chileno de Arte Precolombino",
+  "source": "https://boletinmuseoprecolombino.cl/formalidades-de-la-presentacion/",
+  "text": "Para fotos. Hasta quince ilustraciones por trabajo. Incluí una copia liviana en el manuscrito y citá la fuente y las modificaciones en la leyenda. Consigná las medidas de los objetos. Los mapas tienen normas propias.",
+  "keys": "BMCAP Santiago",
+  "dpi": 300,
+  "words": 30,
+  "stage": "",
+  "name": "Boletín del Museo Chileno de Arte Precolombino"
+ },
+ {
+  "country": "Chile",
+  "title": "Chungara. Revista de Antropología Chilena",
+  "source": "https://chungara.cl/ojs/prod/index.php/chungara/about/submissions",
+  "text": "Hasta ocho figuras. Adjuntá originales independientes y un Word con sus leyendas y créditos. Explicá los símbolos dentro de la figura. También se admite GIF.",
+  "keys": "Chungará Arica Tarapacá",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altT": true,
+  "separate": true,
+  "stage": "",
+  "name": "Chungara. Revista de Antropología Chilena"
+ },
+ {
+  "country": "Chile",
+  "title": "Estudios Atacameños",
+  "source": "https://scielo.cl/revistas/eatacam/einstruc.htm",
+  "text": "Ficha de SciELO para originales. JPG figura en ambas secciones de las instrucciones. Hasta quince figuras. Usá baja resolución en el Word, originales separados y un listado de leyendas aparte. Para mapas verificá escala, norte y localización regional. Revisá la convocatoria vigente de la UCN.",
+  "keys": "Arqueología y Antropología Surandinas UCN Atacama",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "separate": true,
+  "stage": "",
+  "name": "Estudios Atacameños"
+ },
+ {
+  "country": "Colombia",
+  "title": "Antípoda. Revista de Antropología y Arqueología",
+  "source": "https://revistas.uniandes.edu.co/index.php/antipoda/editorial-policy",
+  "text": "Esta ficha cubre la entrega tras la aceptación. En la postulación inicial del artículo común usá copias livianas. Numerá las figuras, citalas en el texto y verificá permisos. Los artículos visuales tienen una pauta específica.",
+  "keys": "Uniandes Bogotá",
+  "dpi": 300,
+  "stage": "Artículo aprobado",
+  "name": "Antípoda. Revista de Antropología y Arqueología · Artículo aprobado",
+  "fmt": "jpeg",
+  "altT": true
+ },
+ {
+  "country": "Colombia",
+  "title": "Antípoda. Revista de Antropología y Arqueología",
+  "source": "https://revistas.uniandes.edu.co/index.php/antipoda/editorial-policy",
+  "text": "Esta ficha cubre la entrega tras la aceptación. En la postulación inicial del artículo común usá copias livianas. Numerá las figuras, citalas en el texto y verificá permisos. Los artículos visuales tienen una pauta específica.",
+  "keys": "Uniandes Bogotá",
+  "dpi": 300,
+  "stage": "Artículo visual seleccionado",
+  "name": "Antípoda. Revista de Antropología y Arqueología · Artículo visual seleccionado",
+  "fmt": "tiff",
+  "pxW": 5000,
+  "pxH": 3500,
+  "minPx": 5000,
+  "minPy": 3500,
+  "exact": true
+ },
+ {
+  "country": "Colombia",
+  "title": "Maguaré",
+  "source": "https://revistas.unal.edu.co/index.php/maguare/about/submissions",
+  "text": "Entregá fotos e ilustraciones originales en una carpeta. Verificá las autorizaciones escritas y los créditos de imágenes ajenas. Para tablas y diagramas conservá los archivos originales.",
+  "keys": "UNAL Bogotá",
+  "fmt": "png",
+  "altT": true,
+  "altJ": true,
+  "dpi": 300,
+  "stage": "",
+  "name": "Maguaré"
+ },
+ {
+  "country": "Colombia",
+  "title": "Revista Colombiana de Antropología",
+  "source": "https://revistas.icanh.gov.co/index.php/rca/libraryFiles/downloadPublic/112#page=9",
+  "text": "La guía indica un tamaño de 17 × 24 cm. Si la proporción difiere, revisá el encuadre. Entregá cada imagen por separado, identificá la fuente al pie y verificá los permisos. Los gráficos estadísticos se entregan en Excel.",
+  "keys": "RCA ICANH",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altT": true,
+  "w": 17,
+  "h": 24,
+  "minW": 17,
+  "minH": 24,
+  "stage": "",
+  "name": "Revista Colombiana de Antropología"
+ },
+ {
+  "country": "Costa Rica",
+  "title": "Cuadernos de Antropología · UCR",
+  "source": "https://revistas.ucr.ac.cr/index.php/rantropologia/about/submissions",
+  "text": "Las dos listas de formatos del sitio difieren. TIFF es compatible con ambas y se exporta aquí. Elegí uno de los anchos indicados y revisá los pies a 10 puntos en el manuscrito. Enviá además los originales aparte.",
+  "keys": "UCR",
+  "fmt": "tiff",
+  "dpi": 300,
+  "stage": "9 cm",
+  "name": "Cuadernos de Antropología · UCR · 9 cm",
+  "w": 9,
+  "minW": 9
+ },
+ {
+  "country": "Costa Rica",
+  "title": "Cuadernos de Antropología · UCR",
+  "source": "https://revistas.ucr.ac.cr/index.php/rantropologia/about/submissions",
+  "text": "Las dos listas de formatos del sitio difieren. TIFF es compatible con ambas y se exporta aquí. Elegí uno de los anchos indicados y revisá los pies a 10 puntos en el manuscrito. Enviá además los originales aparte.",
+  "keys": "UCR",
+  "fmt": "tiff",
+  "dpi": 300,
+  "stage": "18 cm",
+  "name": "Cuadernos de Antropología · UCR · 18 cm",
+  "w": 18,
+  "minW": 18
+ },
+ {
+  "country": "Ecuador",
+  "title": "STRATA. Revista Ecuatoriana de Arqueología y Paleontología",
+  "source": "https://revistas.patrimoniocultural.gob.ec/ojs/index.php/Strata/about/submissions",
+  "text": "Perfil para entrega general. El PNG se menciona para uso digital. Numerá cada figura y revisá título, nota explicativa, crédito y adjuntos en la plataforma de envío.",
+  "keys": "INPC",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altT": true,
+  "stage": "",
+  "name": "STRATA. Revista Ecuatoriana de Arqueología y Paleontología"
+ },
+ {
+  "country": "México",
+  "title": "Arqueología · INAH",
+  "source": "https://www.revistas.inah.gob.mx/index.php/arqueologia/about/submissions",
+  "text": "Enviá un archivo por imagen en carpeta aparte y un pie por figura. Prepará dos versiones de Word, una con las figuras y otra sin ellas. El ancho mínimo se comprueba en píxeles de salida.",
+  "keys": "Instituto Nacional de Antropología e Historia",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altT": true,
+  "altP": true,
+  "minPx": 1000,
+  "stage": "",
+  "name": "Arqueología · INAH"
+ },
+ {
+  "country": "México",
+  "title": "Estudios de Cultura Maya",
+  "source": "https://www.revistas-filologicas.unam.mx/estudios-cultura-maya/index.php/ecm/about/submissions",
+  "text": "Entregá las figuras en el manuscrito y como TIFF RGB separados. Mantené los originales disponibles. El ancho debe estar entre 12 y 20 cm.",
+  "keys": "UNAM Filológicas",
+  "fmt": "tiff",
+  "dpi": 300,
+  "exact": true,
+  "minW": 12,
+  "w": 20,
+  "stage": "",
+  "name": "Estudios de Cultura Maya"
+ },
+ {
+  "country": "Perú",
+  "title": "Boletín de Arqueología PUCP",
+  "source": "https://revistas.pucp.edu.pe/index.php/boletindearqueologia/normas_autores",
+  "text": "Hasta quince figuras. Usá textos legibles en castellano. Enviá un Word aparte con autoría y descripción de cada panel. Para mapas comprobá el norte, las coordenadas y la escala. Consultá excepciones para página apaisada.",
+  "keys": "Pontificia Universidad Católica del Perú Lima",
+  "fmt": "jpeg",
+  "dpi": 300,
+  "altT": true,
+  "w": 15,
+  "h": 21,
+  "separate": true,
+  "stage": "",
+  "name": "Boletín de Arqueología PUCP"
+ },
+ {
+  "country": "Uruguay",
+  "title": "Trama · AUAS",
+  "source": "https://www.auas.org.uy/trama/index.php/Trama/about/submissions",
+  "text": "Para artículos de investigación generales. Incluí las imágenes en su lugar en el manuscrito con fuente. Hasta diez en total, incluidas tablas y gráficas. Para un ensayo fotográfico consultá las instrucciones de esa sección.",
+  "keys": "Antropología Social",
+  "dpi": 150,
+  "exact": true,
+  "pxW": 1417,
+  "pxH": 1890,
+  "stage": "",
+  "name": "Trama · AUAS"
+ },
+ {
+  "country": "Internacional",
+  "title": "Latin American Antiquity",
+  "source": "https://documents.saa.org/container/docs/default-source/doc-publications/style-guide/saa-style-guide_english_updated_2021_final08023c15928949dabd02faafb269fb1c.pdf#page=31",
+  "text": "Guía SAA para fotografías y medios tonos. Caja calculada desde 5,75 × 8 pulgadas. Se prefiere TIFF. Adjuntá las figuras numeradas, los créditos y la escala en las imágenes de piezas. Los dibujos de línea negros sin grises requieren 1200 ppp. Consultá también las condiciones de Cambridge.",
+  "keys": "SAA LAQ Cambridge",
+  "fmt": "tiff",
+  "altJ": true,
+  "dpi": 300,
+  "w": 14.605,
+  "h": 20.32,
+  "scale": true,
+  "stage": "",
+  "name": "Latin American Antiquity"
  }
- 
- for(const m of s.matchAll(/(\d+(?:\.\d+)?)\s*(cm|mm|in)\b(?!\s*[x×✕*])/g)){
-  const before=s.slice(Math.max(0,m.index-45),m.index),after=s.slice(m.index+m[0].length);
-  if(/[x×✕*]\s*$/.test(before)&&/\d\s*(?:cm|mm|in)?\s*[x×✕*]\s*$/.test(before))continue;
-  const axis=after.match(/^\s*(?:de |en |del |maximo de )?(ancho|anchura|alto|altura|width|height|high|wide)\b/)||before.match(/(ancho|anchura|alto|altura|width|height|high|wide)\b[^\d,;.]{0,30}$/);
-  if(axis)push(/ancho|anchura|width|wide/.test(axis[1])?'w':'h',cm(m[1],m[2]));
+].map(p=>({...cleanProfile(p),title:p.title,stage:p.stage,keys:p.keys}));
+const included=n=>originals.some(p=>standard(p.name)===standard(n));
+const findBase=n=>originals.find(p=>p.name===n);
+const isMine=n=>profiles.some(p=>p.name===n);
+const regionOf=p=>p.country||'Sin país';
+const getTitle=p=>p.title||p.name;
+const groups=arr=>{
+ const map=new Map();
+ for(const p of arr){
+  const id=p.title?'base/'+p.title:'local/'+p.name;
+  if(!map.has(id))map.set(id,[]);
+  map.get(id).push(p)
  }
- for(const m of s.matchAll(/(\d{2,4})\s*(?:dpi|ppp|ppi)\b/g))push('dpi',Number(m[1]));
- for(const m of s.matchAll(/(\d+(?:\.\d+)?)\s*(mb|kb|megabytes?|kilobytes?|megas?)\b/g))push('mb',Number(m[1])*(m[2].startsWith('k')?.001:1));
- for(const m of s.matchAll(/(\d+)\s*(?:caracteres|characters|signos)\b/g)){
-  if(/epigraf|leyenda|pie de (?:figura|foto)|caption/.test(s.slice(Math.max(m.index-180,0),m.index+72)))push('max',Number(m[1]))
- }
- for(const m of s.matchAll(/\b(jpe?g|png|tiff?)\b/g)){
-  const neg=s.slice(Math.max(0,m.index-42),m.index);
-  if(/(?:no se (?:aceptan|admiten|aceptaran)|evitar|excepto|excluye|no utilizar|not accepted)[\s:]*$/.test(neg))continue;
-  push('fmt',m[1].startsWith('j')?'jpeg':m[1].startsWith('t')?'tiff':'png')
- }
- if(/\bmayusculas?\b|\bupper\s?case\b|\bcapital letters\b/.test(s)||/\bA[\s,;]+B[\s,;]+C\b/.test(raw))push('labels','abc');
- if(/\bminusculas?\b|\blower\s?case\b/.test(s)||/\ba,\s*b,\s*c\b/.test(raw))push('labels','lower');
- if(/(?:rotulos|paneles|partes|subfiguras|imagenes|componentes|referencias)[^.;]{0,35}(?:numeros|numerales|digits|numbers)/.test(s))push('labels','num');
- for(const font of fonts)if(s.includes(font.toLowerCase()))push('font',font);
- for(const m of s.matchAll(/(\d+(?:\.\d+)?)\s*(?:pts?\.?|puntos?|points?)\b/g))if(Number(m[1])<=72)push('pt',Number(m[1]));
- const fields={separate:/(?:epigrafe|leyenda|caption|pie de figura).{0,130}(?:separad|aparte|separate|archivo de texto)|(?:separad|aparte|separate).{0,45}(?:epigrafe|leyenda|caption)/.test(s)};
- const names={w:'ancho',h:'alto',dpi:'resolución',mb:'peso',max:'extensión del epígrafe',labels:'rótulos',fmt:'formato',pt:'tamaño de letra',font:'tipografía'};
- for(const [k,arr] of Object.entries(guesses)){
-  fields[k]=arr.length===1?arr[0]:'';
-  if(arr.length>1)notes.push('Hay alternativas para '+names[k]+' ('+arr.join(', ')+'). Elegí la aplicable.')
- }
- if(/(?:\bminim[oa]|at least)[^.;]{0,25}\d+\s*(cm|mm)\b/.test(s))notes.push('Verificá los mínimos de tamaño. Los campos de dimensiones son topes.');
- if(/grises|grayscale|cmyk|tiff?|vectori|mapas|anoni|norte|por columna|dos columnas|pixel[e]?s?\b/.test(s))notes.push('Revisá las condiciones específicas que no estén en los campos.');
- return {fields,notes}
-}
+ return [...map.values()]
+};
 function listProfiles(){
- const list=[uba,...profiles];if(art.journal&&!list.some(p=>p.name===art.journal.name))list.push(art.journal);
+ const list=[...originals,...profiles];
+ if(art.journal&&!list.some(p=>p.name===art.journal.name))list.push(art.journal);
  return list
 }
 function loadProfiles(){
- try{const v=localStorage.getItem(profileKey);if(v)profiles=JSON.parse(v).map(cleanProfile)}catch{localOK=false}
+ try{
+  const raw=localStorage.getItem(profileKey)||localStorage.getItem('latdaa.lamina.perfiles.v2');
+  if(raw){const obj=JSON.parse(raw);importData(Array.isArray(obj)?{lamina:2,profiles:obj}:obj)}
+ }catch{localOK=false}
 }
+const packProfiles=()=>({lamina:3,profiles,favorites:[...pins]});
 function persist(){
- try{localStorage.setItem(profileKey,JSON.stringify(profiles));localOK=!!localStorage.getItem(profileKey)}catch{localOK=false}
+ try{localStorage.setItem(profileKey,JSON.stringify(packProfiles()));localOK=true}catch{localOK=false}
 }
-function brief(p){
- return [p.w||p.h?(p.w||'–')+' × '+(p.h||'–')+' cm':'',p.dpi?p.dpi+' ppp':'',p.fmt==='jpeg'?'JPG':p.fmt.toUpperCase(),p.mb?p.mb+' MB':''].filter(Boolean).join(' · ')||'Revisión manual'
+function importData(doc){
+ if(![2,3].includes(doc.lamina)||!Array.isArray(doc.profiles))throw Error();
+ const incoming=doc.profiles.map(cleanProfile);
+ const matched=new Set(profiles.map(p=>standard(p.name)));
+ let n=0;
+ for(const p of incoming){
+  if(doc.lamina===2&&p.name==='Arqueología · UBA')continue;
+  if(included(p.name))p.name=p.name.slice(0,91)+' · importada';
+  if(matched.has(standard(p.name)))continue;
+  profiles.push(p);matched.add(standard(p.name));n++
+ }
+ if(Array.isArray(doc.favorites))for(const name of doc.favorites)if(findBase(name)||isMine(name))pins.add(name);
+ return n
+}
+function sizeRange(min,max,u){
+ const str=n=>nice(n,4);
+ return !min&&!max?'':min===max?str(max)+' '+u:min&&max?str(min)+'–'+str(max)+' '+u:(min?'≥ ':'≤ ')+str(min||max)+' '+u
+}
+function profileSpecs(p){
+ const f=fmtList(p).map(k=>formatName[k]);
+ return [
+ ['Resolución',p.dpi?(p.exact?'':'≥ ')+p.dpi+' ppp':''],['Formato de salida',f.join(' / ')],
+ ['Ancho',sizeRange(p.minW,p.w,'cm')],['Alto',sizeRange(p.minH,p.h,'cm')],
+ ['Ancho en píxeles',sizeRange(p.minPx,p.pxW,'px')],['Alto en píxeles',sizeRange(p.minPy,p.pxH,'px')],
+ ['Peso máximo',p.mb?nice(p.mb,3)+' MB':''],['Rótulos',[labelName[p.labels],corners[p.corner]].filter(Boolean).join(' · ')],
+ ['Texto',[p.font,p.pt?p.pt+' pt':''].filter(Boolean).join(' · ')],
+ ['Epígrafe',[p.max?'≤ '+p.max+' caracteres':'',p.words?'≤ '+p.words+' palabras':'',p.separate?'Archivo aparte':''].filter(Boolean).join(' · ')],
+ ['Escala',p.scale?'Gráfica':''],['Copia adicional',p.gray?'Escala de grises':'']
+ ].filter(t=>t[1])
+}
+const brief=p=>[p.dpi?p.dpi+' ppp':'',fmtList(p).map(k=>formatName[k]).join('/'),p.mb?p.mb+' MB':''].filter(Boolean).join(' · ')||'Ver ficha';
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function linkTo(id,p){
+ const a=$(id);a.hidden=true;a.removeAttribute('href');
+ try{const u=new URL(p?.source);if(/^https?:$/.test(u.protocol)&&!u.username&&!u.password){a.href=u.href;a.hidden=false}}catch{}
 }
 function fillProfiles(){
- const menu=$('pickJournal'),box=$('savedJournals');menu.replaceChildren(new Option('Sin perfil',''));box.replaceChildren();
- for(const p of listProfiles()){
-  menu.add(new Option(p.name,p.name));
-  const b=document.createElement('button'),name=document.createElement('span'),desc=document.createElement('small');
-  name.textContent=p.name;desc.textContent=brief(p);b.append(name,desc);b.onclick=()=>setJournal(p);box.append(b)
+ const list=listProfiles(),menu=$('pickJournal'),box=$('savedJournals'),r=$('region'),val=r.value;
+ menu.replaceChildren(new Option('Sin perfil',''));box.replaceChildren();
+ const countries=[...new Set(list.map(regionOf))].sort((a,b)=>a.localeCompare(b,'es'));
+ r.replaceChildren(new Option('Todos los países',''));$('countries').replaceChildren();
+ for(const c of countries){
+  r.add(new Option(c,c));$('countries').append(new Option(c,c));
+  const g=document.createElement('optgroup');g.label=c;
+  for(const p of list.filter(a=>regionOf(a)===c))g.append(new Option(p.name,p.name));
+  menu.append(g)
  }
+ if(countries.includes(val))r.value=val;
  menu.value=art.journal?.name||'';
- msg('persistNote',localOK?'Se guardan en este navegador y en esta ruta. Respaldá tus perfiles para pasarlos a otro equipo o versión.':'El navegador no permite guardar perfiles en esta ruta. Usá Respaldar antes de cerrar.')
-}
-function journalEditor(p=null){
- editingName=p?.name||'';interpreted=p?.text||'';
- for(const [k,id] of Object.entries(jFields)){
-  const f=$(id);if(k==='separate')f.checked=!!p?.[k];else f.value=p?.[k]||''
+ for(const p of list.filter(a=>pins.has(a.name)||isMine(a.name))){
+  const b=el('button',(pins.has(p.name)?'★  ':'')+p.name);
+  b.append(el('small',brief(p)));b.onclick=()=>setJournal(p);box.append(b)
  }
- if(p?.name===uba.name)$('jName').value=uba.name+' · copia';
- msg('parseInfo',p?'Podés editar los campos detectados.':'');msg('parseWarnings',p?.name===uba.name?'El perfil de la UBA se conserva. Tus cambios se guardan como una copia.':'');
- $('journalDlg').showModal();$('jName').focus()
+ msg('catalogCount',groups(originals).length+' incluidas');
+ msg('collection',groups(originals).length+' revistas · '+originals.length+' perfiles incluidos');
+ msg('persistNote',localOK?'Tus fichas y favoritas se guardan en este navegador y en esta ruta. Respaldalas para cambiar de equipo o versión.':'Sin almacenamiento local. Usá Respaldar antes de cerrar.')
+}
+function pinLabel(b,p,compact=false){
+ const on=p&&pins.has(p.name);
+ b.textContent=compact?(on?'★':'☆'):(on?'★ Favorita':'☆ Favorita');
+ b.setAttribute('aria-pressed',!!on);b.title=on?'Quitar de favoritas':'Agregar a favoritas';
+ b.setAttribute('aria-label',b.title)
+}
+function togglePin(p){
+ if(!p)return;
+ if(!isMine(p.name)&&!included(p.name)){journalEditor(p);return}
+ if(pins.has(p.name))pins.delete(p.name);else pins.add(p.name);
+ persist();fillProfiles();updateJournal();
+ if($('catalogDlg').open)renderCatalog(p.name)
+}
+function resetSearch(){
+ $('region').value='';$('kind').value='all';$('findJournal').value=''
+}
+function openCatalog(){
+ resetSearch();renderCatalog(art.journal?.name);
+ $('catalogDlg').showModal();$('findJournal').focus();
+ $('journalList').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
+}
+function renderCatalog(preferred){
+ const query=standard($('findJournal').value).split(/[^a-z0-9]+/).filter(Boolean),c=$('region').value,kind=$('kind').value;
+ const ok=p=>(!c||regionOf(p)===c)&&({all:true,pins:pins.has(p.name),mine:isMine(p.name),base:!!p.title}[kind]);
+ shown=groups(listProfiles().filter(ok)).filter(group=>{
+  const hay=standard(group.map(p=>[p.name,p.country,p.keys].join(' ')).join(' '));
+  return query.every(q=>hay.includes(q))
+ });
+ const box=$('journalList');box.replaceChildren();
+ const i=shown.findIndex(g=>g.some(p=>p.name===preferred));
+ msg('nFound',shown.length===1?'1 revista':shown.length+' revistas');
+ shown.forEach((g,index)=>{
+  const p=g[0],b=el('button',(g.some(t=>pins.has(t.name))?'★  ':'')+getTitle(p));
+  b.append(el('small',regionOf(p)+' · '+(g.length>1?g.length+' perfiles':p.stage||brief(p))));
+  b.onclick=()=>selectDetail(index);box.append(b)
+ });
+ selectDetail(Math.max(0,i),preferred)
+}
+function selectDetail(index,preferred){
+ const g=shown[index];hide('selectedJournal',!g);hide('nothing',!!g);
+ $('catCopy').disabled=$('catApply').disabled=!g;
+ for(const [i,b] of [...$('journalList').children].entries())b.setAttribute('aria-pressed',i===index);
+ if(!g){detail=null;return}
+ const choices=$('variants');choices.replaceChildren(...g.map(p=>new Option(p.stage||p.name,p.name)));
+ hide('variantRow',g.length<2);
+ detail=g.find(p=>p.name===preferred)||g[0];choices.value=detail.name;
+ choices.onchange=()=>{detail=g.find(p=>p.name===choices.value);paintDetail()};
+ paintDetail()
+}
+function paintDetail(){
+ const p=detail;
+ msg('detailCountry',regionOf(p)+(p.title?'':isMine(p.name)?' · Mi revista':' · Del proyecto'));
+ msg('detailTitle',getTitle(p)+($('variantRow').hidden&&p.stage?' · '+p.stage:''));
+ const box=$('specs');box.replaceChildren();
+ for(const [name,v] of profileSpecs(p)){const row=el('div','');row.append(el('small',name),el('b',v));box.append(row)}
+ box.hidden=!box.children.length;
+ msg('detailNote',p.text||'Revisá la convocatoria antes de enviar.');linkTo('goSource',p);
+ msg('dateSource',p.title?'Consulta · 13 dic 2026':$('goSource').hidden?p.source:'Referencia personal');
+ if($('catCopy').lastChild.nodeType===3)$('catCopy').lastChild.remove();
+ $('catCopy').append(document.createTextNode(p.title?'Crear una copia':isMine(p.name)?'Editar mi ficha':'Guardar en mis revistas'));
+ pinLabel($('pinDetail'),p);
+ $('inspection').scrollTop=0
+}
+$('browse').onclick=openCatalog;
+$('pinDetail').onclick=()=>togglePin(detail);
+$('pinActive').onclick=()=>togglePin(art.journal);
+for(const id of ['findJournal','region','kind'])$(id).oninput=()=>{renderCatalog();$('journalList').scrollTop=0};
+$('clearFilters').onclick=()=>{resetSearch();renderCatalog();$('journalList').scrollTop=0};
+$('catNew').onclick=$('emptyNew').onclick=()=>{const n=$('findJournal').value.trim(),c=$('region').value;$('catalogDlg').close();journalEditor();if(!shown.length&&n)$('jName').value=n.slice(0,110);$('jCountry').value=c};
+$('catCopy').onclick=()=>{$('catalogDlg').close();journalEditor(detail)};
+$('catApply').onclick=()=>{$('catalogDlg').close();setJournal(detail)};
+function journalEditor(p=null){
+ const base=p&&included(p.name);editingName=p&&!base?p.name:'';interpreted=p?.text||'';
+ for(const [key,id] of Object.entries(jFields)){
+  const f=$(id);
+  if(f.type==='checkbox')f.checked=!!p?.[key];else f.value=p?.[key]||''
+ }
+ if(base)$('jName').value=p.name.slice(0,100)+' · copia';
+ $('pixels').open=!!(p&&(p.minPx||p.minPy||p.pxW||p.pxH));
+ msg('formTitle',base?'Personalizar una copia':p?'Mi perfil editorial':'Agregar revista');
+ msg('parseInfo',p?'Podés modificar los valores.':'Pegá las pautas gráficas o cargá los campos a mano.');
+ msg('parseWarnings',base?'El original se conserva. Los campos ya están completos. Interpretá de nuevo solo si pegás otras normas.':'');
+ $('journalDlg').showModal();$('journalDlg').scrollTop=0;$('jName').focus()
 }
 function interpretIntoForm(){
  const s=$('jText').value;
- if(!s.trim()){msg('parseWarnings','Pegá el apartado de figuras o completá las condiciones a mano.');return}
+ if(!s.trim()){msg('parseWarnings','Pegá las normas o completá las condiciones a mano.');return}
  const {fields,notes}=interpretRules(s);
- for(const [k,v] of Object.entries(fields)){
-  const el=$(jFields[k]);if(k==='separate')el.checked=v;else el.value=v
+ for(const [k,id] of Object.entries(jFields)){
+  if(['country','source','text','name'].includes(k))continue;
+  const f=$(id);
+  if(f.type==='checkbox')f.checked=!!fields[k];else f.value=fields[k]||''
  }
+ $('pixels').open=!!(fields.minPx||fields.minPy||fields.pxW||fields.pxH);
  interpreted=s;const n=Object.values(fields).filter(Boolean).length;
  msg('parseInfo',n+' condiciones identificadas · verificá los campos.');
  msg('parseWarnings',notes.join(' ')||(!n?'Sin coincidencias seguras. Completá los campos manualmente.':''))
@@ -1078,105 +1795,207 @@ $('interpret').onclick=interpretIntoForm;
 $('jText').onpaste=()=>setTimeout(interpretIntoForm,0);
 $('addJournal').onclick=()=>journalEditor();
 $('editJournal').onclick=()=>journalEditor(art.journal);
-$('storeJournal').onclick=()=>{
- if($('jText').value.trim()&&$('jText').value!==interpreted){interpretIntoForm();msg('parseInfo','Texto actualizado. Revisá los campos y volvé a guardar.');return}
+function storeProfile(apply){
  const p={};
- for(const [k,id] of Object.entries(jFields)){const el=$(id);if(!el.reportValidity())return;p[k]=k==='separate'?el.checked:el.value}
+ for(const [k,id] of Object.entries(jFields)){
+  const f=$(id);
+  if(!f.validity.valid&&f.closest('details'))f.closest('details').open=true;
+  if(!f.reportValidity())return;
+  p[k]=f.type==='checkbox'?f.checked:f.value
+ }
+ if(p.text.trim()&&p.text!==interpreted&&!editingName&&!Object.entries(p).some(([k,v])=>v&&!['country','source','name','text'].includes(k))){
+  interpretIntoForm();msg('parseInfo','Revisá los valores y volvé a guardar.');$('interpret').scrollIntoView({block:'center'});return
+ }
  try{
   const j=cleanProfile(p);
-  if(j.name===uba.name)throw Error('Elegí otro nombre para mantener el perfil incluido.');
-  const at=profiles.findIndex(a=>a.name===j.name);
-  if(at!==-1&&editingName!==j.name&&!confirm('¿Reemplazar el perfil guardado con este nombre?'))return;
+  if(included(j.name))throw Error('Ese nombre está reservado para una ficha incluida. Agregá una variante al nombre.');
+  const at=profiles.findIndex(a=>standard(a.name)===standard(j.name));
+  if(at!==-1&&profiles[at].name!==editingName&&!confirm('¿Reemplazar el perfil guardado con este nombre?'))return;
   if(at<0)profiles.push(j);else profiles[at]=j;
-  $('journalDlg').close();persist();setJournal(j);
-  toast(localOK?'Perfil guardado y aplicado.':'Perfil aplicado en esta sesión. Hacé un respaldo.')
+  $('journalDlg').close();persist();
+  if(apply)setJournal(j);else{fillProfiles();updateJournal()}
+  toast(localOK?(apply?'Perfil guardado y aplicado.':'Guardado en Mis revistas. La lámina se conserva sin cambios.'):'Perfil disponible en esta sesión. Usá Respaldar.')
  }catch(e){alert(e.message)}
-};
+}
+$('storeJournal').onclick=()=>storeProfile(true);
+$('saveOnly').onclick=()=>storeProfile(false);
 $('delJournal').onclick=()=>{
  const p=art.journal;
- if(!p||p.name===uba.name||!confirm('¿Quitar el perfil «'+p.name+'» de este navegador?'))return;
- profiles=profiles.filter(t=>t.name!==p.name);persist();setJournal(null)
+ if(!p||!isMine(p.name)||!confirm('¿Quitar «'+p.name+'» de este navegador?'))return;
+ profiles=profiles.filter(t=>t.name!==p.name);pins.delete(p.name);persist();setJournal(null)
 };
 $('pickJournal').onchange=e=>setJournal(listProfiles().find(p=>p.name===e.target.value)||null);
 $('applyJournal').onclick=()=>setJournal(art.journal);
 $('profileFoot').onclick=()=>setPane('journals');
-$('backProfiles').onclick=()=>saveAs(new Blob([JSON.stringify({lamina:2,profiles:listProfiles()},null,2)],{type:'application/json'}),'Lamina-revistas.json');
+$('backProfiles').onclick=()=>saveAs(new Blob([JSON.stringify(packProfiles(),null,2)],{type:'application/json'}),'Lamina-revistas.json');
 $('readProfiles').onclick=()=>$('profileFile').click();
 $('profileFile').onchange=async e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return;
  try{
   if(f.size>10000000)throw Error();
-  const doc=JSON.parse(await f.text());if(doc.lamina!==2||!Array.isArray(doc.profiles))throw Error();
-  const values=doc.profiles.map(cleanProfile).filter(p=>p.name!==uba.name);
-  let n=0;
-  for(const p of values)if(!profiles.some(a=>a.name===p.name)){profiles.push(p);n++}
-  persist();fillProfiles();updateJournal();toast(n+' perfiles nuevos. Se conservaron los que ya tenían ese nombre.')
- }catch{alert('Elegí un respaldo de revistas de LÁMINA en formato JSON.')}
+  const n=importData(JSON.parse(await f.text()));
+  persist();fillProfiles();updateJournal();toast('Perfiles agregados: '+n+'. Se conservaron los existentes.')
+ }catch{alert('Elegí un respaldo de revistas de LÁMINA 0.2 o 0.3 en formato JSON.')}
 };
+
+// Detecta solo las condiciones presentes en el fragmento. Los valores en conflicto se revisan.
+function interpretRules(raw){
+ const s=standard(raw).replace(/(\d)\s*,\s*(?=\d)/g,'$1.').replace(/\b(puntos|pontos|pixeles|pixels) (?:por|per) (?:pulgada|polegada|inch)\b/g,'ppp')
+  .replace(/\bcentimetros?\b/g,'cm').replace(/\bmilimetros?\b/g,'mm').replace(/\b(pulgadas?|polegadas?|inches)\b/g,'in').replace(/\b(?:pixels?|pixeles)\b/g,'px')
+  .replace(/\b(?:ancho|largura|width|anchura|wide)\b/g,'ancho').replace(/\b(?:alto|altura|height|high|comprimento)\b/g,'alto')
+  .replace(/\b(?:legendas?|leyendas?|captions?|epigrafes?|pies? de (?:figura|foto)s?)\b/g,'epigrafe');
+ const guesses={},fields={},notes=[];
+ const push=(k,v)=>{if(v){const a=guesses[k]??=[];if(!a.includes(v))a.push(v)}};
+ const near=(i,len=46)=>s.slice(Math.max(0,i-len),i);
+ const bound=(a,b)=>{
+  const before=a.split(/[,;]|\.\s|(?:dpi|ppp|ppi)\b/).pop();
+  const tail=b.match(/^\s*(?:(?:de )?(?:ancho|alto)\s*)?(?:como |de )?(?:minim[oa]|maxim[oa]|at least|minimum|maximum)\b/)?.[0]||'';
+  const hits=(before+' '+tail).match(/\b(?:minim[oa]|min\.?|minimum|al menos|no (?:menor|inferior)|at least|igual o superior|maxim[oa]|max\.?|maximum|hasta|no (?:mayor|superior)|at most|no superar|no exceder)\b/g);
+  const qualifier=hits?.at(-1)||'';
+  return /min|al menos|menor|inferior|at least|igual o superior/.test(qualifier)?'min':qualifier?'max':''
+ };
+ function measure(axis,val,unit,kind){
+  const w=axis==='ancho',px=unit==='px';
+  const k=px?(kind==='min'?(w?'minPx':'minPy'):(w?'pxW':'pxH')):(kind==='min'?(w?'minW':'minH'):(w?'w':'h'));
+  if(!kind)notes.push('Verificá si la medida indicada es un máximo o un tamaño fijo.');
+  push(k,+((+val)*(unit==='mm'?.1:unit==='in'?2.54:1)).toFixed(5))
+ }
+ const covered=[];
+ for(const m of s.matchAll(/(\d+(?:\.\d+)?)\s*(cm|mm|in|px)?\s*(?:[x×✕*]|por|by)\s*(\d+(?:\.\d+)?)\s*(cm|mm|in|px)\b/g)){
+  const pre=near(m.index),post=s.slice(m.index+m[0].length);
+  const reverse=/alto\s*(?:x|×|por|by)\s*ancho/.test(pre+post.slice(0,24));
+  const kind=bound(pre,post);
+  measure(reverse?'alto':'ancho',m[1],m[2]||m[4],kind);
+  measure(reverse?'ancho':'alto',m[3],m[4],kind);
+  covered.push([m.index,m.index+m[0].length])
+ }
+ for(const m of s.matchAll(/(?:entre|from)\s*(\d+(?:\.\d+)?)\s*(?:cm|mm|px|in)?\s*(?:y|e|to)\s*(\d+(?:\.\d+)?)\s*(cm|mm|px|in)\b/g)){
+  const axis=near(m.index,26).match(/(ancho|alto)\b[^,.;]*$/)?.[1]||s.slice(m.index+m[0].length).match(/^\s*(?:de )?(ancho|alto)/)?.[1];
+  if(axis){measure(axis,m[1],m[3],'min');measure(axis,m[2],m[3],'max');covered.push([m.index,m.index+m[0].length])}
+ }
+ for(const m of s.matchAll(/(\d+(?:\.\d+)?)\s*(cm|mm|in|px)\b/g)){
+  if(covered.some(([a,b])=>m.index>=a&&m.index<b))continue;
+  const pre=near(m.index),post=s.slice(m.index+m[0].length);
+  const axis=post.match(/^\s*(?:de |en |del |maximo de )?(ancho|alto)\b/)||pre.match(/(ancho|alto)\b[^\d,;.]{0,30}$/);
+  if(axis)measure(axis[1],m[1],m[2],bound(pre,post))
+ }
+ for(const m of s.matchAll(/(\d{2,4})\s*(?:dpi|ppp|ppi)\b/g))push('dpi',Number(m[1]));
+ for(const m of s.matchAll(/(\d+(?:\.\d+)?)\s*(mb|kb|megabytes?|kilobytes?|megas?)\b/g))push('mb',Number(m[1])*(m[2].startsWith('k')?.001:1));
+ for(const m of s.matchAll(/(\d+)\s*(caracteres|characters|signos|palabras|palavras|words)\b/g)){
+  if(/epigrafe|textos? explicativos?/.test(s.slice(Math.max(m.index-145,0),m.index+58)))push(/palab|palav|words/.test(m[2])?'words':'max',Number(m[1]))
+ }
+ for(const m of s.matchAll(/\b(jpe?g|png|tiff?)\b/g)){
+  if(/(?:no se (?:aceptan|admiten|aceptaran)|evitar|excepto|excluye|no utilizar|not accepted|nao (?:aceita|usar))[\s:.]*$/.test(near(m.index)))continue;
+  push('fmt',m[1].startsWith('j')?'jpeg':m[1].startsWith('t')?'tiff':'png')
+ }
+ if(/\bma[iy]usculas?\b|\bupper\s?case\b|\bcapital letters\b/.test(s)||/\bA[\s,;]+B[\s,;]+C\b/.test(raw))push('labels','abc');
+ if(/\bminusculas?\b|\blower\s?case\b/.test(s)||/\ba,\s*b,\s*c\b/.test(raw))push('labels','lower');
+ if(/(?:rotulos|paneles|partes|subfiguras|imagenes|componentes|referencias)[^.;]{0,35}(?:numeros|numerales|digits|numbers)/.test(s))push('labels','num');
+ for(const m of s.matchAll(/(superior|inferior) (izquierd[ao]|esquerd[ao]|derech[ao]|direit[ao])/g))push('corner',(m[1]==='inferior'?'b':'t')+(/izq|esq/.test(m[2])?'l':'r'));
+ for(const font of fonts)if(s.includes(font.toLowerCase()))push('font',font);
+ for(const m of s.matchAll(/(\d+(?:\.\d+)?)\s*(?:pts?\.?|puntos?|pontos?|points?)\b/g))if(Number(m[1])<=72)push('pt',Number(m[1]));
+ fields.separate=/epigrafe.{0,125}(?:separad|aparte|separate|archivo de texto)|(?:separad|aparte|separate).{0,45}epigrafe/.test(s);
+ fields.scale=/escala (?:grafica|visual)|scale bar/.test(s)&&!/(?:mapas?|planos?|no requiere|sin escala|no es obligatoria)/.test(s);
+ fields.gray=/(?:color|cores).{0,32}(?:y|e|and).{0,22}(?:gris|cinza|blanco y negro|gr[ae]y)|(?:grises|cinza).{0,10}(?:y|e) (?:en )?(?:color|cores)/.test(s);
+ const names={w:'ancho',h:'alto',minW:'ancho mínimo',minH:'alto mínimo',pxW:'ancho en px',pxH:'alto en px',minPx:'ancho mínimo en px',minPy:'alto mínimo en px',dpi:'resolución',mb:'peso',max:'extensión del epígrafe',words:'palabras',labels:'rótulos',fmt:'formato',pt:'tamaño de letra',font:'tipografía',corner:'posición'};
+ for(const [k,arr] of Object.entries(guesses)){
+  if(k==='fmt'&&arr.length>1){
+   fields.fmt=arr[0];for(const other of arr.slice(1))fields[formatKeys[other]]=true;
+   notes.push('Se propone '+formatName[arr[0]]+'. Confirmá si las alternativas valen para esta figura.');
+  }else if(arr.length===1)fields[k]=arr[0];
+  else notes.push('Hay alternativas para '+names[k]+' ('+arr.join(', ')+'). Elegí la aplicable.')
+ }
+ if(/grises|grayscale|cmyk|vectori|mapas|anoni|norte|columna|coluna|\.eps|\.psd|\.pdf/.test(s))notes.push('Revisá también las pautas específicas y los formatos externos.');
+ return {fields,notes:[...new Set(notes)]}
+}
+
+// La escala editorial afecta a la salida completa. Nunca deforma la pieza ni recalibra las fotos.
+function ensureDpi(n){
+ if(![...$('dpi').options].some(o=>+o.value===n))$('dpi').add(new Option(n+' ppp',String(n)))
+}
 function setJournal(p){
  checkpoint();art.journal=p?structuredClone(p):null;
  const edits=[];art.ratio=1;
  if(p){
-  const [w,h]=actual();let k=Math.min(1,p.w?p.w/w:1,p.h?p.h/h:1);
-  if(k<.999999)edits.push('tamaño de impresión');
-  if(p.fmt==='jpeg'||p.fmt==='png'){
-   $('fmt').value=p.fmt;edits.push(p.fmt==='jpeg'?'JPG':'PNG');
-   if(p.fmt==='jpeg'&&cfg.back==='clear'){cfg.back='white';edits.push('fondo blanco')}
+  if(p.fmt){
+   $('fmt').value=p.fmt;edits.push(formatName[p.fmt]);
+   if(p.fmt!=='png'&&cfg.back==='clear'){cfg.back='white';edits.push('fondo blanco')}
   }
   if(p.labels&&p.labels!==cfg.labels){cfg.labels=p.labels;edits.push('rótulos')}
+  if(p.corner){art.anchor=p.corner;items.forEach(it=>{if(it.pos)delete it.pos.letter});edits.push('posición')}
+  if(p.scale&&cfg.mode==='off'&&items.some(i=>metrics(i))){cfg.mode='each';edits.push('barras')}
   if(p.font){cfg.font=p.font;for(const t of art.texts)t.font=p.font;edits.push('fuente')}
-  if(p.pt){
-   cfg.pt=Math.min(22,Math.max(cfg.pt,p.pt));
-   for(const t of art.texts)t.size=Math.max(t.size,p.pt);
-   edits.push('tamaño de letra')
-  }
-  if(p.dpi>cfg.dpi){cfg.dpi=p.dpi<=300?300:p.dpi<=600?600:1200;edits.push('resolución')}
+  if(p.dpi){cfg.dpi=p.dpi;ensureDpi(cfg.dpi);edits.push(cfg.dpi+' ppp')}
+  const [w,h]=actual(),pw=w*cfg.dpi/2.54,ph=h*cfg.dpi/2.54;
+  const low=Math.max(0,(p.minW||0)/w,(p.minH||0)/h,(p.minPx||0)/pw,(p.minPy||0)/ph);
+  const high=Math.min(p.w?p.w/w:Infinity,p.h?p.h/h:Infinity,p.pxW?p.pxW/pw:Infinity,p.pxH?p.pxH/ph:Infinity);
   const L=items.length?buildLayout():null;
-  if(p.dpi&&L?.minDpi&&L.minDpi/k<p.dpi){
-   const reduced=L.minDpi/p.dpi;
-   if(Math.min(w,h)*reduced>=1&&reduced>=.05){k=reduced;edits.push('reducción para conservar detalle')}
+  const maxRead=p.dpi&&L?.minDpi?L.minDpi/p.dpi:Infinity;
+  let k=low>high+1e-7?Math.min(1,high):Math.min(high,Math.max(low,Math.min(1,maxRead)));
+  if(k<.01||k>100||k*Math.min(w,h)<.1)k=1;
+  if(Math.abs(k-1)>.000001)edits.push('tamaño de impresión');
+  art.ratio=k;
+  if(p.pt){
+   cfg.pt=clamp(Math.max(cfg.pt,Math.ceil(p.pt/k*2)/2),5,22);
+   for(const t of art.texts)t.size=Math.min(72,Math.max(t.size,p.pt/k));
+   edits.push('letra')
   }
-  art.ratio=k
  }
- lastProfileMessage=edits.length?'Ajustes aplicados · '+edits.join(', ')+'.':p?'Perfil activado. El control se repetirá al exportar.':'';
+ lastProfileMessage=edits.length?'Ajustes · '+edits.join(', ')+'.':p?'Perfil aplicado. Revisá los controles al exportar.':'';
  dirty();fillProfiles();sync();setPane('journals')
 }
+const wordCount=s=>s.trim().split(/\s+/).filter(Boolean).length;
 function checksFor(p,L){
  if(!p)return [];
- const [w,h]=actual(),lines=[],ok=(k,v,t)=>lines.push({k,v,t});
- if(p.w||p.h)ok('Caja de impresión',(!p.w||w<=p.w+.00001)&&(!p.h||h<=p.h+.00001),nice(w)+' × '+nice(h)+' cm. Máx. '+(p.w||'–')+' × '+(p.h||'–')+' cm');
+ const [w,h]=actual(),[x,y]=outputSize(),lines=[],ok=(k,v,t)=>lines.push({k,v,t});
+ const checkDim=(title,a,b,lo,hi,lo2,hi2,u)=>{
+  if(!lo&&!hi&&!lo2&&!hi2)return;
+  const pass=(v,m,M)=>(!m||v>=m-1e-6)&&(!M||v<=M+1e-6);
+  const desc=[lo||hi?'Ancho '+sizeRange(lo,hi,u):'',lo2||hi2?'Alto '+sizeRange(lo2,hi2,u):''].filter(Boolean);
+  ok(title,pass(a,lo,hi)&&pass(b,lo2,hi2),nice(a,3)+' × '+nice(b,3)+' '+u+'. '+desc.join(' · '))
+ };
+ checkDim('Tamaño de impresión',w,h,p.minW,p.w,p.minH,p.h,'cm');
+ checkDim('Archivo en píxeles',x,y,p.minPx,p.pxW,p.minPy,p.pxH,'px');
  if(p.dpi){
   const actualDpi=Math.min(cfg.dpi,L?.minDpi||cfg.dpi);
-  ok('Resolución',actualDpi+.001>=p.dpi,'Mín. '+p.dpi+' ppp · '+(L?Math.floor(actualDpi+.001)+' efectivos':'sin fotos'))
+  ok('Resolución',!L?.minDpi?null:actualDpi+.001>=p.dpi&&(!p.exact||cfg.dpi===p.dpi),(p.exact?'Exacta ':'Mín. ')+p.dpi+' ppp · '+cfg.dpi+' de salida'+(L?.minDpi?' · '+Math.floor(actualDpi+.001)+' efectivos':''))
  }
- if(p.fmt)ok('Archivo',p.fmt===$('fmt').value,p.fmt==='tiff'?'TIFF requiere conversión externa.':(p.fmt==='jpeg'?'JPG':'PNG')+' requerido');
- if(p.labels&&items.length>1)ok('Rótulos',p.labels===cfg.labels,{abc:'Mayúsculas',num:'Números',lower:'Minúsculas'}[p.labels]);
+ const formats=fmtList(p);
+ if(formats.length)ok('Formato',formats.includes($('fmt').value),'Salida '+formatName[$('fmt').value]+' · Perfil '+formats.map(k=>formatName[k]).join(' / '));
+ if(p.labels&&items.length>1)ok('Rótulos',p.labels===cfg.labels,labelName[p.labels]);
+ if(p.corner&&items.length>1)ok('Posición',cfg.labels!=='off'&&art.anchor===p.corner&&items.every(it=>!it.pos?.letter),corners[p.corner]+' · Revisá si se movieron rótulos a mano.');
+ if(p.scale){
+  const n=L?.layers?.filter(t=>t.kind==='bar').length||0,visible=L?.cells?.filter(c=>c.show).length||0;
+  ok('Escala gráfica',!L?null:visible>0&&n>0&&(cfg.mode==='same'||n>=visible),n?'Verificá que la barra corresponda a cada pieza.':'Calibrá las piezas o verificá la escala de la foto original.')
+ }
  if(p.pt){
-  const min=Math.min(cfg.pt,...art.texts.map(t=>t.size),...(L?.bars||[]).map(b=>b.fontSize*72/25.4))*art.ratio;
-  ok('Tamaño de letra',min+.01>=p.pt,nice(min,1)+' pt efectivos · mín. '+p.pt+' pt')
+  const sizes=[...art.texts.map(t=>t.size),...(L?.bars||[]).map(b=>b.fontSize*72/25.4)];
+  if(cfg.labels!=='off')sizes.push(cfg.pt);
+  if(sizes.length){const min=Math.min(...sizes)*art.ratio;ok('Texto más pequeño',min+.01>=p.pt,nice(min,1)+' pt efectivos · referencia '+p.pt+' pt')}
  }
  if(p.font)ok('Tipografía',cfg.font===p.font&&art.texts.every(t=>t.font===p.font),p.font);
  if(p.mb)ok('Peso',lastExport?lastExport.bytes<=p.mb*1e6:null,(lastExport?nice(lastExport.bytes/1e6,3)+' MB':'Se mide al exportar')+' · máx. '+nice(p.mb,3)+' MB');
- if(p.max||p.separate){
-  const l=Array.from(makeCaption()).length;
-  ok('Epígrafe',!p.max||l<=p.max,(p.max?l+' de '+p.max+' caracteres. ':'')+(p.separate?'Descargalo por separado.':''))
+ if(p.max||p.separate||p.words){
+  const cap=makeCaption(),n=Array.from(cap).length,l=wordCount(cap);
+  ok('Epígrafe',(!p.max||n<=p.max)&&(!p.words||l<=p.words),(p.max?n+' de '+p.max+' caracteres. ':'')+(p.words?l+' de '+p.words+' palabras. ':'')+(p.separate?'Descargalo por separado.':''))
  }
+ if(p.gray)ok('Color y grises',null,'Exportá una versión en color y otra con la opción de grises.');
  return lines
 }
 function updateJournal(){
  const p=art.journal;
- hide('profileBtns',!p);hide('applyJournal',!p);$('delJournal').disabled=!p||p.name===uba.name;
+ hide('profileBtns',!p);hide('applyJournal',!p);hide('delJournal',!p||!isMine(p.name));
  $('pickJournal').value=p?.name||'';
  $$('[data-pane=journals]')[0].classList.toggle('live',!!p);
  msg('activeName',p?.name||'Normas editoriales');
- msg('policyHint',p?(p.name===uba.name?'Perfil para fotografías. En mapas y planos revisá el norte, la escala y el mapa de ubicación.':'Revisá también las pautas que no admiten ajuste automático.'):'Pegá las pautas gráficas o elegí una revista. Al seleccionarla, se aplican las condiciones compatibles.');
+ msg('currentJournal',p?.name||'');
+ if(p){linkTo('activeSource',p);pinLabel($('pinActive'),p,true);msg('editLabel',included(p.name)?'Crear copia':'Editar ficha')}
+ msg('policyHint',p?p.text||'Verificá la convocatoria antes de enviar.':'Buscá por nombre, país o sigla. Para sumar una publicación, pegá sus normas o completá los campos.');
  msg('applyNote',p?lastProfileMessage:'');
  const container=$('checks');container.replaceChildren();
  for(const q of checksFor(p,layout)){
-  const el=document.createElement('div');el.className='audit'+(q.v===false?' review':'');
-  const h=document.createElement('strong'),s=document.createElement('small');
-  h.textContent=(q.v===false?'Revisar · ':q.v===null?'Pendiente · ':'✓ ')+q.k;s.textContent=q.t;
-  el.append(h,s);container.append(el)
+  const row=el('div','');row.className='audit'+(q.v===false?' review':'');
+  row.append(el('strong',(q.v===false?'Revisar · ':q.v===null?'Pendiente · ':'✓ ')+q.k),el('small',q.t));container.append(row)
  }
 }
 
@@ -1230,7 +2049,7 @@ $('copyCal').onclick=()=>{
   dirty();refresh();toast('Calibración replicada. Verificá cada imagen.')
  }
 };
-function sync(){showWords();styleSamples();for(const k of Object.keys(defaults()))if($(k))$(k).value=String(cfg[k]);refresh()}
+function sync(){ensureDpi(cfg.dpi);showWords();styleSamples();for(const k of Object.keys(defaults()))if($(k))$(k).value=String(cfg[k]);refresh()}
 for(const k of Object.keys(defaults()))if($(k))$(k).onchange=e=>{
  const f=e.target;checkpoint();
  if(typeof cfg[k]==='number')cfg[k]=f.value===''?cfg[k]:clamp(Number(f.value),Number(f.min||0),Number(f.max||9999));
@@ -1481,8 +2300,8 @@ $('applyEd').onclick=()=>{
  }catch(error){alert(error.message)}
 };
 
-// Formato .lamina v2, admite la lectura de v1. Cabecera, JSON de ajustes y archivos originales concatenados.
-const magic='LAMINA02';
+// Formato .lamina v3, admite v1 y v2. Cabecera, JSON de ajustes y archivos originales concatenados.
+const magic='LAMINA03';
 function saveProject(){
  if(!items.length||cropDraft)return;
  const data={title:title(),cfg,demo,art,format:$('fmt').value,figNo:+$('figNo').value,jpegQ:+$('jpeg').value,items:items.map(t=>({
@@ -1492,9 +2311,9 @@ function saveProject(){
  if(json.length>48*1024*1024){alert('El registro de trazos es demasiado extenso para un proyecto. Dividí la lámina.');return}
  length.setUint32(0,json.length,true);
  const doc=new Blob([magic,length,json,...items.map(t=>t.blob)],{type:'application/octet-stream'});
- saveAs(doc,fileName()+'-v02.lamina');dirty(false);toast('Descarga del proyecto iniciada · '+nice(doc.size/1048576,1)+' MB')
+ saveAs(doc,fileName()+'-v03.lamina');dirty(false);toast('Descarga del proyecto iniciada · '+nice(doc.size/1048576,1)+' MB')
 }
-function must(ok){if(!ok)throw Error('El archivo está dañado o no corresponde a un proyecto LÁMINA 0.1 o 0.2.')}
+function must(ok){if(!ok)throw Error('El archivo está dañado o no corresponde a un proyecto LÁMINA 0.1, 0.2 o 0.3.')}
 function checkItem(t){
  const {w,h,ops,crop,cal}=t;const ii=Number.isInteger;
  must(ii(w)&&ii(h)&&w>0&&h>0&&w<=16000&&h<=16000&&w*h<=areaLimit);
@@ -1512,14 +2331,15 @@ function checkItem(t){
 function openProject(file){
  if(!file||!canReplace())return;
  work('Abriendo proyecto…',async()=>{
-  const header=await file.slice(0,12).arrayBuffer();must(header.byteLength===12&&['LAMINA01',magic].includes(new TextDecoder().decode(header.slice(0,8))));
+  const header=await file.slice(0,12).arrayBuffer();must(header.byteLength===12&&['LAMINA01','LAMINA02',magic].includes(new TextDecoder().decode(header.slice(0,8))));
   const length=new DataView(header).getUint32(8,true);let offset=12+length;
   must(offset<file.size&&length<=48*1024*1024);
   const doc=JSON.parse(await file.slice(12,offset).text()),list=[],config=defaults();
   must(Array.isArray(doc.items)&&doc.items.length>0&&doc.items.length<=80&&typeof doc.title==='string');
   for(const key of Object.keys(config)){
    const val=doc.cfg[key],el=$(key);
-   if(key==='mode')must(['same','each','off'].includes(val));
+   if(key==='dpi'){must(Number.isInteger(val)&&val>=20&&val<=4800);ensureDpi(val)}
+   else if(key==='mode')must(['same','each','off'].includes(val));
    else if(el.tagName==='SELECT')must(Array.from(el.options).some(o=>o.value===String(val))&&typeof val===typeof config[key]);
    else must(Number.isFinite(val)&&val>=Number(el.min)&&val<=Number(el.max));
    config[key]=val
@@ -1531,7 +2351,7 @@ function openProject(file){
    await prepare(it);must(it.w===t.w&&it.h===t.h);
    list.push(it);offset+=t.size
   }
-  must(file.size===offset);replace(list,config,doc.title,false,readArt(doc.art),doc.format==='jpeg'?'jpeg':'png',clamp(+doc.figNo||1,1,9999),clamp(+doc.jpegQ||94,60,100));toast(doc.art?'Proyecto abierto':'Proyecto de LÁMINA 0.1 abierto · guardá una copia nueva')
+  must(file.size===offset);replace(list,config,doc.title,false,readArt(doc.art),['jpeg','tiff'].includes(doc.format)?doc.format:'png',clamp(+doc.figNo||1,1,9999),clamp(+doc.jpegQ||94,60,100));toast(doc.art?'Proyecto abierto':'Proyecto de LÁMINA 0.1 abierto · guardá una copia nueva')
  })
 }
 $('save').onclick=saveProject;$('open').onclick=()=>$('project').click();
@@ -1562,17 +2382,19 @@ function makeCaption(){
  return 'Figura '+Math.max(1,Math.floor(Number($('figNo').value)))+'. '+title()+'. '+body.replace(/[.]+$/,'')+'.'
 }
 function captionText(){
- const text=makeCaption(),n=Array.from(text).length,max=art.journal?.max;
+ const text=makeCaption(),n=Array.from(text).length,max=art.journal?.max,words=art.journal?.words,m=wordCount(text);
+ const over=max&&n>max||words&&m>words;
  $('capText').value=text;
- msg('charCount',n+(max?' / '+max:'')+' caracteres'+(max&&n>max?' · Acortá el epígrafe para esta revista.':''));
- $('charCount').className=max&&n>max?'warn':'help';updateJournal()
+ msg('charCount',n+(max?' / '+max:'')+' caracteres · '+m+(words?' / '+words:'')+' palabras'+(over?' · Acortá el epígrafe para esta revista.':''));
+ $('charCount').className=over?'warn':'help';updateJournal()
+
 }
 $('docx').onclick=()=>saveAs(docxCaption(makeCaption()),fileName()+'-epigrafe.docx');
 function readArt(v){
  const a=fresh();if(!v)return a;
  const pos=p=>p==null||(Array.isArray(p)&&p.length===2&&p.every(t=>Number.isFinite(t)&&Math.abs(t)<10));
  if(v.cut)must(Array.isArray(v.cut)&&v.cut.length===4&&v.cut.every(n=>Number.isFinite(n)&&n>=0&&n<1.0001)&&v.cut[2]>.01&&v.cut[3]>.01&&v.cut[0]+v.cut[2]<=1.0001&&v.cut[1]+v.cut[3]<=1.0001);
- must(Number.isFinite(v.ratio)&&v.ratio>0&&v.ratio<=1&&['tl','tr','bl','br'].includes(v.anchor)&&['plain','box','dot','solid'].includes(v.badge));
+ must(Number.isFinite(v.ratio)&&v.ratio>0&&v.ratio<=100&&['tl','tr','bl','br'].includes(v.anchor)&&['plain','box','dot','solid'].includes(v.badge));
  must(Object.hasOwn(styles,v.style)&&[2,4,5,10].includes(v.division)&&['auto','mm','cm'].includes(v.units)&&pos(v.common));
  must(Array.isArray(v.texts)&&v.texts.length<=1000);
  for(const t of v.texts)must(typeof t.words==='string'&&t.words.length<=500&&fonts.includes(t.font)&&Number.isFinite(t.size)&&t.size>=4&&t.size<=72&&/^#[a-f0-9]{6}$/i.test(t.color)&&['left','right','center'].includes(t.align)&&pos(t.pos));
@@ -1587,18 +2409,48 @@ function readPosition(t){
   const p=t.pos[k];if(p!=null)must(Array.isArray(p)&&p.length===2&&p.every(t=>Number.isFinite(t)&&Math.abs(t)<10))
  }
 }
+// TIFF base, RGB 8 bits por muestra, sin compresión, un solo strip contiguo.
+function tiffRGB(out,dpi){
+ const w=out.width,h=out.height,c=out.getContext('2d');
+ const header=new Uint8Array(192),view=new DataView(header.buffer);
+ const u16=(i,n)=>view.setUint16(i,n,true),u32=(i,n)=>view.setUint32(i,n,true);
+ const entries=[[256,4,1,w],[257,4,1,h],[258,3,3,172],[259,3,1,1],[262,3,1,2],[273,4,1,192],[277,3,1,3],[278,4,1,h],[279,4,1,w*h*3],[282,5,1,184],[283,5,1,184],[284,3,1,1],[296,3,1,2]];
+ u16(0,0x4949);u16(2,42);u32(4,8);u16(8,entries.length);
+ entries.forEach(([tag,type,count,val],i)=>{const a=10+12*i;u16(a,tag);u16(a+2,type);u32(a+4,count);u32(a+8,val)});
+ u16(172,8);u16(174,8);u16(176,8);u32(184,dpi);u32(188,1);
+ const parts=[header];
+ for(let y=0;y<h;y+=96){
+  const rows=Math.min(96,h-y),rgba=c.getImageData(0,y,w,rows).data,rgb=new Uint8Array(w*rows*3);
+  for(let i=0,j=0;i<rgba.length;i+=4){rgb[j++]=rgba[i];rgb[j++]=rgba[i+1];rgb[j++]=rgba[i+2]}
+  parts.push(rgb)
+ }
+ return new Blob(parts,{type:'image/tiff'})
+}
+function toGray(out){
+ const g=out.getContext('2d');
+ for(let y=0;y<out.height;y+=96){
+  const im=g.getImageData(0,y,out.width,Math.min(96,out.height-y)),v=im.data;
+  for(let i=0;i<v.length;i+=4)v[i]=v[i+1]=v[i+2]=Math.round(.2126*v[i]+.7152*v[i+1]+.0722*v[i+2]);
+  g.putImageData(im,0,y)
+ }
+}
 function showOptions(){
- const jpg=$('fmt').value==='jpeg',p=art.journal;
+ const fmt=$('fmt').value,jpg=fmt==='jpeg',p=art.journal;
  hide('qbox',!jpg);msg('jpegQ',$('jpeg').value+' %');
  msg('outDims',$('sheetDim').textContent+' · '+cfg.dpi+' ppp');
- msg('expNote',(p?p.name+'. ':'')+(jpg?(cfg.back==='clear'?'El fondo quedará blanco. ':'')+(p?.mb?'Se buscará la mayor calidad JPG posible hasta el valor elegido, sin bajar automáticamente del 60 %.':'JPG comprime con pérdida de detalle.'):'PNG conserva la composición sin pérdidas.'));
+ const hint=fmt==='tiff'?'TIFF RGB sin compresión. Puede ocupar mucho espacio.':jpg?(p?.mb?'Se ajustará la compresión según el límite, con un piso de calidad del 60 %.':'JPG comprime con pérdida de detalle.'):'PNG conserva la composición sin pérdidas.';
+ msg('expNote',(p?p.name+'. ':'')+(cfg.back==='clear'&&fmt!=='png'?'El fondo quedará blanco. ':'')+hint);
+ hide('grayHelp',!p?.gray);
  const warn=[...new Set(layout.warnings.concat(checksFor(p,layout).filter(v=>v.v===false).map(v=>v.k+' · '+v.t)))];
  msg('expWarn',warn.join('\n'));hide('expWarn',!warn.length);updateJournal()
 }
-$('export').onclick=()=>{showOptions();$('expDlg').showModal()};
+$('export').onclick=()=>{$('grayOut').checked=false;showOptions();$('expDlg').showModal()};
+
 $('fmt').onchange=$('jpeg').oninput=()=>{lastExport=null;dirty();showOptions()};
 async function encodeOutput(out,fmt){
  const ceiling=art.journal?.mb?Math.floor(art.journal.mb*1000000):Infinity;
+ if($('grayOut').checked)toGray(out);
+ if(fmt==='tiff'){const file=tiffRGB(out,cfg.dpi);lastExport={bytes:file.size,quality:null};updateJournal();return file}
  const max=Number($('jpeg').value),write=async q=>density(await blobby(out,'image/'+fmt,q/100),cfg.dpi);
  let result=await write(max),quality=max;
  if(result.size>ceiling&&fmt==='jpeg'&&max>60){
@@ -1645,7 +2497,7 @@ async function density(blob,dpi){
 }
 
 async function exportFigure(){
- const [w,h]=outputSize(),fmt=$('fmt').value,jpg=fmt==='jpeg',out=canvas(1,1),L=buildLayout();
+ const [w,h]=outputSize(),fmt=$('fmt').value,jpg=fmt!=='png',out=canvas(1,1),L=buildLayout();
  if(L.error||w*h>50000000)throw Error(L.error||'Salida demasiado grande');
  try{
   const ctx=sheetStart(out,L,w,h,jpg);
@@ -1665,7 +2517,7 @@ $('download').onclick=()=>{
  $('expDlg').close();work('Generando la figura…',async()=>{
   const blob=await exportFigure(),p=art.journal;
   if(p?.mb&&blob.size>p.mb*1e6&&!confirm('La figura ocupa '+nice(blob.size/1e6,3)+' MB y supera el límite de '+nice(p.mb,3)+' MB. La compresión disponible no alcanza. ¿Descargar igual para revisión?'))return;
-  saveAs(blob,fileName()+'-'+cfg.dpi+'ppp.'+(blob.type==='image/jpeg'?'jpg':'png'));
+  saveAs(blob,fileName()+($('grayOut').checked?'-grises':'')+'-'+cfg.dpi+'ppp.'+({ 'image/jpeg':'jpg','image/png':'png','image/tiff':'tif' }[blob.type]));
   toast('Descarga iniciada · '+nice(blob.size/1e6,3)+' MB · '+cfg.dpi+' ppp'+(lastExport.quality?' · JPG '+lastExport.quality+' %':''))
  })
 };
