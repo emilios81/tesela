@@ -6,8 +6,12 @@
 [![Licencia](https://img.shields.io/badge/licencia-MIT-5BBFB0)](LICENSE)
 [![Sin instalación](https://img.shields.io/badge/sin%20instalaci%C3%B3n-100%25%20navegador-8A9BA8)](#uso)
 
-Desarrollada en el [LATDAA](https://latdaa.com.ar) — Laboratorio de Tecnologías Digitales Aplicadas a la Arqueología
-Dr. Emilio A. Villafañez · Escuela de Arqueología · Universidad Nacional de Catamarca · Fundación de Historia Natural Félix de Azara · CONICET
+<a href="https://latdaa.com.ar"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/latdaa-fondo-oscuro.png">
+  <img src="assets/latdaa.png" alt="LATDAA · Laboratorio de Tecnologías Digitales Aplicadas a la Arqueología" width="300">
+</picture></a>
+
+Creado por **Dr. Emilio Villafañez** · Escuela de Arqueología (UNCA) · Fundación Azara · CONICET
 
 ### ▶ [Abrir Lámina](https://emilios81.github.io/lamina/)
 
