@@ -1,18 +1,18 @@
-﻿LÁMINA 0.5   /   LATDAA
+﻿LÁMINA 0.6   /   LATDAA
 Figuras científicas y catálogo de revistas
 
 CÓMO EMPEZAR
-Abrí Lamina-0.5.html con Chrome o Edge. El editor funciona sin conexión
+Abrí Lamina-0.6.html con Chrome o Edge. El editor funciona sin conexión
 y no envía tus imágenes. Los enlaces a las normas se abren si tenés internet.
 
-Si ya tenés una composición abierta en 0.1, 0.2, 0.3 o 0.4, usá Guardar en esa
-ventana y después Abrir en 0.5. Seleccioná el archivo .lamina descargado.
+Si ya tenés una composición abierta en 0.1 a 0.5, usá Guardar en esa
+ventana y después Abrir en 0.6. Seleccioná el archivo .lamina descargado.
 Las fotos, las máscaras y las calibraciones se conservan. Revisá los rótulos
 y las escalas al cargar un trabajo de 0.1. Para traer todas tus revistas
 personales, elegí Revistas > Respaldar en la versión anterior y después
-Revistas > Importar en 0.5. Los perfiles incluidos ya vienen en el programa.
+Revistas > Importar en 0.6. Los perfiles incluidos ya vienen en el programa.
 
-Guardar descarga un proyecto con sufijo -v05.lamina para abrir en 0.5.
+Guardar descarga un proyecto con sufijo -v06.lamina para abrir en 0.6.
 No hay guardado automático. El proyecto contiene los originales completos,
 sus posibles metadatos y la ficha activa. Para compartir solo el resultado,
 usá Exportar. Tus fichas y favoritas se guardan por navegador, usuario y
@@ -147,13 +147,27 @@ TRABAJAR CON DOS FOTOS YA PREPARADAS
    y letras que quedan en el borde se ajustan dentro del encuadre.
    Revisá su ubicación y el epígrafe si dejaste fuera alguna pieza.
 5. Usá Ctrl+Z y Ctrl+Y para deshacer y rehacer acciones de composición.
-   Realinear recupera la grilla y las posiciones de rótulos y barras.
+   Restablecer grilla devuelve fotos, rótulos y barras a su posición inicial.
 
 DISEÑO
 En Diseño podés configurar el tamaño de la hoja, las columnas, el espacio,
-el fondo, la tipografía y los rótulos. Los cuatro botones de esquina
-aplican una posición común. Arrastrá después cada letra para ajustar su
-ubicación. Al reordenar miniaturas se actualizan las letras y el epígrafe.
+el fondo, la tipografía y los rótulos. Al reordenar miniaturas se actualizan
+las letras y el epígrafe.
+
+ALINEAR RÓTULOS
+1. Arrastrá las letras o números a mano. Hacé clic en el rótulo que mejor
+   quedó. El panel Diseño muestra cuál es la guía. Un doble clic sobre el
+   rótulo te lleva directo a los controles de alineación.
+2. En Alinear rótulos, pulsá Por filas. Si elegiste B, A y C se colocan
+   a su altura dentro de esa fila, sin cambiar su posición horizontal.
+   Por columnas alinea en vertical y conserva la altura de cada rótulo.
+3. Se respetan las filas y las columnas de la grilla original. En los otros
+   grupos se usa como guía el primer rótulo visible. Una fila incompleta
+   solo comparte columnas con las celdas que tienen el mismo centro.
+   Las líneas de ayuda desaparecen solas y quedan fuera de la exportación.
+4. Restablecer en Alinear rótulos devuelve únicamente las letras o números
+   a su posición inicial o a la indicada por el perfil editorial.
+   Ctrl+Z deshace la última acción. Ctrl+Y la recupera.
 
 Texto agrega una anotación libre. Elegí tamaño, tipografía, color, negrita,
 cursiva, alineación y fondo. Arrastrala y volvé a editarla con doble clic.
@@ -173,6 +187,25 @@ calibrada. Sin barra ajusta cada foto libremente. Común requiere que todas
 las fotos estén calibradas. Para calibrar tocá dos puntos de una referencia
 conocida en el plano de la pieza y luego pulsá Fijar calibración y Aplicar.
 Verificá la perspectiva y no repliques calibraciones si cambió la toma.
+
+POSICIÓN DE LAS ESCALAS
+1. En Escalas > Posición elegí Izquierda, Centro o Derecha. Combiná esa
+   opción con Arriba, Medio o Abajo si querés ajustar también la altura.
+   Por ejemplo, Derecha y Medio lleva la barra al centro del lado derecho.
+2. En Común se usa como referencia el encuadre final, incluso al recortar.
+   En Individual elegí Todas o seleccioná una pieza y pulsá Solo B, por
+   ejemplo. Los laterales siguen el ancho visible de cada pieza. Si la
+   barra es más larga se aprovecha el espacio de la celda. Arriba y Abajo
+   usan los límites del panel de la pieza y Medio usa el centro de la foto.
+3. En Individual, con Todas, usá Alinear por filas para igualar la altura
+   de las barras. La seleccionada sirve de guía en su fila. En las demás
+   se toma la primera barra visible. Se conserva la posición horizontal.
+4. La posición elegida se guarda en el proyecto. Arrastrar una barra vuelve
+   a dejarla libre. Restablecer en Posición recupera la ubicación original
+   de las escalas elegidas. Ninguna de estas acciones cambia la calibración.
+5. Revisá el contraste y las posibles superposiciones con las piezas.
+   Si una barra coincide con un rótulo, texto u otra barra, Posición te
+   avisa para que puedas corregirlo.
 
 FOTOS Y FONDOS
 JPG, PNG y WebP. Para RAW, revelá primero una copia. Cada imagen ocupa

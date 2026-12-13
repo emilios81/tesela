@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>LÁMINA 0.5 · LATDAA</title>
+<title>LÁMINA 0.6 · LATDAA</title>
 <style>
 :root{--ink:#1e3435;--dim:#526867;--rule:#dce3e0;--wash:#f4f6f4;--pine:#145d56;--deep:#123a39;--pale:#e4f2ef;--rust:#b04c2a;--paper:white;--shadow:0 4px 16px #132f3115}
 *{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}body,button,input,select,textarea{font-family:"Segoe UI",system-ui,sans-serif}
@@ -87,8 +87,29 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
 [data-badge=box] span{background:white;box-shadow:0 0 0 1px #ccc;color:#2b3030}
 [data-badge=solid] span,[data-badge=dot] span{background:#263230;color:white}
 [data-badge=dot] span{border-radius:100%}
-#corners{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-#corners button{height:27px;padding:0;width:32px;font:17px Arial}
+.arrange{display:grid;gap:8px;min-width:0}
+.arrange .spread{gap:5px;min-height:23px}
+.arrange .flat.tiny{height:24px;padding:0 3px;font-size:11.5px}
+.arrange .steps{gap:5px}
+.arrange .steps button,.arrange>.wide{min-width:0;font-size:12px;font-weight:600;padding:0 4px;gap:5px;color:var(--pine)}
+.arrange .steps button:not([aria-pressed=true]),.arrange>.wide{background:#f7faf9;border-color:#d4e0dd}
+.arrange .steps button:hover:not(:disabled),.arrange>.wide:hover:not(:disabled){background:#e5f3f0;border-color:#8fbcb4}
+.arrange .steps button:active:not(:disabled),.arrange>.wide:active:not(:disabled){background:#cbe8e4}
+.arrange .steps button[aria-pressed=true]{border-color:#72a9a1;box-shadow:inset 0 0 0 .5px #72a9a1}
+.arrange .steps button:disabled,.arrange .flat:disabled{opacity:.48}
+.arrange .steps .icon{width:18px;height:18px}
+.arrange .axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.arrange .axes button{height:48px;flex-direction:column;font-size:11.5px;gap:3px}
+.arrange .help{font-size:11.5px;line-height:1.38}
+#labelRef{display:inline-block;border-radius:4px;padding:1px 5px;background:#e5f2ef;color:var(--pine)}
+#labelArrange{padding-top:9px;border-top:1px solid #e7eeec}
+#barScope button{height:30px}
+#guideLines{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#guideLines i{position:absolute;display:block;border:0 dashed #00776b;filter:drop-shadow(0 0 1px #fff);animation:alignFade 1.3s ease forwards}
+#guideLines .horizontal{left:0;width:100%;border-top-width:1.5px}
+#guideLines .vertical{top:0;height:100%;border-left-width:1.5px}
+@keyframes alignFade{0%,62%{opacity:.92}100%{opacity:0}}
+@media(max-width:1010px){.arrange .steps button{font-size:11px;gap:3px;padding:0 1px}.arrange .steps .icon{width:16px}}
 .subtle{gap:4px}.sub{font-size:12px;font-weight:650}
 #styleGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #styleGrid button{padding:8px 5px;height:79px;display:grid;gap:2px;justify-items:center;justify-content:stretch;font-size:11.5px;letter-spacing:.1px}
@@ -271,7 +292,7 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
    <button class="flat tiny" id="fullAgain" hidden>Quitar recorte</button>
   </div>
 <div id="desk">
-   <div id="sheetFrame" hidden><canvas id="plate" aria-label="Vista previa de la figura. Doble clic para editar una imagen."></canvas><div id="hoverCell" hidden></div><canvas id="cropOverlay" hidden></canvas></div>
+   <div id="sheetFrame" hidden><canvas id="plate" aria-label="Vista previa de la figura. Doble clic para editar una imagen."></canvas><div id="hoverCell" hidden></div><div id="guideLines" aria-hidden="true"></div><canvas id="cropOverlay" hidden></canvas></div>
    <div id="blank" class="stack"><i data-icon="photo"></i><h2>Tu primera lámina</h2><p>Arrastrá las fotos o elegí archivos de tu equipo. Podés empezar con una sola imagen.</p><button class="primary" id="start" data-icon="plus">Elegir imágenes</button><button class="flat" id="try">Probar el ejemplo de cerámica</button></div>
   </div>
   <div class="foot"><span id="sheetDim"></span><button class="flat tiny" id="profileFoot" data-icon="read"><span id="activeName">Normas editoriales</span></button><span id="quality"></span></div>
@@ -280,7 +301,7 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
   <div class="tabs"><button data-pane="design" aria-pressed="true">Diseño</button><button data-pane="scales">Escalas</button><button data-pane="journals">Revistas</button></div>
   <div id="design" class="pane">
    <div class="block stack">
-    <div class="spread"><h3>Hoja</h3><button id="centerAll" class="tiny flat" title="Volver a la grilla con los rótulos y escalas alineados">Realinear</button></div>
+    <div class="spread"><h3>Hoja</h3><button id="centerAll" class="tiny flat" title="Restablecer la posición de las fotos, los rótulos y las escalas">Restablecer grilla</button></div>
     <div class="grid2"><label>Ancho (cm)<input id="width" type="number" min="3" max="60" step=".1"></label><label>Alto (cm)<input id="height" type="number" min="3" max="60" step=".1"></label></div>
    <div class="grid2"><label>Columnas<select id="cols"><option value="0">Auto</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
    <label>Espacio (mm)<input type="number" min="0" max="25" id="gap" step=".5"></label></div>
@@ -299,10 +320,14 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
      <button data-badge="dot" title="Círculo"><span>A</span></button>
      <button data-badge="solid" title="Placa negra"><span>A</span></button>
     </div>
-    <div class="spread"><div class="stack subtle"><span class="sub">Esquina de cada pieza</span><small>También podés arrastrar cada letra.</small></div><div id="corners">
-     <button data-anchor="tl" title="Superior izquierda">↖</button><button data-anchor="tr" title="Superior derecha">↗</button>
-     <button data-anchor="bl" title="Inferior izquierda">↙</button><button data-anchor="br" title="Inferior derecha">↘</button>
-    </div></div>
+    <div class="arrange" id="labelArrange">
+     <div class="spread"><span class="sub">Alinear rótulos</span><button class="tiny flat" id="resetLabels" title="Restablecer solo la posición de los rótulos">Restablecer</button></div>
+     <div class="steps" role="group" aria-label="Alinear rótulos">
+      <button id="alignRows" data-icon="rows" title="Igualar la altura de los rótulos en cada fila">Por filas</button>
+      <button id="alignCols" data-icon="columns" title="Alinear los rótulos en vertical en cada columna">Por columnas</button>
+     </div>
+     <p class="help" id="labelHint">Guía <b id="labelRef">A</b> · Hacé clic en otra letra o número para cambiar la referencia.</p>
+    </div>
    </div>
    <div class="block stack">
     <div class="spread"><h3>Textos libres</h3><button class="flat tiny" id="moreText" data-icon="plus">Agregar</button></div>
@@ -318,15 +343,34 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
    <button class="tiny" id="copyCal" data-icon="ruler">Replicar calibración</button>
     <div class="grid2"><label>Unidad<select id="units"><option value="auto">Auto</option><option value="cm">cm</option><option value="mm">mm</option></select></label><label>Divisiones<select id="division"><option>2</option><option>4</option><option>5</option><option>10</option></select></label></div>
    </div>
+   <div class="block stack" id="barPosition">
+    <div class="arrange" id="barArrange">
+     <div class="spread"><h3>Posición</h3><button class="flat tiny" id="resetBars" title="Volver a la posición original de las escalas elegidas">Restablecer</button></div>
+     <div id="barScope" class="steps" role="group" aria-label="Elegir las escalas que querés mover">
+      <button id="allBars" aria-pressed="true">Todas</button>
+      <button id="oneBar" aria-pressed="false">Solo A</button>
+     </div>
+     <div class="steps axes" role="group" aria-label="Posición de la escala">
+      <button data-axis="x" data-place="left" data-icon="alignLeft" title="Alinear a la izquierda">Izquierda</button>
+      <button data-axis="x" data-place="center" data-icon="columns" title="Centrar horizontalmente">Centro</button>
+      <button data-axis="x" data-place="right" data-icon="alignRight" title="Alinear a la derecha">Derecha</button>
+      <button data-axis="y" data-place="top" data-icon="alignTop" title="Alinear arriba">Arriba</button>
+      <button data-axis="y" data-place="middle" data-icon="rows" title="Centrar verticalmente">Medio</button>
+      <button data-axis="y" data-place="bottom" data-icon="alignBottom" title="Alinear abajo">Abajo</button>
+     </div>
+     <button class="wide tiny" id="barRows" data-icon="rows" title="Igualar la altura de las escalas de cada fila">Alinear por filas</button>
+     <p class="help" id="barHint" role="status"></p>
+    </div>
+   </div>
    <div class="block stack">
-    <div class="spread"><h3>Estilo de escala</h3><button class="flat tiny" id="resetBars">Realinear</button></div>
+    <h3>Estilo de escala</h3>
     <div id="styleGrid"></div>
     <div class="grid2">
     <label>Grosor<select id="thick"><option value="0.75">Fino</option><option value="1">Normal</option><option value="1.4">Grueso</option></select></label>
     <label>Color<select id="scaleColor"><option value="auto">Automático</option><option value="#111111">Negro</option><option value="#ffffff">Blanco</option><option value="#155f58">Petróleo</option><option value="#a24724">Terracota</option></select></label>
     </div>
     <label class="check"><input id="contrast" type="checkbox">Fondo blanco bajo la barra</label>
-    <p class="help">Arrastrá la barra hasta su posición final. La longitud siempre se calcula con la calibración.</p>
+    <p class="help">La calibración determina la longitud de la barra.</p>
    </div>
   </div>
   <div id="journals" class="pane" hidden>
@@ -352,7 +396,7 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
    </div>
   </div>
 
-  <div id="credit" class="spread"><small class="row"><i data-icon="lock"></i>Trabajo local</small><small>LATDAA · 0.5</small></div>
+  <div id="credit" class="spread"><small class="row"><i data-icon="lock"></i>Trabajo local</small><small>LATDAA · 0.6</small></div>
  </aside>
 
 </div>
@@ -496,7 +540,7 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
  <p class="help">Para seguir editando, guardá también el proyecto con el botón Guardar.</p></div>
  <div class="dFoot"><button data-close>Cancelar</button><button id="download" class="primary" data-icon="download">Descargar figura</button></div>
 </dialog>
-<dialog id="guide"><div class="dHead"><h2>Guía rápida · LÁMINA 0.5</h2><button data-close data-icon="x" class="flat" title="Cerrar"></button></div>
+<dialog id="guide"><div class="dHead"><h2>Guía rápida · LÁMINA 0.6</h2><button data-close data-icon="x" class="flat" title="Cerrar"></button></div>
  <div class="dBody stack"><ol>
  <li><b>Agregá fotos.</b> Usá JPG, PNG o WebP. El ejemplo inicial contiene ilustraciones simuladas y se reemplaza en la primera importación.</li>
  <li><b>Calibrá.</b> Abrí una pieza con doble clic. Marcá los dos extremos de una distancia conocida en el mismo plano que el objeto, indicá la medida y pulsá Fijar calibración. Si replicás la calibración, verificá la misma escala en píxeles por cm en todas las fotos.</li>
@@ -504,6 +548,8 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
  <li><b>Recortá la foto.</b> Arrastrá el centro de un lado para ajustar solo ese borde, o una esquina para cambiar ancho y alto juntos. Mové el marco desde adentro o trazá otro desde afuera. Podés dejar afuera la regla sin perder la calibración. Confirmá con Aplicar a la lámina.</li>
  <li><b>Componé.</b> Arrastrá las miniaturas para reordenar. En Común se respeta la proporción entre los objetos calibrados. Individual ajusta cada foto a su celda. Sin barra ajusta libremente los tamaños.</li>
  <li><b>Diseñá el conjunto.</b> Arrastrá una pieza, letra, barra o texto en la hoja. Usá Ctrl+Z para deshacer.</li>
+ <li><b>Alineá los rótulos.</b> Hacé clic en la letra que mejor quedó. En Diseño, Por filas iguala la altura y Por columnas alinea en vertical. En cada otra fila o columna se toma el primer rótulo visible. Restablecer vuelve a poner las letras en su lugar sin mover las fotos.</li>
+ <li><b>Ubicá las escalas.</b> En Escalas, combiná una posición horizontal y otra vertical. La escala común se alinea con el encuadre final. En Individual podés mover todas las barras o solo la de la foto elegida. Arrastrar una barra la vuelve a dejar en posición libre.</li>
  <li><b>Recortá el conjunto.</b> En Recortar conjunto elegí Libre o una proporción fija de ancho por alto. Invertir intercambia ancho y alto. Ajustá los bordes y mové el marco desde adentro. Hoja entera vuelve al modo libre. Confirmá con Aplicar recorte. Quitar recorte recupera toda la hoja.</li>
  <li><b>Revistas.</b> Abrí Explorar catálogo para buscar, revisar y aplicar una revista. Con Agregar revista podés pegar normas, corregir los datos y elegir Solo guardar. Las estrellas marcan favoritas. Al seleccionarlo se ajustan tamaño, resolución, formato y rótulos reconocidos. Revisá las advertencias. Respaldá las revistas antes de cambiar de navegador o mover la aplicación.</li><li><b>Guardá y exportá.</b> El proyecto .lamina incluye las fotos originales y los ajustes. Guardalo antes de cerrar. La salida JPG, PNG o TIFF usa los píxeles disponibles de cada foto y marca la resolución elegida.</li>
  </ol><p class="help">La calibración no corrige perspectiva, profundidad ni distorsión óptica. La imagen final usa color sRGB de navegador. Verificá la figura antes de publicar.</p>
@@ -514,6 +560,12 @@ button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
 // Interfaz, estado del documento y utilitarios locales.
 const $=id=>document.getElementById(id), $$=s=>Array.from(document.querySelectorAll(s));
 const icons={
+rows:'M2 12h20M5 5h5v14H5zM14 8h5v8h-5z',
+columns:'M12 2v20M5 5h14v5H5zM8 14h8v5H8z',
+alignLeft:'M3 3v18M7 5h14v5H7zM7 14h9v5H7z',
+alignRight:'M21 3v18M3 5h14v5H3zM8 14h9v5H8z',
+alignTop:'M3 3h18M5 7h5v14H5zM14 7h5v9h-5z',
+alignBottom:'M3 21h18M5 3h5v14H5zM14 8h5v9h-5z',
 swapRatio:'M4 8h16l-4-4M20 16H4l4 4',
 addtext:'M4 7V4h16v3M12 4v16M8 20h8',read:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
 plus:'M5 12h14M12 5v14',minus:'M5 12h14',x:'M6 6l12 12M6 18 18 6',new:'M13 3H5v18h14V9Zm0 0v6h6M9 14h6m-3-3v6',
@@ -658,7 +710,7 @@ async function prepare(it){
 // Geometría compartida entre pantalla y exportación. Todas las distancias se calculan en mm.
 // El espacio de edición siempre usa mm de la hoja completa.
 // El encuadre determina qué parte se ve. La reducción editorial solo cambia el tamaño de impresión.
-const fresh=()=>({cut:null,cutPreset:'free',ratio:1,anchor:'tl',badge:'plain',style:'blocks',thick:1,scaleColor:'auto',division:5,units:'auto',contrast:false,texts:[],common:null,journal:null});
+const fresh=()=>({cut:null,cutPreset:'free',ratio:1,anchor:'tl',badge:'plain',style:'blocks',thick:1,scaleColor:'auto',division:5,units:'auto',contrast:false,texts:[],common:null,barDock:null,journal:null});
 let art=fresh(),cropDraft=null,drag=null,hot=null,wordIndex=-1,profileSize=null,redraw=0;
 let past=[],future=[],lastProfileMessage='';
 const styles={blocks:'Segmentada',chess:'Damero',numeric:'Numerada',survey:'Bicolor',rules:'Graduada',line:'Trazo sólido',twin:'Doble línea',classic:'Terminales'};
@@ -722,6 +774,34 @@ function within(c,low,span,extent){
  const padding=Math.min(1.35,Math.max(0,(span-extent)/4));
  return fitAxis(c,low+extent/2+padding,low+span-extent/2-padding)
 }
+// El anclaje de cada eje se resuelve al dibujar, incluso si cambia el recorte.
+function placeBar(L,index,box,point){
+ const state=index<0?art:moveOf(items[index]),dock=state.barDock;
+ if(!dock)return point;
+ const piece=index<0?null:L.layers[index],cell=L.cells[index];
+ let l=box.x,r=box.x+box.w,t=box.y,b=box.y+box.h,mid=(t+b)/2;
+ if(piece){
+  // Si la barra es más ancha que la pieza, usar también el espacio de su celda.
+  const span=piece.w>=point.w?piece.w:Math.max(piece.w,cell.cw);
+  l=Math.max(l,piece.x-span/2);r=Math.min(r,piece.x+span/2);
+  mid=(Math.max(t,piece.y-piece.h/2)+Math.min(b,piece.y+piece.h/2))/2;
+  const dy=(state.shift?.[1]||0)*L.H;
+  t=Math.max(t,cell.y+dy);b=Math.min(b,cell.y+cell.ch+dy)
+ }else{
+  // Repetir el margen de la composición en los bordes del encuadre final.
+  const inset=Math.min(5,box.w*.045,box.h*.045);
+  l+=inset;r-=inset;t+=inset;b-=inset
+ }
+ if(dock.x){
+  const x=dock.x==='center'?(l+r)/2:dock.x==='left'?l+point.w/2:r-point.w/2;
+  point.x=within(r-l<point.w?(l+r)/2:x,box.x,box.w,point.w)
+ }
+ if(dock.y){
+  const y=dock.y==='middle'?mid:dock.y==='top'?t+point.h/2:b-point.h/2;
+  point.y=within(b-t<point.h?mid:y,box.y,box.h,point.h)
+ }
+ return point
+}
 function attachLayers(L){
  const {W,H,cells,pt,bars}=L,box=sheetBox(W,H),anchor=art.anchor;
  const light=cfg.back==='black',ink=light?'#fff':'#161918';
@@ -759,8 +839,8 @@ function attachLayers(L){
   const pos=b.i>=0?moveOf(items[b.i]).bar:art.common;
   const font=b.fontSize;
   const wt=Math.max(b.len+1,b.text.length*font*.62),ht=font*2.27;
-  const y=b.cy;
-  L.layers.push({kind:'bar',i:b.i,b,...point(pos,b.cx,y,wt,ht)})
+  const frame=placeBar(L,b.i,box,point(pos,b.cx,b.cy,wt,ht));
+  L.layers.push({kind:'bar',i:b.i,b,...frame})
  }
  art.texts.forEach((t,i)=>{
   measure.font=fontFor(t);const lines=t.words.split('\n'),a=t.size*25.4/72;
@@ -917,7 +997,7 @@ function fitSheet(){
  if(cropDraft)paintCrop()
 }
 function syncArt(){
- for(const key of ['anchor','badge','style'])for(const b of $$('[data-'+key+']'))b.setAttribute('aria-pressed',b.dataset[key]===art[key]);
+ for(const key of ['badge','style'])for(const b of $$('[data-'+key+']'))b.setAttribute('aria-pressed',b.dataset[key]===art[key]);
  $('thick').value=art.thick;$('scaleColor').value=art.scaleColor;$('division').value=art.division;$('units').value=art.units;$('contrast').checked=art.contrast;
  hide('fullAgain',(!art.cut&&art.cutPreset==='free')||!!cropDraft);hide('cropBar',!cropDraft);hide('context',!!cropDraft);
  $('cropFig').setAttribute('aria-pressed',!!cropDraft);
@@ -941,7 +1021,7 @@ function render(){
  $$('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===cfg.mode);b.disabled=b.dataset.mode==='same'&&(!n||count!==n)});
  hide('barField',cfg.mode==='off');
  msg('modeInfo',n?(count+' de '+n+' calibradas. '+(cfg.mode==='same'?'Las piezas conservan su proporción real.':cfg.mode==='off'?'Cada imagen se ajusta a su celda.':count===n?'Cada pieza tiene su propia barra.':'Calibrá todas para usar escala común.')):'Calibrá las imágenes para calcular sus barras.');
- syncArt();layout=n?buildLayout():null;
+ clearGuides();syncArt();layout=n?buildLayout():null;syncAlignment();
  $('quality').className='';msg('quality','');updateJournal();
  if(!n)return;
  const big=w*h>50000000||Math.max(w,h)>15000;
@@ -962,9 +1042,8 @@ function preview(){
  $('sheetFrame').classList.toggle('transparent',cfg.back==='clear')
 }
 function changeArt(key,value){
- if(art[key]===value&&key!=='anchor')return;
+ if(art[key]===value)return;
  checkpoint();art[key]=value;
- if(key==='anchor')items.forEach(it=>{if(it.pos)delete it.pos.letter});
  if(key==='contrast'&&value&&art.scaleColor==='#ffffff')art.scaleColor='auto';
  if(key==='scaleColor'&&value==='#ffffff')art.contrast=false;
  if(['division','thick','scaleColor','contrast'].includes(key))styleSamples();
@@ -1002,12 +1081,137 @@ $('applyTxt').onclick=()=>{
 $('deleteTxt').onclick=()=>{checkpoint();art.texts.splice(wordIndex,1);$('txtDlg').close();showWords();dirty();render()};
 $('moreText').onclick=$('newTxt').onclick=()=>wordDialog();
 $('undoFig').onclick=()=>timeTravel(false);$('redoFig').onclick=()=>timeTravel(true);
-$('centerAll').onclick=()=>{checkpoint();items.forEach(it=>it.pos={});art.common=null;dirty();render()};
-$('resetBars').onclick=()=>{checkpoint();items.forEach(it=>{if(it.pos)delete it.pos.bar});art.common=null;dirty();render()};
-for(const k of ['anchor','badge'])$$('[data-'+k+']').forEach(b=>b.onclick=()=>changeArt(k,b.dataset[k]));
+$('centerAll').onclick=()=>{checkpoint();items.forEach(it=>it.pos={});art.common=null;art.barDock=null;dirty();render()};
+$$('[data-badge]').forEach(b=>b.onclick=()=>changeArt('badge',b.dataset.badge));
 $('thick').onchange=e=>changeArt('thick',Number(e.target.value));$('scaleColor').onchange=e=>changeArt('scaleColor',e.target.value);
 $('units').onchange=e=>changeArt('units',e.target.value);$('division').onchange=e=>changeArt('division',Number(e.target.value));$('contrast').onchange=e=>changeArt('contrast',e.target.checked);
 $$('[data-pane]').forEach(b=>b.onclick=()=>setPane(b.dataset.pane));
+// Las guías son temporales y quedan fuera del lienzo de exportación.
+let onlySelectedBar=false;
+function clearGuides(){$('guideLines').replaceChildren()}
+function flashGuides(axis,values){
+ clearGuides();
+ if(!layout?.view||cropDraft)return;
+ const view=layout.view,vertical=axis==='x',span=vertical?view.w:view.h;
+ for(const value of new Set(values)){
+  const line=document.createElement('i');
+  line.className=vertical?'vertical':'horizontal';
+  line.style[vertical?'left':'top']=(value-view[axis])/span*100+'%';
+  line.onanimationend=()=>line.remove();$('guideLines').append(line)
+ }
+}
+function visibleLayers(kind){
+ return layout?.layers&&!layout.error?layout.layers.filter(v=>v.kind===kind):[]
+}
+function groupedLayers(kind,axis){
+ const groups=new Map();
+ // La última fila puede estar centrada e incompleta. Agrupar por el centro
+ // de la celda evita mezclar columnas que no coinciden en la hoja.
+ for(const a of visibleLayers(kind)){
+  if(a.i<0)continue;
+  const c=layout.cells[a.i],key=Math.round((axis==='y'?c.y:c.x+c.cw/2)*1e6);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(a)
+ }
+ return Array.from(groups.values()).filter(g=>g.length>1)
+}
+function barTargets(){
+ return visibleLayers('bar').filter(a=>a.i<0||!onlySelectedBar||a.i===selected)
+}
+function dockState(i){return i<0?art:moveOf(items[i])}
+function syncAlignment(){
+ const labels=visibleLayers('label'),bars=visibleLayers('bar'),each=cfg.mode==='each';
+ const chosen=labels.find(a=>a.i===selected)||labels[0];
+ hide('labelArrange',cfg.labels==='off'||!items.length);
+ $('alignRows').disabled=!groupedLayers('label','y').length;
+ $('alignCols').disabled=!groupedLayers('label','x').length;
+ $('resetLabels').disabled=!items.some(it=>it.pos?.letter);
+ hide('labelHint',labels.length<2);msg('labelRef',chosen?.text||'');
+ hide('barPosition',cfg.mode==='off'||!items.length);
+ hide('barScope',!each||items.length<2);
+ if(!each||items.length<2)onlySelectedBar=false;
+ const hasSelected=bars.some(a=>a.i===selected);
+ $('oneBar').disabled=!hasSelected&&!onlySelectedBar;
+ msg('oneBar','Solo '+ref(selected));
+ $('oneBar').setAttribute('aria-pressed',onlySelectedBar);
+ $('allBars').setAttribute('aria-pressed',!onlySelectedBar);
+ const targets=barTargets();
+ for(const button of $$('[data-place]')){
+  const {axis,place}=button.dataset;
+  button.disabled=!targets.length;
+  button.setAttribute('aria-pressed',targets.length>0&&targets.every(a=>dockState(a.i).barDock?.[axis]===place))
+ }
+ $('resetBars').disabled=!targets.some(a=>a.i<0?(art.common||art.barDock):(items[a.i].pos?.bar||items[a.i].pos?.barDock));
+ hide('barRows',!each||onlySelectedBar||!groupedLayers('bar','y').length);
+ const overlap=targets.some(a=>layout.layers.some(b=>b!==a&&b.kind!=='piece'
+  &&Math.abs(a.x-b.x)<(a.w+b.w)/2-.15&&Math.abs(a.y-b.y)<(a.h+b.h)/2-.15));
+ $('barHint').classList.toggle('warn',overlap);
+ msg('barHint',!targets.length?'Elegí una pieza calibrada y visible.':overlap
+  ?'Una barra se superpone a un rótulo, texto u otra barra. Podés arrastrarla para separarla.':each
+  ?'Cada barra se ubica respecto de su pieza. Arrastrala para moverla libremente.'
+  :'La barra se ubica respecto del encuadre final. Arrastrala para moverla libremente.')
+}
+function alignGroups(kind,axis){
+ const groups=groupedLayers(kind,axis);
+ if(!groups.length)return;
+ const {W,H,visible:v}=layout,vertical=axis==='x',changes=[],guides=[];
+ for(const group of groups){
+  const anchor=group.find(a=>a.i===selected)||group[0];
+  const extent=Math.max(...group.map(a=>vertical?a.w:a.h));
+  const level=within(anchor[axis],v[axis],vertical?v.w:v.h,extent);
+  guides.push(level);
+  for(const a of group){
+   if(Math.abs(a[axis]-level)<1e-7)continue;
+   changes.push({i:a.i,pos:[(vertical?level:a.x)/W,(vertical?a.y:level)/H]})
+  }
+ }
+ if(changes.length){
+  checkpoint();
+  for(const {i,pos} of changes){
+   const state=items[i].pos??={};
+   if(kind==='label')state.letter=pos;
+   else{
+    state.bar=pos;
+    if(state.barDock?.x)state.barDock={x:state.barDock.x};
+    else delete state.barDock
+   }
+  }
+  dirty();render()
+ }
+ flashGuides(axis,guides)
+}
+$('alignRows').onclick=()=>alignGroups('label','y');
+$('alignCols').onclick=()=>alignGroups('label','x');
+$('barRows').onclick=()=>alignGroups('bar','y');
+$('resetLabels').onclick=()=>{
+ checkpoint();for(const it of items)if(it.pos)delete it.pos.letter;
+ dirty();render()
+};
+$('oneBar').onclick=()=>{onlySelectedBar=true;syncAlignment()};
+$('allBars').onclick=()=>{onlySelectedBar=false;syncAlignment()};
+$('resetBars').onclick=()=>{
+ const targets=barTargets();if(!targets.length)return;
+ checkpoint();
+ for(const {i} of targets){
+  if(i<0){art.common=null;art.barDock=null}
+  else if(items[i].pos){delete items[i].pos.bar;delete items[i].pos.barDock}
+ }
+ dirty();render()
+};
+for(const button of $$('[data-place]'))button.onclick=()=>{
+ const {axis,place}=button.dataset,targets=barTargets();
+ if(!targets.length)return;
+ if(targets.some(a=>dockState(a.i).barDock?.[axis]!==place)){
+  checkpoint();
+  for(const {i} of targets){
+   const state=i<0?art:(items[i].pos??={});
+   state.barDock={...state.barDock,[axis]:place}
+  }
+  dirty();render()
+ }
+ const end=['left','top'].includes(place)?-1:['right','bottom'].includes(place)?1:0;
+ flashGuides(axis,barTargets().map(a=>a[axis]+end*(axis==='x'?a.w:a.h)/2))
+};
 const baseHint='Arrastrá piezas, rótulos y barras. Doble clic para editar.';
 function onPaper(ev){
  const r=$('plate').getBoundingClientRect(),v=layout.view;
@@ -1034,11 +1238,11 @@ function positionLayer(a,dx,dy){
  const x=within(a.x+dx,v.x,v.w,Math.min(a.w,v.w)),y=within(a.y+dy,v.y,v.h,Math.min(a.h,v.h));
  const pos=[x/W,y/H];
  if(a.kind==='text')art.texts[a.i].pos=pos;
- else if(a.kind==='bar'&&a.i<0)art.common=pos;
+ else if(a.kind==='bar'&&a.i<0){art.common=pos;art.barDock=null}
  else{
   const item=items[a.i];item.pos??={};
   if(a.kind==='piece')item.pos.shift=[drag.prev[0]+(x-a.x)/W,drag.prev[1]+(y-a.y)/H];
-  else if(a.kind==='bar')item.pos.bar=pos;
+  else if(a.kind==='bar'){item.pos.bar=pos;delete item.pos.barDock}
   else item.pos.letter=pos
  }
 }
@@ -1152,7 +1356,7 @@ $('fullAgain').onclick=()=>{checkpoint();art.cut=null;art.cutPreset='free';dirty
 const plate=$('plate');
 plate.onpointerdown=ev=>{
  if(ev.button!==0||drag||!layout?.layers)return;
- const start=onPaper(ev);plate.setPointerCapture(ev.pointerId);
+ clearGuides();const start=onPaper(ev);plate.setPointerCapture(ev.pointerId);
  if(cropDraft){
   const handle=cropHandle(start,ev.pointerType==='touch');
   drag={start,handle,origin:[...cropDraft],id:ev.pointerId,basis:cropBasis};
@@ -1173,7 +1377,7 @@ plate.onpointermove=ev=>{
  }
  if(!drag){
   const a=hitLayer(p);outline(a);plate.style.cursor=a?'grab':'default';
-  msg('how',a?({text:'Texto · Arrastrá para mover o hacé doble clic para editar.',piece:'Imagen · Arrastrá para mover o hacé doble clic para editar.',bar:'Escala · Arrastrá para mover. Doble clic para elegir estilo.',label:'Rótulo · Arrastrá para ubicarlo libremente.'})[a.kind]:baseHint);
+  msg('how',a?({text:'Texto · Arrastrá para mover o hacé doble clic para editar.',piece:'Imagen · Arrastrá para mover o hacé doble clic para editar.',bar:'Escala · Doble clic para alinear o cambiar el estilo.',label:'Rótulo · Doble clic para alinear. Arrastrá para mover.'})[a.kind]:baseHint);
   return
  }
  const {start,a}=drag,dx=p.x-start.x,dy=p.y-start.y;
@@ -1200,7 +1404,10 @@ plate.ondblclick=e=>{
  if(cropDraft)return;const a=hitLayer(onPaper(e));if(!a)return;
  if(a.kind==='piece')openEdit(a.i);
  else if(a.kind==='text')wordDialog(a.i);
- else setPane(a.kind==='bar'?'scales':'design')
+ else{
+  setPane(a.kind==='bar'?'scales':'design');
+  $(a.kind==='bar'?'barArrange':'labelArrange').scrollIntoView({block:'nearest'})
+ }
 };
 
 // Catálogo local de figuras. Cada variante conserva las reglas y la fuente de su revista.
@@ -1969,7 +2176,7 @@ $('profileFile').onchange=async e=>{
   if(f.size>10000000)throw Error();
   const n=importData(JSON.parse(await f.text()));
   persist();fillProfiles();updateJournal();toast('Perfiles agregados: '+n+'. Se conservaron los existentes.')
- }catch{alert('Elegí un respaldo de revistas de LÁMINA 0.2 a 0.5 en formato JSON.')}
+ }catch{alert('Elegí un respaldo de revistas de LÁMINA 0.2 a 0.6 en formato JSON.')}
 };
 
 // Detecta solo las condiciones presentes en el fragmento. Los valores en conflicto se revisan.
@@ -2135,12 +2342,13 @@ function updateJournal(){
 
 // Selección, reordenamiento e importación.
 let dragFrom=-1;
-function select(i){
+function select(i,update=true){
  selected=i;const it=items[i];hide('meta',!it);if(!it)return;
  $$('.item').forEach((b,j)=>b.classList.toggle('active',j===i));
  msg('which','Imagen '+ref(i));$('desc').value=it.desc;
  msg('dims',it.box[2]+' × '+it.box[3]+' px');$('up').disabled=i===0;$('down').disabled=i===items.length-1;
- $('copyCal').disabled=items.length<2||!metrics(it)
+ $('copyCal').disabled=items.length<2||!metrics(it);
+ if(update)syncAlignment()
 }
 function refresh(){
  const list=$('list'),scroll=list.scrollTop;list.replaceChildren();
@@ -2163,7 +2371,7 @@ function refresh(){
   b.ondrop=e=>{if(dragFrom>=0){e.preventDefault();move(dragFrom,i);dragFrom=-1}};
   b.ondragend=()=>{dragFrom=-1;b.classList.remove('over')}
  });
- list.scrollTop=scroll;select(clamp(selected,0,Math.max(0,items.length-1)));render()
+ list.scrollTop=scroll;select(clamp(selected,0,Math.max(0,items.length-1)),false);render()
 }
 function move(i,j){
  if(i<0||j<0||i>=items.length||j>=items.length)return;
@@ -2194,14 +2402,14 @@ for(const k of Object.keys(defaults()))if($(k))$(k).onchange=e=>{
  }
  f.value=String(cfg[k]);dirty();if(k==='labels')refresh();else render()
 };
-$$('[data-mode]').forEach(b=>b.onclick=()=>{checkpoint();cfg.mode=b.dataset.mode;dirty();render()});
+$$('[data-mode]').forEach(b=>b.onclick=()=>{checkpoint();cfg.mode=b.dataset.mode;onlySelectedBar=false;dirty();render()});
 new ResizeObserver(fitSheet).observe($('desk'));
 $('minus').onclick=()=>{zoom=Math.max(.4,zoom/1.2);fitSheet()};
 $('plus').onclick=()=>{zoom=Math.min(6,zoom*1.2);fitSheet()};
 $('zoomVal').onclick=()=>{zoom=1;fitSheet()};
 $('help').onclick=()=>$('guide').showModal();
 function replace(list,config,projectName,example=false,artState=fresh(),fmt='png',figNo=1,jpegQ=94){
- art=artState;past=[];future=[];cropDraft=null;lastProfileMessage='';drag=null;
+ art=artState;past=[];future=[];cropDraft=null;lastProfileMessage='';drag=null;onlySelectedBar=false;
  $('fmt').value=fmt;$('figNo').value=figNo;$('jpeg').value=jpegQ;fillProfiles();setPane('design');
  items=list;cfg=config;demo=example;selected=0;zoom=1;$('title').value=projectName;
  dirty(false);sync();$('list').scrollTop=0
@@ -2656,9 +2864,9 @@ function saveProject(){
  if(json.length>48*1024*1024){alert('El registro de trazos es demasiado extenso para un proyecto. Dividí la lámina.');return}
  length.setUint32(0,json.length,true);
  const doc=new Blob([magic,length,json,...items.map(t=>t.blob)],{type:'application/octet-stream'});
- saveAs(doc,fileName()+'-v05.lamina');dirty(false);toast('Descarga del proyecto iniciada · '+nice(doc.size/1048576,1)+' MB')
+ saveAs(doc,fileName()+'-v06.lamina');dirty(false);toast('Descarga del proyecto iniciada · '+nice(doc.size/1048576,1)+' MB')
 }
-function must(ok){if(!ok)throw Error('El archivo está dañado o no corresponde a un proyecto LÁMINA 0.1 a 0.5.')}
+function must(ok){if(!ok)throw Error('El archivo está dañado o no corresponde a un proyecto LÁMINA 0.1 a 0.6.')}
 function checkItem(t){
  const {w,h,ops,crop,cal}=t;const ii=Number.isInteger;
  must(ii(w)&&ii(h)&&w>0&&h>0&&w<=16000&&h<=16000&&w*h<=areaLimit);
@@ -2735,8 +2943,14 @@ function captionText(){
 
 }
 $('docx').onclick=()=>saveAs(docxCaption(makeCaption()),fileName()+'-epigrafe.docx');
+function validDock(v){
+ return v==null||(typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>k==='x'||k==='y')
+  &&(v.x===undefined||['left','center','right'].includes(v.x))
+  &&(v.y===undefined||['top','middle','bottom'].includes(v.y)))
+}
 function readArt(v,config=cfg){
  const a=fresh();if(!v)return a;
+ must(validDock(v.barDock));
  if(Object.hasOwn(v,'cutPreset')){
   must(Array.from($('cropRatio').options).some(o=>o.value===v.cutPreset));
   if(v.cutPreset!=='free'){
@@ -2756,7 +2970,7 @@ function readArt(v,config=cfg){
  a.journal=v.journal?cleanProfile(v.journal):null;return a
 }
 function readPosition(t){
- if(t.pos)must(typeof t.pos==='object'&&!Array.isArray(t.pos));
+ if(t.pos)must(typeof t.pos==='object'&&!Array.isArray(t.pos)&&validDock(t.pos.barDock));
  if(t.pos)for(const k of ['letter','bar','shift']){
   const p=t.pos[k];if(p!=null)must(Array.isArray(p)&&p.length===2&&p.every(t=>Number.isFinite(t)&&Math.abs(t)<10))
  }
