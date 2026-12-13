@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>LÁMINA · LATDAA</title>
+<title>LÁMINA 0.2 · LATDAA</title>
 <style>
 :root{--ink:#1e3435;--dim:#526867;--rule:#dce3e0;--wash:#f4f6f4;--pine:#145d56;--deep:#123a39;--pale:#e4f2ef;--rust:#b04c2a;--paper:white;--shadow:0 4px 16px #132f3115}
 *{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}body,button,input,select,textarea{font-family:"Segoe UI",system-ui,sans-serif}
@@ -53,6 +53,68 @@ dialog{border:1px solid #d8e3df;color:var(--ink);padding:0;border-radius:14px;bo
 @media(max-width:1000px){header button:not(.export) span{display:none}header input#title{width:26vw}#app{grid-template-columns:205px minmax(0,1fr) 215px}.right .block,.left .block{padding:10px}.item canvas{width:38px}.meta .row{gap:2px}.grid2,.grid3{gap:6px}#focusName{display:none}.bar .tag{font-size:10px}.bar{flex-wrap:wrap}.bar strong{display:none}}
 @media(max-width:800px){header{height:auto;min-height:60px;flex-wrap:wrap;padding:10px;gap:6px}.brand span{display:none}.brand strong{font-size:18px}.brand svg{width:28px}.doc{display:none}header .row{margin-left:auto}#app{height:auto;grid-template-columns:1fr 1fr;min-height:0}main{grid-column:1/-1;grid-row:1;height:53dvh;min-height:325px}.left,.right{min-height:490px;max-height:none}.left .list{max-height:300px}.left{border-top:1px solid var(--rule)}.right{border-top:1px solid var(--rule)}.bar strong{display:block}#edBody{display:flex;flex-direction:column}#edSpace{flex:0 0 48%}#edSide{display:block;padding:10px}#edSide>*{margin-bottom:10px}#edSide .grid2{grid-template-columns:repeat(3,1fr)}.dHead,.dFoot{padding:10px}#edHint{display:none}#edDim{display:none}}
 @media(max-width:520px){#app{display:flex;flex-direction:column}main{order:-1}.left,.right{min-height:0}.left .list{max-height:225px}.left .list:empty{display:none}.brand{gap:3px}.brand strong{font-size:16px}.brand svg{width:24px}header button{padding:0 6px}header .export{padding:0 8px;font-size:12px}header .icon{width:15px}header .row{gap:0}.bar strong{display:none}.bar .bartext{display:none}.bar{gap:1px}.bar .row{gap:0}#edSide .grid2{grid-template-columns:repeat(2,1fr)}.dHead h2{font-size:14px}#editor .dFoot{gap:6px}}
+/* Taller de composición */
+:root{--pine:#075f58;--deep:#103635;--accent:#b55732}
+header{height:64px}header .export{background:#f4c99c}
+#app{height:calc(100dvh - 64px);grid-template-columns:clamp(222px,18.8vw,290px) minmax(0,1fr) clamp(272px,21vw,320px)}
+.bar{padding:9px 14px;background:#fff;flex-wrap:wrap}
+.bar .tiny{font-size:12.5px;font-weight:600}
+.bar .row{gap:3px}.sep{width:1px;height:16px;background:#d2dcda;margin:0 5px}
+#zm{margin-left:auto}#context{font-size:12px;color:var(--dim);padding:5px 15px;min-height:36px;background:#f4f7f6;border-bottom:1px solid var(--rule)}
+#cropBar{font-size:12px;font-weight:600;background:#ffebd3;border-bottom:1px solid #eab584;padding:9px 15px;color:#623621}
+#desk{background-color:#e7ecea;background-image:radial-gradient(#9dafab70 .85px,transparent .9px);background-size:17px 17px}
+#plate{touch-action:none;user-select:none}
+#sheetFrame{overflow:hidden}#hoverCell{border:1.5px dashed #117e72;box-shadow:0 0 0 1px #ffffffa0}
+#cropOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#how{line-height:1.35}.tag{white-space:nowrap}
+.right{background:#fff}.right .block{padding:15px 17px}
+.tabs{display:flex;gap:8px;border-bottom:1px solid var(--rule);padding:0 13px;position:sticky;top:0;background:white;z-index:4}
+.tabs button{border-radius:0;height:48px;flex:1;padding:0 4px;color:var(--dim);border:0;border-bottom:3px solid transparent;font-size:13px;font-weight:600}
+.tabs button[aria-pressed=true]{color:var(--pine);border-bottom-color:var(--pine);background:white}
+.tabs button:last-child.live:after{content:'';width:6px;height:6px;border-radius:50%;background:#c9783d}
+button.flat.tiny{color:var(--pine)}.bar .tiny.flat{color:var(--ink)}
+#credit{padding:14px 16px;border-top:1px solid var(--rule)}
+.outsize{font-size:12px;font-weight:600;color:var(--pine);text-align:right}
+#badgeTypes button{height:41px;background:#f4f6f5}#badgeTypes button[aria-pressed=true]{border-color:var(--pine);background:var(--pale)}
+#badgeTypes span{display:inline-grid;place-items:center;font:bold 15px Arial;width:24px;height:24px}
+[data-badge=box] span{background:white;box-shadow:0 0 0 1px #ccc;color:#2b3030}
+[data-badge=solid] span,[data-badge=dot] span{background:#263230;color:white}
+[data-badge=dot] span{border-radius:100%}
+#corners{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+#corners button{height:27px;padding:0;width:32px;font:17px Arial}
+.subtle{gap:4px}.sub{font-size:12px;font-weight:650}
+#styleGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#styleGrid button{padding:8px 5px;height:79px;display:grid;gap:2px;justify-items:center;justify-content:stretch;font-size:11.5px;letter-spacing:.1px}
+#styleGrid canvas{width:100%;height:39px}
+#styleGrid button[aria-pressed=true]{border-color:var(--pine)}
+#txtList:empty{display:none}#txtList{gap:4px}
+#txtList button{justify-content:flex-start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#txtList span{overflow:hidden;text-overflow:ellipsis}
+#wordDemo{padding:16px;background:repeating-conic-gradient(#e2e7e6 0% 25%,#fafafa 0% 50%) 50%/16px 16px;min-height:62px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px}
+#journalDlg{width:min(720px,94vw)}#journalDlg .dBody{gap:13px}
+#journalDlg .grid3{gap:12px 16px}
+#parseInfo{flex:1;min-width:170px}
+#parseWarnings:empty{display:none}#parseWarnings{color:#84390f;background:#fff1e1;padding:9px;border-radius:6px}
+#journals button{white-space:normal;height:auto;min-height:32px;padding:6px 9px}#journals .grid2{gap:5px}
+#savedJournals{display:grid;gap:7px}
+#savedJournals button{display:block;text-align:left;width:100%;overflow-wrap:anywhere;padding:9px}
+#savedJournals small{display:block;margin-top:4px;font-weight:400}
+#checks:empty,#savedJournals:empty{display:none}
+.audit{display:flex;flex-direction:column;gap:3px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:12px}
+.audit strong{font-weight:600;color:var(--pine)}
+.audit.review strong,#expWarn,.audit.review small{color:#90431d}
+#applyNote:empty{display:none}
+#barField{gap:4px}
+#profileFoot{font-weight:600;color:var(--pine);font-size:12px;padding:0px 6px;height:25px;max-width:210px}
+#profileFoot span{display:block;text-overflow:ellipsis;overflow:hidden}
+#journalDlg .dHead,#journalDlg .dFoot{position:sticky;background:white;z-index:1}
+#journalDlg .dHead{top:0}#journalDlg .dFoot{bottom:0}
+#expWarn{white-space:pre-line}#capText{min-height:120px}
+@media(max-width:1200px){.bar{padding:6px 7px}.bar .tiny{padding:0 5px;font-size:12px}.bar .row{gap:0px}.sep{margin:0 2px}.right .block{padding:13px}.bar .square{min-width:26px}#zoomVal{width:52px}#context{padding:6px 10px}.bar .tiny .icon{width:15px}}
+@media(max-width:1010px){#app{grid-template-columns:199px minmax(0,1fr) 244px}.tabs{gap:4px;padding:0 8px}.bar{gap:3px}#zm{margin:auto}#toolsFig{margin:auto}.bar .tiny{font-size:11px}.right .block{padding:10px}}
+@media(max-width:800px){#app{height:auto;grid-template-columns:1fr 1fr}main{min-height:400px;height:59dvh}#credit{padding:8px}.bar .tiny{font-size:12px}.tabs{position:static}header{height:auto}#journalDlg .grid3{grid-template-columns:1fr 1fr}#context{min-height:30px}#how{font-size:11px}}
+@media(max-width:520px){#app{display:flex}#journalDlg .grid2{grid-template-columns:1fr}#journalDlg .dBody{padding:12px}#journalDlg .grid3{gap:8px}#context .row{flex-wrap:wrap;gap:4px}#context .tag{display:none}#desk{min-height:155px}.bar #toolsFig{justify-content:center}.bar{min-height:66px}.bar .tiny{font-size:11px}.bar .sep{display:none}.bar .tiny .icon{width:13px}.tabs{position:sticky}#zm{flex-basis:100%;justify-content:center}}
+
 </style>
 </head>
 <body>
@@ -87,43 +149,107 @@ dialog{border:1px solid #d8e3df;color:var(--ink);padding:0;border-radius:14px;bo
  </aside>
  <main>
   <div class="bar">
-   <div class="row"><strong>Composición</strong><span id="sample" class="tag" hidden>Simulación</span></div>
-   <div class="row"><button class="tiny flat" id="caption" title="Epígrafe" data-icon="text">Epígrafe</button>
+   <div class="row wrap" id="toolsFig">
+    <button class="tiny square flat" id="undoFig" data-icon="undo" title="Deshacer en la lámina (Ctrl+Z)"></button>
+    <button class="tiny square flat" id="redoFig" data-icon="redo" title="Rehacer (Ctrl+Y)"></button>
+    <span class="sep"></span>
+    <button class="tiny flat" id="cropFig" data-icon="crop" title="Recortar toda la composición">Recortar conjunto</button>
+    <button class="tiny flat" id="newTxt" data-icon="addtext" title="Añadir texto libre">Texto</button>
+    <button class="tiny flat" id="caption" title="Epígrafe" data-icon="text">Epígrafe</button>
+   </div>
+   <div class="row" id="zm">
     <button class="tiny square flat" id="minus" data-icon="minus" title="Alejar"></button>
     <button class="tiny" id="zoomVal" title="Ajustar a la ventana">Ajustar</button>
     <button class="tiny square flat" id="plus" data-icon="plus" title="Acercar"></button>
    </div>
   </div>
-  <div id="desk">
-   <div id="sheetFrame" hidden><canvas id="plate" aria-label="Vista previa de la figura. Doble clic para editar una imagen."></canvas><div id="hoverCell" hidden></div></div>
+  <div id="cropBar" class="spread wrap" hidden>
+    <span id="cropMsg"></span>
+    <div class="row wrap"><button id="snug" class="tiny">Ceñir</button><button class="tiny" id="uncrop">Hoja entera</button><button class="tiny flat" id="stopCrop">Cancelar</button><button class="primary tiny" id="keepCrop" data-icon="check">Aplicar recorte</button></div>
+  </div>
+  <div class="spread wrap" id="context">
+   <span class="row"><span id="sample" class="tag" hidden>Ejemplo</span><span id="how">Arrastrá una imagen, un rótulo o una escala.</span></span>
+   <button class="flat tiny" id="fullAgain" hidden>Quitar recorte</button>
+  </div>
+<div id="desk">
+   <div id="sheetFrame" hidden><canvas id="plate" aria-label="Vista previa de la figura. Doble clic para editar una imagen."></canvas><div id="hoverCell" hidden></div><canvas id="cropOverlay" hidden></canvas></div>
    <div id="blank" class="stack"><i data-icon="photo"></i><h2>Tu primera lámina</h2><p>Arrastrá las fotos o elegí archivos de tu equipo. Podés empezar con una sola imagen.</p><button class="primary" id="start" data-icon="plus">Elegir imágenes</button><button class="flat" id="try">Probar el ejemplo de cerámica</button></div>
   </div>
-  <div class="foot"><span id="sheetDim"></span><span id="quality"></span></div>
+  <div class="foot"><span id="sheetDim"></span><button class="flat tiny" id="profileFoot" data-icon="read"><span id="activeName">Normas editoriales</span></button><span id="quality"></span></div>
  </main>
  <aside class="right">
-  <div class="block stack">
-   <h2>Diseño de lámina</h2>
-   <div class="grid2"><label>Ancho (cm)<input id="width" type="number" min="3" max="60" step=".1"></label><label>Alto (cm)<input id="height" type="number" min="3" max="60" step=".1"></label></div>
+  <div class="tabs"><button data-pane="design" aria-pressed="true">Diseño</button><button data-pane="scales">Escalas</button><button data-pane="journals">Revistas</button></div>
+  <div id="design" class="pane">
+   <div class="block stack">
+    <div class="spread"><h3>Hoja</h3><button id="centerAll" class="tiny flat" title="Volver a la grilla con los rótulos y escalas alineados">Realinear</button></div>
+    <div class="grid2"><label>Ancho (cm)<input id="width" type="number" min="3" max="60" step=".1"></label><label>Alto (cm)<input id="height" type="number" min="3" max="60" step=".1"></label></div>
    <div class="grid2"><label>Columnas<select id="cols"><option value="0">Auto</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
    <label>Espacio (mm)<input type="number" min="0" max="25" id="gap" step=".5"></label></div>
    <div class="grid2"><label>Fondo<select id="back"><option value="white">Blanco</option><option value="black">Negro</option><option value="gray">Gris</option><option value="clear">Transparente</option></select></label>
-   <label>Resolución<select id="dpi"><option value="300">300 ppp</option><option value="600">600 ppp</option></select></label></div>
+   <label>Resolución<select id="dpi"><option value="300">300 ppp</option><option value="600">600 ppp</option><option value="1200">1200 ppp</option></select></label></div>
+    <div class="spread"><span class="help">Tamaño final</span><strong class="outsize" id="finalMeasure"></strong></div>
+   </div>
+   <div class="block stack">
+    <h3>Rótulos de piezas</h3>
+    <div class="grid2"><label>Rótulos<select id="labels"><option value="abc">A, B, C</option><option value="lower">a, b, c</option><option value="num">1, 2, 3</option><option value="off">Ninguno</option></select></label>
+   <label>Tamaño (pt)<input type="number" id="pt" min="5" max="22" step=".5"></label></div>
+   <label>Tipografía<select id="font"><option>Arial</option><option>Georgia</option><option>Times New Roman</option><option>Verdana</option></select></label>
+    <div id="badgeTypes" class="steps">
+     <button data-badge="plain" title="Letra sola"><span>A</span></button>
+     <button data-badge="box" title="Placa blanca"><span>A</span></button>
+     <button data-badge="dot" title="Círculo"><span>A</span></button>
+     <button data-badge="solid" title="Placa negra"><span>A</span></button>
+    </div>
+    <div class="spread"><div class="stack subtle"><span class="sub">Esquina de cada pieza</span><small>También podés arrastrar cada letra.</small></div><div id="corners">
+     <button data-anchor="tl" title="Superior izquierda">↖</button><button data-anchor="tr" title="Superior derecha">↗</button>
+     <button data-anchor="bl" title="Inferior izquierda">↙</button><button data-anchor="br" title="Inferior derecha">↘</button>
+    </div></div>
+   </div>
+   <div class="block stack">
+    <div class="spread"><h3>Textos libres</h3><button class="flat tiny" id="moreText" data-icon="plus">Agregar</button></div>
+    <div id="txtList" class="stack"></div>
+   </div>
   </div>
-  <div class="block stack">
-   <h3>Escala gráfica</h3>
-   <div class="steps" id="modes"><button data-mode="off">Sin barra</button><button data-mode="each">Individual</button><button data-mode="same">Común</button></div>
+  <div id="scales" class="pane" hidden>
+   <div class="block stack">
+    <h3>Escala métrica</h3>
+    <div class="steps" id="modes"><button data-mode="off">Sin barra</button><button data-mode="each">Individual</button><button data-mode="same">Común</button></div>
    <div id="modeInfo" class="help"></div>
    <label id="barField">Longitud de barra<select id="barLen"><option value="0">Automática</option><option value="0.1">1 mm</option><option value="0.5">5 mm</option><option value="1">1 cm</option><option value="2">2 cm</option><option value="5">5 cm</option><option value="10">10 cm</option></select></label>
    <button class="tiny" id="copyCal" data-icon="ruler">Replicar calibración</button>
+    <div class="grid2"><label>Unidad<select id="units"><option value="auto">Auto</option><option value="cm">cm</option><option value="mm">mm</option></select></label><label>Divisiones<select id="division"><option>2</option><option>4</option><option>5</option><option>10</option></select></label></div>
+   </div>
+   <div class="block stack">
+    <div class="spread"><h3>Estilo de escala</h3><button class="flat tiny" id="resetBars">Realinear</button></div>
+    <div id="styleGrid"></div>
+    <div class="grid2">
+    <label>Grosor<select id="thick"><option value="0.75">Fino</option><option value="1">Normal</option><option value="1.4">Grueso</option></select></label>
+    <label>Color<select id="scaleColor"><option value="auto">Automático</option><option value="#111111">Negro</option><option value="#ffffff">Blanco</option><option value="#155f58">Petróleo</option><option value="#a24724">Terracota</option></select></label>
+    </div>
+    <label class="check"><input id="contrast" type="checkbox">Fondo blanco bajo la barra</label>
+    <p class="help">Arrastrá la barra hasta su posición final. La longitud siempre se calcula con la calibración.</p>
+   </div>
   </div>
-  <div class="block stack">
-   <h3>Referencias</h3>
-   <div class="grid2"><label>Rótulos<select id="labels"><option value="abc">A, B, C</option><option value="num">1, 2, 3</option><option value="off">Ninguno</option></select></label>
-   <label>Tamaño (pt)<input type="number" id="pt" min="5" max="22" step=".5"></label></div>
-   <label>Tipografía<select id="font"><option>Arial</option><option>Georgia</option><option>Times New Roman</option><option>Verdana</option></select></label>
+  <div id="journals" class="pane" hidden>
+    <div class="block stack">
+     <div class="spread"><h3>Perfil editorial</h3><button class="tiny flat" id="addJournal" data-icon="plus">Nueva revista</button></div>
+     <label>Revista<select id="pickJournal"></select></label>
+     <div class="row" id="profileBtns"><button id="editJournal" class="tiny" data-icon="edit">Revisar normas</button><button id="delJournal" class="tiny flat bad" data-icon="trash" title="Eliminar el perfil"></button></div>
+     <p id="policyHint" class="help"></p>
+     <div id="checks"></div>
+     <button id="applyJournal" class="primary" data-icon="check">Volver a ajustar</button>
+     <span class="help" id="applyNote"></span>
+    </div>
+    <div class="block stack">
+     <h3>Mis revistas</h3><div id="savedJournals"></div>
+     <div class="grid2"><button class="tiny" id="backProfiles" data-icon="download">Respaldar</button><button class="tiny" id="readProfiles" data-icon="folder">Importar</button></div>
+     <input hidden type="file" id="profileFile" accept=".json,application/json">
+     <p id="persistNote" class="help"></p>
+    </div>
   </div>
-  <div class="block stack"><p class="help row"><i data-icon="lock"></i>Procesamiento local</p><small>LÁMINA 0.1 · LATDAA</small></div>
+  <div id="credit" class="spread"><small class="row"><i data-icon="lock"></i>Trabajo local</small><small>LATDAA · 0.2</small></div>
  </aside>
+
 </div>
 <input type="file" id="files" multiple accept="image/jpeg,image/png,image/webp" hidden>
 <input type="file" id="project" accept=".lamina" hidden>
@@ -166,9 +292,47 @@ dialog{border:1px solid #d8e3df;color:var(--ink);padding:0;border-radius:14px;bo
  </div>
  <div class="dFoot"><span id="edHint" role="status"></span><button id="cutPng" title="Descargar recorte a resolución original, sin rótulos y antes del giro de la lámina" data-icon="download">Recorte PNG</button><button id="cancelEd">Cancelar</button><button class="primary" id="applyEd" data-icon="check">Aplicar a la lámina</button></div>
 </dialog>
+<dialog id="txtDlg">
+ <div class="dHead"><h2 id="txtH">Texto de la lámina</h2><button data-close class="flat" data-icon="x" title="Cerrar"></button></div>
+ <div class="dBody stack">
+ <label>Texto<textarea id="words" rows="3" maxlength="500" placeholder="Ej. Borde • Vista externa"></textarea></label>
+ <div class="grid2"><label>Tipografía<select id="wordFont"><option>Arial</option><option>Georgia</option><option>Times New Roman</option><option>Verdana</option></select></label>
+ <label>Tamaño (pt)<input id="wordSize" type="number" min="4" max="72" value="11"></label>
+ <label>Color<input id="wordColor" type="color" value="#193233"></label>
+ <label>Alineación<select id="wordAlign"><option value="left">Izquierda</option><option value="center">Centro</option><option value="right">Derecha</option></select></label></div>
+ <div class="row wrap"><label class="check"><input id="wordBold" type="checkbox">Negrita</label><label class="check"><input id="wordItalic" type="checkbox">Cursiva</label><label class="check"><input id="wordBack" type="checkbox">Fondo blanco</label></div>
+ <p id="wordDemo"></p>
+ <small>Después de aplicar, arrastrá el texto sobre la figura. Doble clic para editarlo.</small>
+ </div>
+ <div class="dFoot"><button id="deleteTxt" class="bad flat" data-icon="trash">Eliminar</button><button data-close>Cancelar</button><button class="primary" id="applyTxt">Aplicar</button></div>
+</dialog>
+<dialog id="journalDlg">
+ <div class="dHead"><h2>Normas gráficas de la revista</h2><button class="flat" data-close data-icon="x" title="Cerrar"></button></div>
+ <div class="dBody stack">
+  <div class="grid2"><label>Nombre de la revista<input id="jName" placeholder="Nombre o edición" maxlength="110"></label>
+  <label>Fuente o enlace (opcional)<input id="jLink" placeholder="URL o fecha de consulta" maxlength="500"></label></div>
+  <label>Fragmento de las normas sobre figuras<textarea id="jText" rows="6" maxlength="40000" placeholder="Pegá el texto de la revista. Por ejemplo, tamaño máximo 16 × 21 cm, JPG, mínimo 300 dpi, hasta 2 MB, letras mayúsculas."></textarea></label>
+  <div class="row wrap"><button class="editBtn" id="interpret" data-icon="read">Interpretar normas</button><small id="parseInfo" role="status"></small></div>
+  <div class="help" id="parseWarnings"></div>
+  <div class="grid3">
+   <label>Ancho máx. (cm)<input id="jW" type="number" step="any" min=".1" max="300"></label>
+   <label>Alto máx. (cm)<input id="jH" type="number" step="any" min=".1" max="300"></label>
+   <label>Mínimo de ppp<input id="jDpi" type="number" min="20" max="4800"></label>
+   <label>Formato ráster<select id="jFmt"><option value="">Sin especificar</option><option value="jpeg">JPG</option><option value="png">PNG</option><option value="tiff">TIFF · externo</option></select></label>
+   <label>Peso máx. (MB)<input id="jMb" type="number" step="any" min=".001" max="10000"></label>
+   <label>Rótulos<select id="jLabels"><option value="">Sin especificar</option><option value="abc">A, B, C</option><option value="lower">a, b, c</option><option value="num">1, 2, 3</option></select></label>
+   <label>Epígrafe (máx.)<input type="number" id="jMax" min="1" max="500000" placeholder="Caracteres"></label>
+   <label>Letra mín. (pt)<input id="jPt" type="number" min="1" max="72" step="any"></label>
+   <label>Fuente<select id="jFont"><option value="">Sin especificar</option><option>Arial</option><option>Georgia</option><option>Times New Roman</option><option>Verdana</option></select></label>
+  </div>
+  <label class="check"><input type="checkbox" id="jSeparate">Epígrafe en archivo separado</label>
+  <p class="help">La interpretación local reconoce expresiones frecuentes. Revisá los valores y completá lo que falte. Un campo vacío queda sin restricción. Si hay requisitos diferentes para fotografías y dibujos, guardalos como perfiles distintos.</p>
+ </div>
+ <div class="dFoot"><button data-close>Cancelar</button><button class="primary" id="storeJournal" data-icon="save">Guardar y aplicar</button></div>
+</dialog>
 <dialog id="capDlg"><div class="dHead"><h2>Epígrafe</h2><button class="flat" data-close title="Cerrar" data-icon="x"></button></div>
- <div class="dBody stack"><label>Número de figura<input id="figNo" type="number" value="1" min="1" max="9999"></label><label>Texto generado<textarea rows="7" id="capText" readonly></textarea></label><p class="help">Se actualiza según el nombre del proyecto, el orden y las descripciones. El epígrafe se entrega separado de la imagen.</p></div>
- <div class="dFoot"><button id="capSave">Descargar TXT</button><button id="capCopy" class="primary">Copiar texto</button></div>
+ <div class="dBody stack"><label>Número de figura<input id="figNo" type="number" value="1" min="1" max="9999"></label><label>Texto generado<textarea rows="7" id="capText" readonly></textarea></label><p id="charCount" class="help"></p><p class="help">Se actualiza según el nombre del proyecto, el orden y las descripciones. El epígrafe se entrega separado de la imagen.</p></div>
+ <div class="dFoot"><button id="docx">Descargar DOCX</button><button id="capSave">Descargar TXT</button><button id="capCopy" class="primary">Copiar texto</button></div>
 </dialog>
 <dialog id="expDlg"><div class="dHead"><h2>Exportar figura</h2><button data-close data-icon="x" class="flat" title="Cerrar"></button></div>
  <div class="dBody stack"><div class="readout" id="outDims"></div>
@@ -178,13 +342,13 @@ dialog{border:1px solid #d8e3df;color:var(--ink);padding:0;border-radius:14px;bo
  <p class="help">Para seguir editando, guardá también el proyecto con el botón Guardar.</p></div>
  <div class="dFoot"><button data-close>Cancelar</button><button id="download" class="primary" data-icon="download">Descargar figura</button></div>
 </dialog>
-<dialog id="guide"><div class="dHead"><h2>Guía rápida · LÁMINA</h2><button data-close data-icon="x" class="flat" title="Cerrar"></button></div>
+<dialog id="guide"><div class="dHead"><h2>Guía rápida · LÁMINA 0.2</h2><button data-close data-icon="x" class="flat" title="Cerrar"></button></div>
  <div class="dBody stack"><ol>
  <li><b>Agregá fotos.</b> Usá JPG, PNG o WebP. El ejemplo inicial contiene ilustraciones simuladas y se reemplaza en la primera importación.</li>
  <li><b>Calibrá.</b> Abrí una pieza con doble clic. Marcá los dos extremos de una distancia conocida en el mismo plano que el objeto, indicá la medida y pulsá Fijar calibración. Si replicás la calibración, verificá la misma escala en píxeles por cm en todas las fotos.</li>
  <li><b>Revisá el recorte.</b> Con Fondo hacé clic en el área que querés ocultar. Ajustá la tolerancia. Verificá el resultado en Máscara roja y corregí con Borrar o Recuperar. Con Recortar podés excluir la regla. Confirmá con Aplicar.</li>
  <li><b>Componé.</b> Arrastrá las miniaturas para reordenar. En Común se respeta la proporción entre los objetos calibrados. Individual ajusta cada foto a su celda. Sin barra ajusta libremente los tamaños.</li>
- <li><b>Guardá y exportá.</b> El proyecto .lamina incluye las fotos originales y los ajustes. Guardalo antes de cerrar. La salida JPG o PNG usa los píxeles disponibles de cada foto y marca la resolución elegida.</li>
+ <li><b>Diseñá el conjunto.</b> Arrastrá una pieza, letra, barra o texto en la hoja. Con Recortar conjunto trazá el marco y pulsá Aplicar recorte. Quitar recorte recupera toda la hoja. Usá Ctrl+Z para deshacer.</li><li><b>Revistas.</b> Pegá las pautas de figuras, revisá la interpretación y guardá el perfil. Al seleccionarlo se ajustan tamaño, resolución, formato y rótulos reconocidos. Revisá las advertencias. Respaldá las revistas antes de cambiar de navegador o mover la aplicación.</li><li><b>Guardá y exportá.</b> El proyecto .lamina incluye las fotos originales y los ajustes. Guardalo antes de cerrar. La salida JPG o PNG usa los píxeles disponibles de cada foto y marca la resolución elegida.</li>
  </ol><p class="help">La calibración no corrige perspectiva, profundidad ni distorsión óptica. La imagen final usa color sRGB de navegador. Verificá la figura antes de publicar.</p>
  </div><div class="dFoot"><button data-close class="primary">Entendido</button></div>
 </dialog>
@@ -193,6 +357,7 @@ dialog{border:1px solid #d8e3df;color:var(--ink);padding:0;border-radius:14px;bo
 // Interfaz, estado del documento y utilitarios locales.
 const $=id=>document.getElementById(id), $$=s=>Array.from(document.querySelectorAll(s));
 const icons={
+addtext:'M4 7V4h16v3M12 4v16M8 20h8',read:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
 plus:'M5 12h14M12 5v14',minus:'M5 12h14',x:'M6 6l12 12M6 18 18 6',new:'M13 3H5v18h14V9Zm0 0v6h6M9 14h6m-3-3v6',
 save:'M3 3h14l4 4v14H3ZM7 3v6h9V3M7 21v-8h10v8',folder:'M2 18V5h7l3 3h8v3M2 19l3-8h17l-3 8Z',
 help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.8Q12 12 12 14m0 3h.01',
@@ -220,7 +385,7 @@ const blobby=(c,m='image/png',q)=>new Promise((ok,fail)=>c.toBlob(b=>b?ok(b):fai
 const msg=(id,t)=>$(id).textContent=t,hide=(id,v=true)=>$(id).hidden=v;
 const defaults=()=>({width:16,height:11,cols:0,gap:3,dpi:300,back:'white',mode:'each',labels:'abc',pt:10,font:'Arial',barLen:0});
 let cfg=defaults(),items=[],selected=0,demo=false,changed=false,zoom=1,layout=null,ed=null,timer,working=false;
-function dirty(v=true){changed=v;hide('dirty',!v)}
+function dirty(v=true){lastExport=null;changed=v;hide('dirty',!v)}
 function toast(t){msg('toast',t);hide('toast',false);clearTimeout(timer);timer=setTimeout(()=>hide('toast'),4800)}
 function busyNote(t){msg('busyText',t)}
 async function work(label,fn){
@@ -238,7 +403,7 @@ function saveAs(blob,name){
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 function letter(n){let l='';for(n++;n;n=Math.floor((n-1)/26))l=String.fromCharCode(65+(n-1)%26)+l;return l}
-function ref(i){return cfg.labels==='num'?String(i+1):letter(i)}
+function ref(i){return cfg.labels==='num'?String(i+1):cfg.labels==='lower'?letter(i).toLowerCase():letter(i)}
 function canReplace(){return !changed||confirm('Hay cambios sin guardar. ¿Querés reemplazar la lámina actual?')}
 function baseItem(blob,name){return {blob,name,desc:name.replace(/\.[^.]+$/,''),angle:0,ops:[],crop:null,cal:null}}
 function metrics(it){
@@ -333,105 +498,686 @@ async function prepare(it){
  }finally{s.width=0}
 }
 // Geometría compartida entre pantalla y exportación. Todas las distancias se calculan en mm.
-function outputSize(){return [cfg.width,cfg.height].map(v=>Math.round(v*cfg.dpi/2.54))}
+// El espacio de edición siempre usa mm de la hoja completa.
+// El encuadre determina qué parte se ve. La reducción editorial solo cambia el tamaño de impresión.
+const fresh=()=>({cut:null,ratio:1,anchor:'tl',badge:'plain',style:'blocks',thick:1,scaleColor:'auto',division:5,units:'auto',contrast:false,texts:[],common:null,journal:null});
+let art=fresh(),cropDraft=null,drag=null,hot=null,wordIndex=-1,profileSize=null,redraw=0;
+let past=[],future=[],lastProfileMessage='';
+const styles={blocks:'Segmentada',chess:'Damero',numeric:'Numerada',survey:'Bicolor',rules:'Graduada',line:'Trazo sólido',twin:'Doble línea',classic:'Terminales'};
+const measure=canvas(1,1).getContext('2d');
+const moveOf=t=>t.pos||{};
+function rememberState(){
+ return {art:structuredClone(art),cfg:{...cfg},items:items.map(it=>({...it,pos:structuredClone(it.pos)})),selected,format:$('fmt').value,demo};
+}
+function historyUI(){
+ $('undoFig').disabled=!past.length||!!cropDraft;$('redoFig').disabled=!future.length||!!cropDraft
+}
+function checkpoint(state){
+ past.push(state||rememberState());if(past.length>28)past.shift();future=[];historyUI()
+}
+function timeTravel(forward){
+ if(cropDraft||working||ed)return;
+ const src=forward?future:past,dest=forward?past:future;if(!src.length)return;
+ dest.push(rememberState());
+ const snap=src.pop();art=snap.art;cfg=snap.cfg;items=snap.items;selected=snap.selected;demo=snap.demo;
+ $('fmt').value=snap.format;fillProfiles();dirty();sync();historyUI()
+}
+function setPane(name){
+ for(const el of $$('.pane'))el.hidden=el.id!==name;
+ for(const b of $$('[data-pane]'))b.setAttribute('aria-pressed',b.dataset.pane===name);
+ document.querySelector('aside.right').scrollTop=0
+}
+function sheetBox(W=cfg.width*10,H=cfg.height*10){
+ const [x,y,w,h]=art.cut||[0,0,1,1];return {x:x*W,y:y*H,w:w*W,h:h*H}
+}
+function actual(){
+ const box=sheetBox();return [box.w*art.ratio/10,box.h*art.ratio/10]
+}
+function outputSize(){
+ const caps=[art.journal?.w,art.journal?.h];
+ return actual().map((v,i)=>{
+  const px=v*cfg.dpi/2.54,n=Math.round(px);
+  return Math.max(1,caps[i]&&v<=caps[i]+1e-7&&n>caps[i]*cfg.dpi/2.54?Math.floor(px):n)
+ })
+}
+function fontFor(t,k=1){return (t.italic?'italic ':'')+(t.bold?'bold ':'')+(t.size*25.4/72*k)+'px "'+t.font+'"'}
+function fitAxis(n,lo,hi){return lo>hi?(lo+hi)/2:clamp(n,lo,hi)}
+function within(c,low,span,extent){
+ const padding=Math.min(1.35,Math.max(0,(span-extent)/4));
+ return fitAxis(c,low+extent/2+padding,low+span-extent/2-padding)
+}
+function attachLayers(L){
+ const {W,H,cells,pt,bars}=L,box=sheetBox(W,H),anchor=art.anchor;
+ const light=cfg.back==='black',ink=light?'#fff':'#161918';
+ L.visible=box;L.view=cropDraft?{x:0,y:0,w:W,h:H}:box;L.layers=[];L.ink=ink;
+ const note=t=>{if(!L.warnings.includes(t))L.warnings.push(t)};
+ function point(pos,x,y,w,h,allow=false){
+  if(pos){x=pos[0]*W;y=pos[1]*H}
+  if(!allow){
+   if(w>box.w+.001||h>box.h+.001)note('Hay un elemento más grande que el recorte. Revisá su tamaño.');
+   x=within(x,box.x,box.w,w);y=within(y,box.y,box.h,h)
+  }
+  return {x,y,w,h}
+ }
+ let count=0;
+ for(const [i,c] of cells.entries()){
+  const pos=moveOf(items[i]),iw=c.w*c.scale,ih=c.h*c.scale;
+  if(pos.shift){c.cx+=pos.shift[0]*W;c.cy+=pos.shift[1]*H}
+  c.show=c.cx+iw/2>box.x&&c.cx-iw/2<box.x+box.w&&c.cy+ih/2>box.y&&c.cy-ih/2<box.y+box.h;
+  if(c.show)count++;
+  L.layers.push({kind:'piece',i,x:c.cx,y:c.cy,w:iw,h:ih})
+ }
+ if(count<items.length)note('Hay imágenes fuera del encuadre. El epígrafe conserva la lista completa.');
+ if(!count)note('El encuadre no contiene imágenes.');
+ if(cfg.labels!=='off')cells.forEach((c,i)=>{
+  if(!c.show)return;
+  const p=moveOf(items[i]),text=ref(i),f='bold '+pt+'px "'+cfg.font+'"';
+  measure.font=f;
+  const w=Math.max(pt*1.36,measure.measureText(text).width+pt*.56),h=art.badge==='dot'?w:pt*1.36;
+  const x=c.x+(anchor[1]==='l'?w/2:c.cw-w/2);
+  const y=c.labelTop+(anchor[0]==='t'?h/2:c.panelH-h/2);
+  L.layers.push({kind:'label',i,text,f,...point(p.letter,x,y,w,h)})
+ });
+ for(const b of bars){
+  if(b.i>=0&&!cells[b.i].show)continue;
+  const pos=b.i>=0?moveOf(items[b.i]).bar:art.common;
+  const font=b.fontSize;
+  const wt=Math.max(b.len+1,b.text.length*font*.62),ht=font*2.27;
+  const y=b.cy;
+  L.layers.push({kind:'bar',i:b.i,b,...point(pos,b.cx,y,wt,ht)})
+ }
+ art.texts.forEach((t,i)=>{
+  measure.font=fontFor(t);const lines=t.words.split('\n'),a=t.size*25.4/72;
+  const w=Math.max(...lines.map(l=>measure.measureText(l).width))+a*.65,h=(lines.length*1.21+.34)*a;
+  L.layers.push({kind:'text',i,lines,t,a,...point(t.pos,box.x+box.w/2,box.y+box.h/2,w,h)})
+ });
+ return L
+}
 function buildLayout(){
- const W=cfg.width*10,H=cfg.height*10,n=items.length;
+ const W=cfg.width*10,H=cfg.height*10,n=items.length,box=sheetBox(W,H);
  const cols=Math.min(n,cfg.cols||Math.max(1,Math.round(Math.sqrt(n*W/H)))),rows=Math.ceil(n/cols);
  const gap=cfg.gap,pad=Math.min(5,W*.045,H*.045),pt=cfg.pt*25.4/72;
- const labelH=cfg.labels!=='off'?pt*1.38:0,barH=1.9+pt*1.2;
+ const labelH=cfg.labels!=='off'?pt*1.43:0,barH=pt*2.02+1.2;
  const common=cfg.mode==='same',each=cfg.mode==='each',ppm=items.map(metrics);
- if(common&&ppm.some(v=>!(v>0)))return {error:'La escala común requiere calibrar todas las fotos.'};
+ if(common&&ppm.some(v=>!(v>0)))return {error:'Calibrá todas las fotos para usar la escala común.'};
  const cw=(W-2*pad-(cols-1)*gap)/cols,ch=(H-2*pad-(rows-1)*gap-(common?barH:0))/rows;
- const avail=ch-labelH-(each&&ppm.some(Boolean)?barH:0);
- if(cw<5||avail<3||cw<pt*1.9)return {error:'No hay espacio suficiente. Agrandá la hoja o reducí el espacio y la letra.'};
+ const panelH=ch-(each&&ppm.some(Boolean)?barH:0),avail=panelH-labelH;
+ if(cw<5||avail<3||cw<pt*1.9)return {error:'Falta espacio. Agrandá la hoja o reducí espacio, columnas o letra.'};
  const cells=items.map((it,i)=>{
   const rot=it.angle%180!==0,w=it.box[rot?3:2],h=it.box[rot?2:3],fit=Math.min(cw/w,avail/h);
   const row=Math.floor(i/cols),num=Math.min(cols,n-row*cols);
   const x=pad+(cols-num)*(cw+gap)/2+(i%cols)*(cw+gap),y=pad+row*(ch+gap);
-  return {x,y,cw,ch,cx:x+cw/2,cy:y+labelH+avail/2,fit,w,h,ppm:ppm[i]}
+  return {x,y,cw,ch,labelTop:y,panelH,cx:x+cw/2,cy:y+(art.anchor[0]==='t'?labelH:0)+avail/2,fit,w,h,ppm:ppm[i]}
  });
  const mmPerCm=common?Math.min(...cells.map(c=>c.fit*c.ppm)):0,bars=[],warnings=[];
  let minDpi=Infinity,error='';
- function addBar(cx,y,k,limit){
-  const candidates=[1,2,5].flatMap(a=>Array.from({length:12},(_,i)=>a*Math.pow(10,i-6))).sort((a,b)=>b-a);
-  const val=cfg.barLen||candidates.find(v=>v*k<=limit*.69);
-  if(!val||val*k>limit*.97||val*k<1){error='La barra no cabe o queda demasiado chica. Elegí longitud automática o cambiá las columnas.';return}
-  const text=val<1?nice(val*10,6)+' mm':nice(val,5)+' cm';
-  const fontSize=Math.min(pt*.84,limit/(text.length*.62));
-  if(fontSize<1.4){error='El texto de la escala queda demasiado chico. Usá menos columnas o ampliá la hoja.';return}
-  bars.push({cx,y,len:val*k,text,fontSize})
+ function addBar(cx,cy,k,limit,i){
+  limit=Math.min(limit,box.w*.98);
+  const candidates=[1,2,5].flatMap(a=>Array.from({length:15},(_,i)=>a*Math.pow(10,i-7))).sort((a,b)=>b-a);
+  const val=cfg.barLen||candidates.find(v=>v*k<=limit*.76);
+  if(!val||val*k>limit*.99||val*k<1){error='La escala no cabe. Probá longitud automática o quitá el recorte.';return}
+  const mm=art.units==='mm'||(art.units==='auto'&&val<1);
+  const text=mm?nice(val*10,8)+' mm':nice(val,8)+' cm';
+  const fontSize=Math.min(pt*.83,limit/(text.length*.64));
+  if(fontSize<1.3){error='Ampliá la hoja o usá menos columnas para que la escala sea legible.';return}
+  if(val*k/art.division<.45&&['numeric','survey','rules','blocks','chess'].includes(art.style))warnings.push('Hay divisiones muy pequeñas en una escala. Usá menos divisiones o más longitud.');
+  bars.push({cx,cy,len:val*k,text,fontSize,i})
  }
  cells.forEach((c,i)=>{
   c.scale=common?mmPerCm/c.ppm:c.fit;
-  c.dpi=25.4/c.scale;minDpi=Math.min(minDpi,c.dpi);
-  if(each&&c.ppm)addBar(c.cx,c.y+ch-barH+1.1,c.scale*c.ppm,cw);
+  c.dpi=25.4/c.scale/art.ratio;minDpi=Math.min(minDpi,c.dpi);
+  if(each&&c.ppm)addBar(c.cx,c.y+ch-barH/2,c.scale*c.ppm,cw,i);
  });
- if(common)addBar(W/2,H-pad-barH+1.1,mmPerCm,(W-2*pad)*.52);
- if(minDpi+.01<cfg.dpi)warnings.push('La pieza de menor resolución aporta '+Math.floor(minDpi)+' ppp efectivos. Ampliar los píxeles no recupera detalle.');
+ if(common)addBar(W/2,H-pad-barH/2,mmPerCm,(W-2*pad)*.51,-1);
+ if(minDpi+.01<cfg.dpi)warnings.push('La pieza de menor resolución aporta '+Math.floor(minDpi)+' ppp efectivos. Aumentar los píxeles no recupera detalle.');
  const missing=ppm.filter(v=>!v).length;
  if(each&&missing)warnings.push(missing+' imagen(es) sin calibrar se exportarán sin barra.');
- return {W,H,pt,cells,bars,minDpi,error,warnings,cols,rows}
+ return attachLayers({W,H,pt,cells,bars,minDpi,error,warnings,cols,rows})
+}
+// La distancia calibrada va del extremo izquierdo al derecho. Nunca se estira una escala en forma independiente.
+function scaleInk(g,len,t,size,style,n,fg,bg,family){
+ const h=size*.54*art.thick,x=-len/2,y=-size*.65-h/2,d=len/n;
+ g.save();g.fillStyle=fg;g.strokeStyle=fg;g.lineWidth=Math.min(.13*size,d*.15);g.lineCap='butt';
+ const rect=(a,b,w,l)=>g.fillRect(a,b,w,l);
+ const border=(a,b,w,l)=>{const p=g.lineWidth/2;g.strokeRect(a+p,b+p,w-2*p,l-2*p)};
+ if(style==='numeric'||style==='survey'){
+  g.fillStyle=bg;rect(x,y,len,h);g.fillStyle=fg;
+  const every=style==='numeric'?n:2;
+  for(let j=0;j<every;j+=2)rect(x+j*len/every,y,len/every,h);
+  g.lineWidth=Math.min(.064*size,d*.15);border(x,y,len,h);
+  if(style==='survey'){
+   for(let j=0;j<n;j++){
+    g.fillStyle=j%2?fg:bg;
+    rect(x+j*len/n*.5,y+h*.5,len/n*.5,h*.5)
+   }
+   g.fillStyle=fg;border(x,y,len,h)
+  }
+  g.fillStyle=fg;
+  const sz=size*.89;
+  if(len>size*(t.length*.56+1.55)){
+   g.font='500 '+sz+'px "'+family+'"';g.textBaseline='middle';
+   g.textAlign='left';g.fillText('0',x,size*.51);g.textAlign='right';g.fillText(t,-x,size*.51);
+   const quantity=Number(t.split(' ')[0].replace(',','.'));
+   const labels=Array.from({length:every-1},(_,k)=>nice((k+1)*quantity/every,3));
+   const maxWidth=Math.max(...labels.map(l=>g.measureText(l).width));
+   if(d>maxWidth*1.25&&d>g.measureText(t).width+maxWidth*.5+size*.44&&style==='numeric'&&quantity/every>=.001){
+    g.textAlign='center';labels.forEach((l,j)=>g.fillText(l,x+(j+1)*d,size*.51))
+   }
+   g.restore();return
+  }
+ }else if(style==='blocks'||style==='chess'){
+  g.fillStyle=bg;rect(x,y,len,h);g.fillStyle=fg;
+  const rows=style==='chess'?2:1;
+  for(let i=0;i<n;i++)rect(x+i*d,y+((rows===2?i%2:0)*h/rows),d,h/rows);
+  if(rows===1){g.fillStyle=bg;for(let i=1;i<n;i+=2)rect(x+i*d,y,d,h);g.fillStyle=fg}
+  g.lineWidth=Math.min(.066*size,d*.15);border(x,y,len,h)
+ }else if(style==='rules'){
+  const pen=Math.min(.078*size*art.thick,d*.18);
+  rect(x,y+h-pen,len,pen);
+  for(let i=0;i<=n;i++){const tall=i===0||i===n||i*2===n?h*1.27:h*.68;rect(x+clamp(i*d-pen/2,0,len-pen),y+h-tall,pen,tall)}
+ }else if(style==='twin'){
+  g.lineWidth=.074*size;border(x,y+h*.05,len,h*.89);rect(x,y+h*.38,len,h*.24)
+ }else if(style==='classic'){
+  const pen=.095*size*art.thick;rect(x,y+h*.44,len,pen);rect(x,y-h*.1,pen,h*1.2);rect(-x-pen,y-h*.1,pen,h*1.2);
+  if(n%2===0)rect(-pen*.42,y+h*.17,pen*.84,h*.67)
+ }else rect(x,y+h*.15,len,h*.68);
+ g.fillStyle=fg;g.font='500 '+size+'px "'+family+'"';g.textAlign='center';g.textBaseline='middle';g.fillText(t,0,size*.49);g.restore()
+}
+function styleSamples(){
+ const grid=$('styleGrid');grid.replaceChildren();
+ for(const [code,name] of Object.entries(styles)){
+  const b=document.createElement('button'),can=canvas(274,95),g=can.getContext('2d');
+  g.translate(137,47);const white=art.scaleColor==='#ffffff';
+  if(white){g.fillStyle='#182b2a';g.fillRect(-137,-47,274,95)}
+  scaleInk(g,208,'5 cm',33,code,art.division,art.scaleColor==='auto'?'#182b2a':art.scaleColor,white?'#182b2a':'#fff','Arial');
+  b.append(can,document.createTextNode(name));b.dataset.style=code;b.onclick=()=>changeArt('style',code);grid.append(b)
+ }
 }
 function sheetStart(c,L,w,h,jpg){
- c.width=w;c.height=h;const g=c.getContext('2d');
+ c.width=w;c.height=h;const g=c.getContext('2d'),a=L.view;
  if(!g)throw Error('Memoria insuficiente para crear la lámina.');
- g.scale(w/L.W,h/L.H);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+ g.scale(w/a.w,h/a.h);g.translate(-a.x,-a.y);
+ g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
  const bg={white:'#fff',black:'#121414',gray:'#e6e7e7',clear:jpg?'#fff':null}[cfg.back];
  if(bg){g.fillStyle=bg;g.fillRect(0,0,L.W,L.H)}
- g.fillStyle=cfg.back==='black'?'#fff':'#101414';
- g.textAlign='center';g.textBaseline='middle';
- return g
+ g.fillStyle=L.ink;g.textAlign='center';g.textBaseline='middle';return g
 }
 function place(g,c,i,img,full=false){
  const it=items[i];g.save();g.translate(c.cx,c.cy);g.rotate(it.angle*Math.PI/180);
  const w=it.box[2]*c.scale,h=it.box[3]*c.scale;
- if(full)g.drawImage(img,...it.box,-w/2,-h/2,w,h);
- else g.drawImage(img,-w/2,-h/2,w,h);
+ if(full)g.drawImage(img,...it.box,-w/2,-h/2,w,h);else g.drawImage(img,-w/2,-h/2,w,h);
  g.restore()
 }
 function annotate(g,L){
- if(cfg.labels!=='off'){
-  g.font='bold '+L.pt+'px "'+cfg.font+'"';
-  L.cells.forEach((c,i)=>g.fillText(ref(i),c.x+L.pt*.56,c.y+L.pt*.56,c.cw))
- }
- for(const b of L.bars){
-  g.font=b.fontSize+'px "'+cfg.font+'"';
-  g.fillRect(b.cx-b.len/2,b.y,b.len,.43);
-  for(const z of [-1,1])g.fillRect(b.cx+z*b.len/2-.16,b.y-.68,.32,1.8);
-  g.fillText(b.text,b.cx,b.y+1.48+b.fontSize/2)
+ for(const a of L.layers){
+  if(a.kind==='piece')continue;
+  g.save();g.translate(a.x,a.y);g.textAlign='center';g.textBaseline='middle';
+  const plate=color=>{g.fillStyle=color;g.fillRect(-a.w/2,-a.h/2,a.w,a.h)};
+  if(a.kind==='bar'){
+   const ink=art.scaleColor==='auto'?(art.contrast?'#141817':L.ink):art.scaleColor;
+   if(art.contrast)plate('#fff');
+   scaleInk(g,a.b.len,a.b.text,a.b.fontSize,art.style,art.division,ink,ink==='#fff'||ink==='#ffffff'?'#121414':'#fff',cfg.font)
+  }else if(a.kind==='label'){
+   let ink=L.ink;
+   if(art.badge==='box'){plate('#fff');ink='#121414'}
+   else if(art.badge==='solid'){plate('#131716');ink='#fff'}
+   else if(art.badge==='dot'){
+    g.fillStyle=L.ink;g.beginPath();g.arc(0,0,a.w/2,0,Math.PI*2);g.fill();ink=cfg.back==='black'?'#121414':'#fff'
+   }
+   g.fillStyle=ink;g.font=a.f;g.fillText(a.text,0,L.pt*.035)
+  }else{
+   const t=a.t;if(t.back)plate('#fff');g.fillStyle=t.color;g.font=fontFor(t);g.textAlign=t.align;
+   const x=(t.align==='left'?-1:t.align==='right'?1:0)*(a.w/2-.325*a.a);
+   a.lines.forEach((s,i)=>g.fillText(s,x,(i-(a.lines.length-1)/2)*a.a*1.21))
+  }
+  g.restore()
  }
 }
 function fitSheet(){
  if(!layout||layout.error)return;
- const d=$('desk'),f=$('sheetFrame'),s=Math.min(Math.max(110,d.clientWidth-48)/layout.W,Math.max(100,d.clientHeight-54)/layout.H)*zoom;
- f.style.width=(layout.W*s)+'px';f.style.height=(layout.H*s)+'px';msg('zoomVal',zoom===1?'Ajustar':Math.round(zoom*100)+' %')
+ const d=$('desk'),f=$('sheetFrame'),a=layout.view;
+ const s=Math.min(Math.max(100,d.clientWidth-46)/a.w,Math.max(95,d.clientHeight-50)/a.h)*zoom;
+ f.style.width=(a.w*s)+'px';f.style.height=(a.h*s)+'px';msg('zoomVal',zoom===1?'Ajustar':Math.round(zoom*100)+' %');
+ if(cropDraft)paintCrop()
+}
+function syncArt(){
+ for(const key of ['anchor','badge','style'])for(const b of $$('[data-'+key+']'))b.setAttribute('aria-pressed',b.dataset[key]===art[key]);
+ $('thick').value=art.thick;$('scaleColor').value=art.scaleColor;$('division').value=art.division;$('units').value=art.units;$('contrast').checked=art.contrast;
+ hide('fullAgain',!art.cut||!!cropDraft);hide('cropBar',!cropDraft);hide('context',!!cropDraft);
+ $('cropFig').setAttribute('aria-pressed',!!cropDraft);
+ hide('cropOverlay',!cropDraft);
+ $('newTxt').disabled=$('moreText').disabled=$('cropFig').disabled=!items.length;
+ $('centerAll').disabled=!items.length;
+ historyUI();
 }
 function render(){
  const n=items.length;hide('blank',!!n);hide('sheetFrame',!n);hide('hoverCell');
- $('export').disabled=$('save').disabled=$('caption').disabled=!n;
- const [w,h]=outputSize();
- msg('sheetDim',nice(cfg.width)+' × '+nice(cfg.height)+' cm  ·  '+w+' × '+h+' px');
+ $('export').disabled=$('save').disabled=$('caption').disabled=!n||!!cropDraft;
+ const [w,h]=outputSize(),out=actual().map(k=>nice(k,2)).join(' × ')+' cm';
+ msg('sheetDim',out+'  ·  '+w+' × '+h+' px');msg('finalMeasure',out);
  const count=items.filter(it=>metrics(it)>0).length;
  $('copyCal').disabled=n<2||!metrics(items[selected]||{});
  $$('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===cfg.mode);b.disabled=b.dataset.mode==='same'&&(!n||count!==n)});
  hide('barField',cfg.mode==='off');
- msg('modeInfo',n?(count+' de '+n+' calibradas. '+(cfg.mode==='same'?'Las piezas conservan su proporción real.':cfg.mode==='off'?'Cada imagen se ajusta a su celda.':count===n?'Cada pieza tiene su propia barra.':'Calibrá todas para usar escala común.')):'Calibrá las imágenes para calcular sus barras de escala.');
- layout=n?buildLayout():null;
- $('quality').className='';msg('quality','');
+ msg('modeInfo',n?(count+' de '+n+' calibradas. '+(cfg.mode==='same'?'Las piezas conservan su proporción real.':cfg.mode==='off'?'Cada imagen se ajusta a su celda.':count===n?'Cada pieza tiene su propia barra.':'Calibrá todas para usar escala común.')):'Calibrá las imágenes para calcular sus barras.');
+ syncArt();layout=n?buildLayout():null;
+ $('quality').className='';msg('quality','');updateJournal();
  if(!n)return;
  const big=w*h>50000000||Math.max(w,h)>15000;
  const error=layout.error||(big?'Salida demasiado grande. Reducí los cm o los ppp.':'');
  if(error){$('quality').className='warn';msg('quality',error);$('export').disabled=true}
- if(layout.error){hide('sheetFrame');return}
+ if(layout.error){hide('sheetFrame');$('cropFig').disabled=true;return}
  if(!error){
   const low=layout.minDpi+.01<cfg.dpi;
-  msg('quality',low?'Mínimo efectivo · '+Math.floor(layout.minDpi)+' ppp':cfg.dpi+' ppp · Resolución suficiente');
+  msg('quality',low?'Mínimo efectivo · '+Math.floor(layout.minDpi)+' ppp':cfg.dpi+' ppp');
   $('quality').className=low?'warn':''
  }
- const f=Math.min(2200/layout.W,1750/layout.H);
- const g=sheetStart($('plate'),layout,Math.round(layout.W*f),Math.round(layout.H*f),false);
+ preview();fitSheet()
+}
+function preview(){
+ const a=layout.view,f=Math.min(2300/a.w,1850/a.h);
+ const g=sheetStart($('plate'),layout,Math.max(1,Math.round(a.w*f)),Math.max(1,Math.round(a.h*f)),false);
  layout.cells.forEach((c,i)=>place(g,c,i,items[i].thumb));annotate(g,layout);
- $('sheetFrame').classList.toggle('transparent',cfg.back==='clear');fitSheet()
+ $('sheetFrame').classList.toggle('transparent',cfg.back==='clear')
+}
+function changeArt(key,value){
+ if(art[key]===value&&key!=='anchor')return;
+ checkpoint();art[key]=value;
+ if(key==='anchor')items.forEach(it=>{if(it.pos)delete it.pos.letter});
+ if(key==='contrast'&&value&&art.scaleColor==='#ffffff')art.scaleColor='auto';
+ if(key==='scaleColor'&&value==='#ffffff')art.contrast=false;
+ if(['division','thick','scaleColor','contrast'].includes(key))styleSamples();
+ dirty();render()
+}
+function showWords(){
+ const list=$('txtList');list.replaceChildren();
+ art.texts.forEach((t,i)=>{
+  const b=document.createElement('button'),span=document.createElement('span');span.textContent=t.words;b.append(span);b.title='Editar texto';b.onclick=()=>wordDialog(i);list.append(b)
+ })
+}
+function wordData(){
+ return {words:$('words').value.trim(),font:$('wordFont').value,size:clamp(+$('wordSize').value,4,72),color:$('wordColor').value,align:$('wordAlign').value,bold:$('wordBold').checked,italic:$('wordItalic').checked,back:$('wordBack').checked}
+}
+function wordPreview(){
+ const t=wordData(),p=$('wordDemo');p.textContent=t.words||'Vista previa';
+ p.style.font=fontFor(t,Math.min(4,105/t.size));p.style.color=t.color;p.style.textAlign=t.align;p.style.background=t.back?'white':''
+}
+function wordDialog(i=-1){
+ if(!items.length||cropDraft)return;
+ wordIndex=i;const t=art.texts[i]||{words:'',font:cfg.font,size:11,color:cfg.back==='black'?'#ffffff':'#172525',align:'center',bold:false,italic:false,back:false};
+ msg('txtH',i<0?'Agregar texto':'Editar texto');hide('deleteTxt',i<0);
+ for(const [k,id] of Object.entries({words:'words',font:'wordFont',size:'wordSize',color:'wordColor',align:'wordAlign',bold:'wordBold',italic:'wordItalic',back:'wordBack'})){
+  $(id)[typeof t[k]==='boolean'?'checked':'value']=t[k];$(id).oninput=wordPreview
+ }
+ wordPreview();$('txtDlg').showModal();$('words').focus()
+}
+$('applyTxt').onclick=()=>{
+ const data=wordData();if(!data.words){$('words').focus();return}
+ if(!$('wordSize').reportValidity())return;
+ checkpoint();data.pos=wordIndex<0?null:art.texts[wordIndex].pos;
+ if(wordIndex<0)art.texts.push(data);else art.texts[wordIndex]=data;
+ $('txtDlg').close();showWords();dirty();render()
+};
+$('deleteTxt').onclick=()=>{checkpoint();art.texts.splice(wordIndex,1);$('txtDlg').close();showWords();dirty();render()};
+$('moreText').onclick=$('newTxt').onclick=()=>wordDialog();
+$('undoFig').onclick=()=>timeTravel(false);$('redoFig').onclick=()=>timeTravel(true);
+$('centerAll').onclick=()=>{checkpoint();items.forEach(it=>it.pos={});art.common=null;dirty();render()};
+$('resetBars').onclick=()=>{checkpoint();items.forEach(it=>{if(it.pos)delete it.pos.bar});art.common=null;dirty();render()};
+for(const k of ['anchor','badge'])$$('[data-'+k+']').forEach(b=>b.onclick=()=>changeArt(k,b.dataset[k]));
+$('thick').onchange=e=>changeArt('thick',Number(e.target.value));$('scaleColor').onchange=e=>changeArt('scaleColor',e.target.value);
+$('units').onchange=e=>changeArt('units',e.target.value);$('division').onchange=e=>changeArt('division',Number(e.target.value));$('contrast').onchange=e=>changeArt('contrast',e.target.checked);
+$$('[data-pane]').forEach(b=>b.onclick=()=>setPane(b.dataset.pane));
+const baseHint='Arrastrá piezas, rótulos y barras. Doble clic para editar.';
+function onPaper(ev){
+ const r=$('plate').getBoundingClientRect(),v=layout.view;
+ return {x:v.x+(ev.clientX-r.left)*v.w/r.width,y:v.y+(ev.clientY-r.top)*v.h/r.height}
+}
+function hitLayer(p){
+ const extra=3*layout.view.w/$('plate').clientWidth;
+ return layout.layers.slice().reverse().find(v=>Math.abs(p.x-v.x)<=v.w/2+extra&&Math.abs(p.y-v.y)<=v.h/2+extra)
+}
+function overlapBox(a){
+ const v=layout.view;
+ return {left:(a.x-v.x-a.w/2)/v.w*100+'%',top:(a.y-v.y-a.h/2)/v.h*100+'%',width:a.w/v.w*100+'%',height:a.h/v.h*100+'%'}
+}
+function outline(a){
+ const h=$('hoverCell');h.hidden=!a;if(!a)return;
+ Object.assign(h.style,overlapBox(a))
+}
+function highlight(i){
+ if(cropDraft||!layout?.layers)return;
+ outline(layout.layers.find(k=>k.kind==='piece'&&k.i===i))
+}
+function positionLayer(a,dx,dy){
+ const {W,H,visible:v}=layout;
+ const x=within(a.x+dx,v.x,v.w,Math.min(a.w,v.w)),y=within(a.y+dy,v.y,v.h,Math.min(a.h,v.h));
+ const pos=[x/W,y/H];
+ if(a.kind==='text')art.texts[a.i].pos=pos;
+ else if(a.kind==='bar'&&a.i<0)art.common=pos;
+ else{
+  const item=items[a.i];item.pos??={};
+  if(a.kind==='piece')item.pos.shift=[drag.prev[0]+(x-a.x)/W,drag.prev[1]+(y-a.y)/H];
+  else if(a.kind==='bar')item.pos.bar=pos;
+  else item.pos.letter=pos
+ }
+}
+function paintCrop(){
+ if(!cropDraft||!layout||layout.error)return;
+ const c=$('cropOverlay'),w=c.clientWidth,h=c.clientHeight;
+ if(!w||!h)return;
+ c.width=w*2;c.height=h*2;const g=c.getContext('2d');g.scale(2,2);
+ const [x,y,a,b]=cropDraft.map((v,i)=>v*(i%2?h:w));
+ g.fillStyle='rgba(9,30,29,.56)';g.fillRect(0,0,w,h);g.clearRect(x,y,a,b);
+ g.strokeStyle='#11756c';g.lineWidth=1.8;g.strokeRect(x+1,y+1,a-2,b-2);
+ g.strokeStyle='rgba(44,112,101,.5)';g.lineWidth=.65;
+ for(let i=1;i<=2;i++){
+  g.beginPath();g.moveTo(x+i*a/3,y);g.lineTo(x+i*a/3,y+b);g.moveTo(x,y+i*b/3);g.lineTo(x+a,y+i*b/3);g.stroke()
+ }
+ g.fillStyle='#fff';g.strokeStyle='#0e6158';g.lineWidth=1.7;
+ for(let u=0;u<3;u++)for(let v=0;v<3;v++)if(u!==1||v!==1){
+  const xx=clamp(x+a*u/2,5,w-5)-4,yy=clamp(y+b*v/2,5,h-5)-4;
+  g.fillRect(xx,yy,8,8);g.strokeRect(xx,yy,8,8)
+ }
+ msg('cropMsg',nice(cropDraft[2]*cfg.width*art.ratio)+' × '+nice(cropDraft[3]*cfg.height*art.ratio)+' cm · Arrastrá los bordes o trazá un marco nuevo.')
+}
+function cropHandle(p){
+ const [x,y,w,h]=cropDraft,X=p.x/layout.W,Y=p.y/layout.H;
+ const sx=11/$('plate').clientWidth,sy=11/$('plate').clientHeight;
+ const col=Math.abs(X-x)<sx?'w':Math.abs(X-x-w)<sx?'e':'',row=Math.abs(Y-y)<sy?'n':Math.abs(Y-y-h)<sy?'s':'';
+ const on=Y>=y-sy&&Y<=y+h+sy&&X>=x-sx&&X<=x+w+sx;
+ return on&&row+col?row+col:'new'
+}
+function cropMove(p){
+ const {start,handle,origin}=drag;
+ const X=clamp(p.x/layout.W,0,1),Y=clamp(p.y/layout.H,0,1);
+ let [l,t,w,h]=origin,r=l+w,b=t+h;
+ if(handle==='new'){
+  l=start.x/layout.W;t=start.y/layout.H;r=X;b=Y
+ }else{
+  if(handle.includes('w'))l=X;if(handle.includes('e'))r=X;
+  if(handle.includes('n'))t=Y;if(handle.includes('s'))b=Y
+ }
+ if(Math.abs(r-l)>.015&&Math.abs(b-t)>.015){
+  cropDraft=[Math.max(0,Math.min(l,r)),Math.max(0,Math.min(t,b)),Math.abs(r-l),Math.abs(b-t)];paintCrop()
+ }
+}
+function toggleCrop(start){
+ drag=null;cropDraft=start?(art.cut?[...art.cut]:[0,0,1,1]):null;
+ for(const el of $$('aside,header,#toolsFig'))el.inert=start;
+ $('plate').style.cursor=start?'crosshair':'default';msg('how',baseHint);
+ render()
+}
+$('cropFig').onclick=()=>toggleCrop(true);$('stopCrop').onclick=()=>toggleCrop(false);
+$('uncrop').onclick=()=>{cropDraft=[0,0,1,1];paintCrop()};
+$('snug').onclick=()=>{
+ const q=layout.layers,dx=1.4;
+ const x=Math.max(0,Math.min(...q.map(a=>a.x-a.w/2))-dx),y=Math.max(0,Math.min(...q.map(a=>a.y-a.h/2))-dx);
+ const r=Math.min(layout.W,Math.max(...q.map(a=>a.x+a.w/2))+dx),b=Math.min(layout.H,Math.max(...q.map(a=>a.y+a.h/2))+dx);
+ cropDraft=[x/layout.W,y/layout.H,(r-x)/layout.W,(b-y)/layout.H];paintCrop()
+};
+$('keepCrop').onclick=()=>{
+ const previous=art.cut;art.cut=cropDraft[2]>.99999&&cropDraft[3]>.99999?null:[...cropDraft];
+ const check=buildLayout();const cut=art.cut;art.cut=previous;
+ if(check.error||!check.cells.some(c=>c.show)){alert(check.error||'El recorte debe incluir al menos una imagen.');return}
+ checkpoint();art.cut=cut;dirty();toggleCrop(false);if(check.warnings.length)toast(check.warnings[0])
+};
+$('fullAgain').onclick=()=>{checkpoint();art.cut=null;dirty();render()};
+const plate=$('plate');
+plate.onpointerdown=ev=>{
+ if(ev.button!==0||drag||!layout?.layers)return;
+ const start=onPaper(ev);plate.setPointerCapture(ev.pointerId);
+ if(cropDraft){drag={start,handle:cropHandle(start),origin:[...cropDraft]};return}
+ const a=hitLayer(start);if(!a)return;
+ if(a.i>=0&&a.kind!=='text')select(a.i);
+ const prev=a.kind==='piece'?(moveOf(items[a.i]).shift||[0,0]):null;
+ drag={start,a,prev,moved:false};outline(a)
+};
+plate.onpointermove=ev=>{
+ if(!layout?.layers)return;
+ const p=onPaper(ev);
+ if(cropDraft){
+  if(drag)cropMove(p);
+  else{const h=cropHandle(p);plate.style.cursor=h==='new'?'crosshair':h+'-resize'}
+  return
+ }
+ if(!drag){
+  const a=hitLayer(p);outline(a);plate.style.cursor=a?'grab':'default';
+  msg('how',a?({text:'Texto · Arrastrá para mover o hacé doble clic para editar.',piece:'Imagen · Arrastrá para mover o hacé doble clic para editar.',bar:'Escala · Arrastrá para mover. Doble clic para elegir estilo.',label:'Rótulo · Arrastrá para ubicarlo libremente.'})[a.kind]:baseHint);
+  return
+ }
+ const {start,a}=drag,dx=p.x-start.x,dy=p.y-start.y;
+ if(!drag.moved&&Math.hypot(dx,dy)*plate.clientWidth/layout.view.w<3)return;
+ if(!drag.moved){checkpoint();dirty();drag.moved=true}
+ plate.style.cursor='grabbing';positionLayer(a,dx,dy);
+ if(!redraw)redraw=requestAnimationFrame(()=>{redraw=0;if(!drag?.a)return;layout=buildLayout();preview();outline(layout.layers.find(b=>b.kind===a.kind&&b.i===a.i))})
+};
+function finishDrag(){
+ if(!drag)return;
+ if(redraw){cancelAnimationFrame(redraw);redraw=0}
+ const moved=drag.moved;drag=null;
+ if(moved)render();plate.style.cursor=cropDraft?'crosshair':'grab'
+}
+plate.onpointerup=plate.onpointercancel=finishDrag;
+plate.onpointerleave=()=>{if(!drag){hide('hoverCell');msg('how',baseHint)}};
+plate.ondblclick=e=>{
+ if(cropDraft)return;const a=hitLayer(onPaper(e));if(!a)return;
+ if(a.kind==='piece')openEdit(a.i);
+ else if(a.kind==='text')wordDialog(a.i);
+ else setPane(a.kind==='bar'?'scales':'design')
+};
+
+// Perfiles portátiles. La interpretación es local, con reglas explícitas y campos editables.
+const uba={name:'Arqueología · UBA',source:'https://revistascientificas.filo.uba.ar/index.php/Arqueologia/Directrices3',text:'Figuras fotográficas en JPG, mínimo 300 dpi reales. Caja máxima de 16 cm de ancho y 21 cm de alto. Cada archivo admite hasta 2 MB. En figuras compuestas usar letras mayúsculas. Epígrafes separados en Word, hasta 500 caracteres por epígrafe, incluidos espacios. Para mapas y planos revisar la escala, el norte y el mapa de ubicación. La revista puede pedir las partes individuales. Consulta del 13/12/2026.',w:16,h:21,dpi:300,fmt:'jpeg',mb:2,labels:'abc',max:500,pt:0,font:'',separate:true};
+const profileKey='latdaa.lamina.perfiles.v2',fonts=['Arial','Georgia','Times New Roman','Verdana'];
+const jFields={name:'jName',source:'jLink',text:'jText',w:'jW',h:'jH',dpi:'jDpi',fmt:'jFmt',mb:'jMb',labels:'jLabels',max:'jMax',pt:'jPt',font:'jFont',separate:'jSeparate'};
+let profiles=[],localOK=true,editingName='',interpreted='',lastExport=null;
+function cleanProfile(p){
+ const clean={};
+ for(const key of Object.keys(jFields)){
+  let v=p[key];const f=$(jFields[key]);
+  if(f.type==='checkbox')v=!!v;
+  else if(f.type==='number'){
+   v=Number(v)||0;
+   if(v&&(v<Number(f.min)||v>Number(f.max)||!Number.isFinite(v)))throw Error('Verificá el campo '+f.parentElement.firstChild.textContent+'.')
+  }else{
+   v=String(v||'').trim().slice(0,f.maxLength>0?f.maxLength:40000);
+   if(f.tagName==='SELECT'&&!Array.from(f.options).some(o=>o.value===v))throw Error('Valor editorial no válido.')
+  }
+  clean[key]=v
+ }
+ if(!clean.name)throw Error('Falta el nombre de la revista.');
+ return clean
+}
+function standard(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
+function interpretRules(raw){
+ const s=standard(raw).replace(/(\d)\s*,\s*(?=\d)/g,'$1.').replace(/\b(puntos|pixeles) por pulgada\b/g,'ppp').replace(/\bcentimetros?\b/g,'cm').replace(/\bmilimetros?\b/g,'mm').replace(/\b(pulgadas?|inches)\b/g,'in');
+ const guesses={w:[],h:[],mb:[],dpi:[],max:[],fmt:[],pt:[],labels:[],font:[]},notes=[];
+ function push(k,v){if(v&&!guesses[k].includes(v))guesses[k].push(v)}
+ const cm=(n,u)=>Number((Number(n)*(u==='mm'?.1:u==='in'?2.54:1)).toFixed(5));
+ const pairs=/(\d+(?:\.\d+)?)\s*(cm|mm|in)?\s*[x×✕*]\s*(\d+(?:\.\d+)?)\s*(cm|mm|in)\b/g;
+ for(const m of s.matchAll(pairs)){
+  const reverse=/alto\s*(?:x|×|por)\s*ancho/.test(s.slice(Math.max(0,m.index-32),m.index+m[0].length+32));
+  push(reverse?'h':'w',cm(m[1],m[2]||m[4]));push(reverse?'w':'h',cm(m[3],m[4]))
+ }
+ 
+ for(const m of s.matchAll(/(\d+(?:\.\d+)?)\s*(cm|mm|in)\b(?!\s*[x×✕*])/g)){
+  const before=s.slice(Math.max(0,m.index-45),m.index),after=s.slice(m.index+m[0].length);
+  if(/[x×✕*]\s*$/.test(before)&&/\d\s*(?:cm|mm|in)?\s*[x×✕*]\s*$/.test(before))continue;
+  const axis=after.match(/^\s*(?:de |en |del |maximo de )?(ancho|anchura|alto|altura|width|height|high|wide)\b/)||before.match(/(ancho|anchura|alto|altura|width|height|high|wide)\b[^\d,;.]{0,30}$/);
+  if(axis)push(/ancho|anchura|width|wide/.test(axis[1])?'w':'h',cm(m[1],m[2]));
+ }
+ for(const m of s.matchAll(/(\d{2,4})\s*(?:dpi|ppp|ppi)\b/g))push('dpi',Number(m[1]));
+ for(const m of s.matchAll(/(\d+(?:\.\d+)?)\s*(mb|kb|megabytes?|kilobytes?|megas?)\b/g))push('mb',Number(m[1])*(m[2].startsWith('k')?.001:1));
+ for(const m of s.matchAll(/(\d+)\s*(?:caracteres|characters|signos)\b/g)){
+  if(/epigraf|leyenda|pie de (?:figura|foto)|caption/.test(s.slice(Math.max(m.index-180,0),m.index+72)))push('max',Number(m[1]))
+ }
+ for(const m of s.matchAll(/\b(jpe?g|png|tiff?)\b/g)){
+  const neg=s.slice(Math.max(0,m.index-42),m.index);
+  if(/(?:no se (?:aceptan|admiten|aceptaran)|evitar|excepto|excluye|no utilizar|not accepted)[\s:]*$/.test(neg))continue;
+  push('fmt',m[1].startsWith('j')?'jpeg':m[1].startsWith('t')?'tiff':'png')
+ }
+ if(/\bmayusculas?\b|\bupper\s?case\b|\bcapital letters\b/.test(s)||/\bA[\s,;]+B[\s,;]+C\b/.test(raw))push('labels','abc');
+ if(/\bminusculas?\b|\blower\s?case\b/.test(s)||/\ba,\s*b,\s*c\b/.test(raw))push('labels','lower');
+ if(/(?:rotulos|paneles|partes|subfiguras|imagenes|componentes|referencias)[^.;]{0,35}(?:numeros|numerales|digits|numbers)/.test(s))push('labels','num');
+ for(const font of fonts)if(s.includes(font.toLowerCase()))push('font',font);
+ for(const m of s.matchAll(/(\d+(?:\.\d+)?)\s*(?:pts?\.?|puntos?|points?)\b/g))if(Number(m[1])<=72)push('pt',Number(m[1]));
+ const fields={separate:/(?:epigrafe|leyenda|caption|pie de figura).{0,130}(?:separad|aparte|separate|archivo de texto)|(?:separad|aparte|separate).{0,45}(?:epigrafe|leyenda|caption)/.test(s)};
+ const names={w:'ancho',h:'alto',dpi:'resolución',mb:'peso',max:'extensión del epígrafe',labels:'rótulos',fmt:'formato',pt:'tamaño de letra',font:'tipografía'};
+ for(const [k,arr] of Object.entries(guesses)){
+  fields[k]=arr.length===1?arr[0]:'';
+  if(arr.length>1)notes.push('Hay alternativas para '+names[k]+' ('+arr.join(', ')+'). Elegí la aplicable.')
+ }
+ if(/(?:\bminim[oa]|at least)[^.;]{0,25}\d+\s*(cm|mm)\b/.test(s))notes.push('Verificá los mínimos de tamaño. Los campos de dimensiones son topes.');
+ if(/grises|grayscale|cmyk|tiff?|vectori|mapas|anoni|norte|por columna|dos columnas|pixel[e]?s?\b/.test(s))notes.push('Revisá las condiciones específicas que no estén en los campos.');
+ return {fields,notes}
+}
+function listProfiles(){
+ const list=[uba,...profiles];if(art.journal&&!list.some(p=>p.name===art.journal.name))list.push(art.journal);
+ return list
+}
+function loadProfiles(){
+ try{const v=localStorage.getItem(profileKey);if(v)profiles=JSON.parse(v).map(cleanProfile)}catch{localOK=false}
+}
+function persist(){
+ try{localStorage.setItem(profileKey,JSON.stringify(profiles));localOK=!!localStorage.getItem(profileKey)}catch{localOK=false}
+}
+function brief(p){
+ return [p.w||p.h?(p.w||'–')+' × '+(p.h||'–')+' cm':'',p.dpi?p.dpi+' ppp':'',p.fmt==='jpeg'?'JPG':p.fmt.toUpperCase(),p.mb?p.mb+' MB':''].filter(Boolean).join(' · ')||'Revisión manual'
+}
+function fillProfiles(){
+ const menu=$('pickJournal'),box=$('savedJournals');menu.replaceChildren(new Option('Sin perfil',''));box.replaceChildren();
+ for(const p of listProfiles()){
+  menu.add(new Option(p.name,p.name));
+  const b=document.createElement('button'),name=document.createElement('span'),desc=document.createElement('small');
+  name.textContent=p.name;desc.textContent=brief(p);b.append(name,desc);b.onclick=()=>setJournal(p);box.append(b)
+ }
+ menu.value=art.journal?.name||'';
+ msg('persistNote',localOK?'Se guardan en este navegador y en esta ruta. Respaldá tus perfiles para pasarlos a otro equipo o versión.':'El navegador no permite guardar perfiles en esta ruta. Usá Respaldar antes de cerrar.')
+}
+function journalEditor(p=null){
+ editingName=p?.name||'';interpreted=p?.text||'';
+ for(const [k,id] of Object.entries(jFields)){
+  const f=$(id);if(k==='separate')f.checked=!!p?.[k];else f.value=p?.[k]||''
+ }
+ if(p?.name===uba.name)$('jName').value=uba.name+' · copia';
+ msg('parseInfo',p?'Podés editar los campos detectados.':'');msg('parseWarnings',p?.name===uba.name?'El perfil de la UBA se conserva. Tus cambios se guardan como una copia.':'');
+ $('journalDlg').showModal();$('jName').focus()
+}
+function interpretIntoForm(){
+ const s=$('jText').value;
+ if(!s.trim()){msg('parseWarnings','Pegá el apartado de figuras o completá las condiciones a mano.');return}
+ const {fields,notes}=interpretRules(s);
+ for(const [k,v] of Object.entries(fields)){
+  const el=$(jFields[k]);if(k==='separate')el.checked=v;else el.value=v
+ }
+ interpreted=s;const n=Object.values(fields).filter(Boolean).length;
+ msg('parseInfo',n+' condiciones identificadas · verificá los campos.');
+ msg('parseWarnings',notes.join(' ')||(!n?'Sin coincidencias seguras. Completá los campos manualmente.':''))
+}
+$('interpret').onclick=interpretIntoForm;
+$('jText').onpaste=()=>setTimeout(interpretIntoForm,0);
+$('addJournal').onclick=()=>journalEditor();
+$('editJournal').onclick=()=>journalEditor(art.journal);
+$('storeJournal').onclick=()=>{
+ if($('jText').value.trim()&&$('jText').value!==interpreted){interpretIntoForm();msg('parseInfo','Texto actualizado. Revisá los campos y volvé a guardar.');return}
+ const p={};
+ for(const [k,id] of Object.entries(jFields)){const el=$(id);if(!el.reportValidity())return;p[k]=k==='separate'?el.checked:el.value}
+ try{
+  const j=cleanProfile(p);
+  if(j.name===uba.name)throw Error('Elegí otro nombre para mantener el perfil incluido.');
+  const at=profiles.findIndex(a=>a.name===j.name);
+  if(at!==-1&&editingName!==j.name&&!confirm('¿Reemplazar el perfil guardado con este nombre?'))return;
+  if(at<0)profiles.push(j);else profiles[at]=j;
+  $('journalDlg').close();persist();setJournal(j);
+  toast(localOK?'Perfil guardado y aplicado.':'Perfil aplicado en esta sesión. Hacé un respaldo.')
+ }catch(e){alert(e.message)}
+};
+$('delJournal').onclick=()=>{
+ const p=art.journal;
+ if(!p||p.name===uba.name||!confirm('¿Quitar el perfil «'+p.name+'» de este navegador?'))return;
+ profiles=profiles.filter(t=>t.name!==p.name);persist();setJournal(null)
+};
+$('pickJournal').onchange=e=>setJournal(listProfiles().find(p=>p.name===e.target.value)||null);
+$('applyJournal').onclick=()=>setJournal(art.journal);
+$('profileFoot').onclick=()=>setPane('journals');
+$('backProfiles').onclick=()=>saveAs(new Blob([JSON.stringify({lamina:2,profiles:listProfiles()},null,2)],{type:'application/json'}),'Lamina-revistas.json');
+$('readProfiles').onclick=()=>$('profileFile').click();
+$('profileFile').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{
+  if(f.size>10000000)throw Error();
+  const doc=JSON.parse(await f.text());if(doc.lamina!==2||!Array.isArray(doc.profiles))throw Error();
+  const values=doc.profiles.map(cleanProfile).filter(p=>p.name!==uba.name);
+  let n=0;
+  for(const p of values)if(!profiles.some(a=>a.name===p.name)){profiles.push(p);n++}
+  persist();fillProfiles();updateJournal();toast(n+' perfiles nuevos. Se conservaron los que ya tenían ese nombre.')
+ }catch{alert('Elegí un respaldo de revistas de LÁMINA en formato JSON.')}
+};
+function setJournal(p){
+ checkpoint();art.journal=p?structuredClone(p):null;
+ const edits=[];art.ratio=1;
+ if(p){
+  const [w,h]=actual();let k=Math.min(1,p.w?p.w/w:1,p.h?p.h/h:1);
+  if(k<.999999)edits.push('tamaño de impresión');
+  if(p.fmt==='jpeg'||p.fmt==='png'){
+   $('fmt').value=p.fmt;edits.push(p.fmt==='jpeg'?'JPG':'PNG');
+   if(p.fmt==='jpeg'&&cfg.back==='clear'){cfg.back='white';edits.push('fondo blanco')}
+  }
+  if(p.labels&&p.labels!==cfg.labels){cfg.labels=p.labels;edits.push('rótulos')}
+  if(p.font){cfg.font=p.font;for(const t of art.texts)t.font=p.font;edits.push('fuente')}
+  if(p.pt){
+   cfg.pt=Math.min(22,Math.max(cfg.pt,p.pt));
+   for(const t of art.texts)t.size=Math.max(t.size,p.pt);
+   edits.push('tamaño de letra')
+  }
+  if(p.dpi>cfg.dpi){cfg.dpi=p.dpi<=300?300:p.dpi<=600?600:1200;edits.push('resolución')}
+  const L=items.length?buildLayout():null;
+  if(p.dpi&&L?.minDpi&&L.minDpi/k<p.dpi){
+   const reduced=L.minDpi/p.dpi;
+   if(Math.min(w,h)*reduced>=1&&reduced>=.05){k=reduced;edits.push('reducción para conservar detalle')}
+  }
+  art.ratio=k
+ }
+ lastProfileMessage=edits.length?'Ajustes aplicados · '+edits.join(', ')+'.':p?'Perfil activado. El control se repetirá al exportar.':'';
+ dirty();fillProfiles();sync();setPane('journals')
+}
+function checksFor(p,L){
+ if(!p)return [];
+ const [w,h]=actual(),lines=[],ok=(k,v,t)=>lines.push({k,v,t});
+ if(p.w||p.h)ok('Caja de impresión',(!p.w||w<=p.w+.00001)&&(!p.h||h<=p.h+.00001),nice(w)+' × '+nice(h)+' cm. Máx. '+(p.w||'–')+' × '+(p.h||'–')+' cm');
+ if(p.dpi){
+  const actualDpi=Math.min(cfg.dpi,L?.minDpi||cfg.dpi);
+  ok('Resolución',actualDpi+.001>=p.dpi,'Mín. '+p.dpi+' ppp · '+(L?Math.floor(actualDpi+.001)+' efectivos':'sin fotos'))
+ }
+ if(p.fmt)ok('Archivo',p.fmt===$('fmt').value,p.fmt==='tiff'?'TIFF requiere conversión externa.':(p.fmt==='jpeg'?'JPG':'PNG')+' requerido');
+ if(p.labels&&items.length>1)ok('Rótulos',p.labels===cfg.labels,{abc:'Mayúsculas',num:'Números',lower:'Minúsculas'}[p.labels]);
+ if(p.pt){
+  const min=Math.min(cfg.pt,...art.texts.map(t=>t.size),...(L?.bars||[]).map(b=>b.fontSize*72/25.4))*art.ratio;
+  ok('Tamaño de letra',min+.01>=p.pt,nice(min,1)+' pt efectivos · mín. '+p.pt+' pt')
+ }
+ if(p.font)ok('Tipografía',cfg.font===p.font&&art.texts.every(t=>t.font===p.font),p.font);
+ if(p.mb)ok('Peso',lastExport?lastExport.bytes<=p.mb*1e6:null,(lastExport?nice(lastExport.bytes/1e6,3)+' MB':'Se mide al exportar')+' · máx. '+nice(p.mb,3)+' MB');
+ if(p.max||p.separate){
+  const l=Array.from(makeCaption()).length;
+  ok('Epígrafe',!p.max||l<=p.max,(p.max?l+' de '+p.max+' caracteres. ':'')+(p.separate?'Descargalo por separado.':''))
+ }
+ return lines
+}
+function updateJournal(){
+ const p=art.journal;
+ hide('profileBtns',!p);hide('applyJournal',!p);$('delJournal').disabled=!p||p.name===uba.name;
+ $('pickJournal').value=p?.name||'';
+ $$('[data-pane=journals]')[0].classList.toggle('live',!!p);
+ msg('activeName',p?.name||'Normas editoriales');
+ msg('policyHint',p?(p.name===uba.name?'Perfil para fotografías. En mapas y planos revisá el norte, la escala y el mapa de ubicación.':'Revisá también las pautas que no admiten ajuste automático.'):'Pegá las pautas gráficas o elegí una revista. Al seleccionarla, se aplican las condiciones compatibles.');
+ msg('applyNote',p?lastProfileMessage:'');
+ const container=$('checks');container.replaceChildren();
+ for(const q of checksFor(p,layout)){
+  const el=document.createElement('div');el.className='audit'+(q.v===false?' review':'');
+  const h=document.createElement('strong'),s=document.createElement('small');
+  h.textContent=(q.v===false?'Revisar · ':q.v===null?'Pendiente · ':'✓ ')+q.k;s.textContent=q.t;
+  el.append(h,s);container.append(el)
+ }
 }
 
 // Selección, reordenamiento e importación.
@@ -468,54 +1214,45 @@ function refresh(){
 }
 function move(i,j){
  if(i<0||j<0||i>=items.length||j>=items.length)return;
- items.splice(j,0,items.splice(i,1)[0]);selected=j;dirty();refresh();reveal()
+ checkpoint();items.splice(j,0,items.splice(i,1)[0]);selected=j;dirty();refresh();reveal()
 }
 function reveal(){document.querySelector('.item.active')?.scrollIntoView({block:'nearest'})}
-function highlight(i){
- const c=layout?.cells?.[i];if(!c||layout.error){hide('hoverCell');return}
- const h=$('hoverCell');h.hidden=false;Object.assign(h.style,{left:c.x/layout.W*100+'%',top:c.y/layout.H*100+'%',width:c.cw/layout.W*100+'%',height:c.ch/layout.H*100+'%'})
-}
-function hit(e){
- const rect=$('plate').getBoundingClientRect(),x=(e.clientX-rect.left)*layout.W/rect.width,y=(e.clientY-rect.top)*layout.H/rect.height;
- return layout.cells.findIndex(c=>x>=c.x&&x<c.x+c.cw&&y>=c.y&&y<c.y+c.ch)
-}
-$('plate').onpointermove=e=>{const i=hit(e);highlight(i);$('plate').style.cursor=i>=0?'pointer':'default'};
-$('plate').onpointerleave=()=>hide('hoverCell');
-$('plate').onclick=e=>{const i=hit(e);if(i>=0){select(i);reveal()}};
-$('plate').ondblclick=e=>{const i=hit(e);if(i>=0)openEdit(i)};
+
 $('up').onclick=()=>move(selected,selected-1);$('down').onclick=()=>move(selected,selected+1);
-$('rotate').onclick=()=>{const t=items[selected];t.angle=(t.angle+90)%360;dirty();refresh()};
-$('remove').onclick=()=>{if(confirm('¿Quitar '+items[selected].name+' de la lámina? La foto original se conserva.')){items.splice(selected,1);if(!items.length){demo=false;cfg.mode='each'}dirty();refresh()}};
-$('desc').oninput=e=>{items[selected].desc=e.target.value;dirty()};$('title').oninput=()=>dirty();
+$('rotate').onclick=()=>{checkpoint();const t=items[selected];t.angle=(t.angle+90)%360;dirty();refresh()};
+$('remove').onclick=()=>{if(confirm('¿Quitar '+items[selected].name+' de la lámina? La foto original se conserva.')){checkpoint();items.splice(selected,1);if(!items.length){demo=false;cfg.mode='each'}dirty();refresh()}};
+$('desc').oninput=e=>{items[selected].desc=e.target.value;dirty();updateJournal()};$('title').oninput=()=>{dirty();updateJournal()};
 $('copyCal').onclick=()=>{
  const it=items[selected];
  if(items.some(a=>it.w!==a.w||it.h!==a.h)){alert('La copia en lote requiere imágenes de idéntico tamaño en píxeles. Calibrá por separado.');return}
  if(confirm('Usá esta función solo si todas las fotos tienen la misma relación de píxeles por cm, sin cambios de distancia, focal, plano o tamaño. ¿Reemplazar todas las calibraciones?')){
-  for(const a of items)if(a!==it)a.cal={...structuredClone(it.cal),copied:true};
+  checkpoint();for(const a of items)if(a!==it)a.cal={...structuredClone(it.cal),copied:true};
   dirty();refresh();toast('Calibración replicada. Verificá cada imagen.')
  }
 };
-function sync(){for(const k of Object.keys(defaults()))if($(k))$(k).value=String(cfg[k]);refresh()}
+function sync(){showWords();styleSamples();for(const k of Object.keys(defaults()))if($(k))$(k).value=String(cfg[k]);refresh()}
 for(const k of Object.keys(defaults()))if($(k))$(k).onchange=e=>{
- const f=e.target;
+ const f=e.target;checkpoint();
  if(typeof cfg[k]==='number')cfg[k]=f.value===''?cfg[k]:clamp(Number(f.value),Number(f.min||0),Number(f.max||9999));
  else cfg[k]=f.value;
  f.value=String(cfg[k]);dirty();if(k==='labels')refresh();else render()
 };
-$$('[data-mode]').forEach(b=>b.onclick=()=>{cfg.mode=b.dataset.mode;dirty();render()});
+$$('[data-mode]').forEach(b=>b.onclick=()=>{checkpoint();cfg.mode=b.dataset.mode;dirty();render()});
 new ResizeObserver(fitSheet).observe($('desk'));
 $('minus').onclick=()=>{zoom=Math.max(.4,zoom/1.2);fitSheet()};
 $('plus').onclick=()=>{zoom=Math.min(6,zoom*1.2);fitSheet()};
 $('zoomVal').onclick=()=>{zoom=1;fitSheet()};
 $('help').onclick=()=>$('guide').showModal();
-function replace(list,config,projectName,example=false){
+function replace(list,config,projectName,example=false,artState=fresh(),fmt='png',figNo=1,jpegQ=94){
+ art=artState;past=[];future=[];cropDraft=null;lastProfileMessage='';drag=null;
+ $('fmt').value=fmt;$('figNo').value=figNo;$('jpeg').value=jpegQ;fillProfiles();setPane('design');
  items=list;cfg=config;demo=example;selected=0;zoom=1;$('title').value=projectName;
  dirty(false);sync();$('list').scrollTop=0
 }
 $('new').onclick=()=>{if(canReplace())replace([],defaults(),'Nueva lámina')};
 $('import').onclick=$('start').onclick=()=>$('files').click();
 function importPhotos(files){
- if(!files.length||working)return;
+ if(!files.length||working||cropDraft)return;
  if(demo&&!canReplace())return;
  const inputs=Array.from(files);
  if(inputs.length+(demo?0:items.length)>80){alert('El límite de esta versión es de 80 imágenes por proyecto.');return}
@@ -529,9 +1266,10 @@ function importPhotos(files){
    }catch(e){errors.push(e.message)}
   }
   if(tmp.length){
-   if(demo)replace([],defaults(),'Nueva lámina');
+   if(!demo)checkpoint();
+   if(demo){const profile=art.journal;replace([],defaults(),'Nueva lámina');art.journal=profile;fillProfiles()}
    selected=items.length;items.push(...tmp);if(cfg.mode==='same')cfg.mode='each';
-   dirty();refresh();reveal();
+   dirty();refresh();reveal();if(art.journal){const restorePane=document.querySelector('[data-pane][aria-pressed=true]').dataset.pane;setJournal(art.journal);setPane(restorePane)}
   }
   if(errors.length)alert(errors.join('\n'))
  })
@@ -540,7 +1278,7 @@ $('files').onchange=e=>{importPhotos(e.target.files);e.target.value=''};
 const isFile=e=>e.dataTransfer.types.includes('Files');
 window.ondragover=e=>{if(isFile(e)){e.preventDefault();if(!document.querySelector('dialog[open]'))hide('drop',false)}};
 window.ondragleave=e=>{if(!e.relatedTarget)hide('drop')};
-window.ondrop=e=>{hide('drop');if(!isFile(e))return;e.preventDefault();if(document.querySelector('dialog[open]'))return;
+window.ondrop=e=>{hide('drop');if(!isFile(e))return;e.preventDefault();if(cropDraft)return;if(document.querySelector('dialog[open]'))return;
  const files=e.dataTransfer.files;if(files.length===1&&files[0].name.toLowerCase().endsWith('.lamina'))openProject(files[0]);else importPhotos(files)
 };
 
@@ -737,26 +1475,26 @@ $('applyEd').onclick=()=>{
  updateTolerance();if(ed.marks.length){alert('Fijá la calibración antes de aplicar o cambiá de herramienta para descartar los puntos.');return}
  try{
   const e=ed,t={...e.it,ops:e.ops,crop:e.crop,cal:e.cal};
-  thumbFrom(t,e.m.view,e.m.buf);items[e.i]=t;
+  thumbFrom(t,e.m.view,e.m.buf);checkpoint();items[e.i]=t;
   if(!e.cal&&cfg.mode==='same')cfg.mode='each';
   closeEd();dirty();refresh();toast('Cambios aplicados a la imagen '+ref(selected))
  }catch(error){alert(error.message)}
 };
 
-// Formato .lamina v1. Cabecera, JSON de ajustes y archivos originales concatenados.
-const magic='LAMINA01';
+// Formato .lamina v2, admite la lectura de v1. Cabecera, JSON de ajustes y archivos originales concatenados.
+const magic='LAMINA02';
 function saveProject(){
- if(!items.length)return;
- const data={title:title(),cfg,demo,items:items.map(t=>({
-  name:t.name,desc:t.desc,angle:t.angle,w:t.w,h:t.h,ops:t.ops,crop:t.crop,cal:t.cal,size:t.blob.size,type:t.blob.type
+ if(!items.length||cropDraft)return;
+ const data={title:title(),cfg,demo,art,format:$('fmt').value,figNo:+$('figNo').value,jpegQ:+$('jpeg').value,items:items.map(t=>({
+  name:t.name,desc:t.desc,pos:t.pos||{},angle:t.angle,w:t.w,h:t.h,ops:t.ops,crop:t.crop,cal:t.cal,size:t.blob.size,type:t.blob.type
  }))};
  const json=new TextEncoder().encode(JSON.stringify(data)),length=new DataView(new ArrayBuffer(4));
  if(json.length>48*1024*1024){alert('El registro de trazos es demasiado extenso para un proyecto. Dividí la lámina.');return}
  length.setUint32(0,json.length,true);
  const doc=new Blob([magic,length,json,...items.map(t=>t.blob)],{type:'application/octet-stream'});
- saveAs(doc,fileName()+'.lamina');dirty(false);toast('Descarga del proyecto iniciada · '+nice(doc.size/1048576,1)+' MB')
+ saveAs(doc,fileName()+'-v02.lamina');dirty(false);toast('Descarga del proyecto iniciada · '+nice(doc.size/1048576,1)+' MB')
 }
-function must(ok){if(!ok)throw Error('El archivo está dañado o no corresponde a un proyecto LÁMINA 0.1.')}
+function must(ok){if(!ok)throw Error('El archivo está dañado o no corresponde a un proyecto LÁMINA 0.1 o 0.2.')}
 function checkItem(t){
  const {w,h,ops,crop,cal}=t;const ii=Number.isInteger;
  must(ii(w)&&ii(h)&&w>0&&h>0&&w<=16000&&h<=16000&&w*h<=areaLimit);
@@ -774,7 +1512,7 @@ function checkItem(t){
 function openProject(file){
  if(!file||!canReplace())return;
  work('Abriendo proyecto…',async()=>{
-  const header=await file.slice(0,12).arrayBuffer();must(header.byteLength===12&&new TextDecoder().decode(header.slice(0,8))===magic);
+  const header=await file.slice(0,12).arrayBuffer();must(header.byteLength===12&&['LAMINA01',magic].includes(new TextDecoder().decode(header.slice(0,8))));
   const length=new DataView(header).getUint32(8,true);let offset=12+length;
   must(offset<file.size&&length<=48*1024*1024);
   const doc=JSON.parse(await file.slice(12,offset).text()),list=[],config=defaults();
@@ -787,22 +1525,95 @@ function openProject(file){
    config[key]=val
   }
   for(const t of doc.items){
-   checkItem(t);must(offset+t.size<=file.size);
+   checkItem(t);readPosition(t);must(offset+t.size<=file.size);
    busyNote('Recuperando imagen '+(list.length+1)+' de '+doc.items.length);
    const it={...t,blob:file.slice(offset,offset+t.size,t.type)};
    await prepare(it);must(it.w===t.w&&it.h===t.h);
    list.push(it);offset+=t.size
   }
-  must(file.size===offset);replace(list,config,doc.title,false);toast('Proyecto abierto')
+  must(file.size===offset);replace(list,config,doc.title,false,readArt(doc.art),doc.format==='jpeg'?'jpeg':'png',clamp(+doc.figNo||1,1,9999),clamp(+doc.jpegQ||94,60,100));toast(doc.art?'Proyecto abierto':'Proyecto de LÁMINA 0.1 abierto · guardá una copia nueva')
  })
 }
 $('save').onclick=saveProject;$('open').onclick=()=>$('project').click();
 $('project').onchange=e=>{openProject(e.target.files[0]);e.target.value=''};
-function captionText(){
- const body=items.map((t,i)=>(cfg.labels==='off'?'':ref(i)+') ')+(t.desc.trim()||t.name)).join('. ');
- $('capText').value='Figura '+Math.max(1,Math.floor(Number($('figNo').value)))+'. '+title()+'. '+body.replace(/[.]+$/,'')+'.'
+
+// Documento de epígrafe en OOXML sin bibliotecas externas.
+function docxCaption(text){
+ const escape=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/[\0-\x08\x0b\x0c\x0e-\x1f]/g,'');
+ const entries={
+  '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+  '_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+  'word/document.xml':'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t xml:space="preserve">'+escape(text)+'</w:t></w:r></w:p><w:sectPr/></w:body></w:document>'
+ };
+ const files=[],dirs=[],enc=new TextEncoder();let offset=0,len=0;
+ const le=(a,n,v,k=4)=>new DataView(a.buffer)['setUint'+(8*k)](n,v,true);
+ for(const [key,xml] of Object.entries(entries)){
+  const name=enc.encode(key),body=enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+xml);
+  const h=new Uint8Array(30),d=new Uint8Array(46);
+  le(h,0,0x04034b50);le(h,4,20,2);le(h,12,33,2);le(h,14,crc32(body));le(h,18,body.length);le(h,22,body.length);le(h,26,name.length,2);
+  le(d,0,0x02014b50);le(d,4,20,2);d.set(h.subarray(4),6);le(d,42,offset);
+  files.push(h,name,body);dirs.push(d,name);offset+=h.length+name.length+body.length;len+=d.length+name.length
+ }
+ const end=new Uint8Array(22);le(end,0,0x06054b50);le(end,8,3,2);le(end,10,3,2);le(end,12,len);le(end,16,offset);
+ return new Blob([...files,...dirs,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})
 }
-$('caption').onclick=()=>{captionText();$('capDlg').showModal()};$('figNo').oninput=captionText;
+function makeCaption(){
+ const body=items.map((t,i)=>(cfg.labels==='off'?'':ref(i)+') ')+(t.desc.trim()||t.name)).join('. ');
+ return 'Figura '+Math.max(1,Math.floor(Number($('figNo').value)))+'. '+title()+'. '+body.replace(/[.]+$/,'')+'.'
+}
+function captionText(){
+ const text=makeCaption(),n=Array.from(text).length,max=art.journal?.max;
+ $('capText').value=text;
+ msg('charCount',n+(max?' / '+max:'')+' caracteres'+(max&&n>max?' · Acortá el epígrafe para esta revista.':''));
+ $('charCount').className=max&&n>max?'warn':'help';updateJournal()
+}
+$('docx').onclick=()=>saveAs(docxCaption(makeCaption()),fileName()+'-epigrafe.docx');
+function readArt(v){
+ const a=fresh();if(!v)return a;
+ const pos=p=>p==null||(Array.isArray(p)&&p.length===2&&p.every(t=>Number.isFinite(t)&&Math.abs(t)<10));
+ if(v.cut)must(Array.isArray(v.cut)&&v.cut.length===4&&v.cut.every(n=>Number.isFinite(n)&&n>=0&&n<1.0001)&&v.cut[2]>.01&&v.cut[3]>.01&&v.cut[0]+v.cut[2]<=1.0001&&v.cut[1]+v.cut[3]<=1.0001);
+ must(Number.isFinite(v.ratio)&&v.ratio>0&&v.ratio<=1&&['tl','tr','bl','br'].includes(v.anchor)&&['plain','box','dot','solid'].includes(v.badge));
+ must(Object.hasOwn(styles,v.style)&&[2,4,5,10].includes(v.division)&&['auto','mm','cm'].includes(v.units)&&pos(v.common));
+ must(Array.isArray(v.texts)&&v.texts.length<=1000);
+ for(const t of v.texts)must(typeof t.words==='string'&&t.words.length<=500&&fonts.includes(t.font)&&Number.isFinite(t.size)&&t.size>=4&&t.size<=72&&/^#[a-f0-9]{6}$/i.test(t.color)&&['left','right','center'].includes(t.align)&&pos(t.pos));
+ for(const k of Object.keys(a))if(k in v)a[k]=v[k];
+ if(![.75,1,1.4].includes(a.thick))a.thick=1;
+ if(!Array.from($('scaleColor').options).some(o=>o.value===a.scaleColor))a.scaleColor='auto';
+ a.journal=v.journal?cleanProfile(v.journal):null;return a
+}
+function readPosition(t){
+ if(t.pos)must(typeof t.pos==='object'&&!Array.isArray(t.pos));
+ if(t.pos)for(const k of ['letter','bar','shift']){
+  const p=t.pos[k];if(p!=null)must(Array.isArray(p)&&p.length===2&&p.every(t=>Number.isFinite(t)&&Math.abs(t)<10))
+ }
+}
+function showOptions(){
+ const jpg=$('fmt').value==='jpeg',p=art.journal;
+ hide('qbox',!jpg);msg('jpegQ',$('jpeg').value+' %');
+ msg('outDims',$('sheetDim').textContent+' · '+cfg.dpi+' ppp');
+ msg('expNote',(p?p.name+'. ':'')+(jpg?(cfg.back==='clear'?'El fondo quedará blanco. ':'')+(p?.mb?'Se buscará la mayor calidad JPG posible hasta el valor elegido, sin bajar automáticamente del 60 %.':'JPG comprime con pérdida de detalle.'):'PNG conserva la composición sin pérdidas.'));
+ const warn=[...new Set(layout.warnings.concat(checksFor(p,layout).filter(v=>v.v===false).map(v=>v.k+' · '+v.t)))];
+ msg('expWarn',warn.join('\n'));hide('expWarn',!warn.length);updateJournal()
+}
+$('export').onclick=()=>{showOptions();$('expDlg').showModal()};
+$('fmt').onchange=$('jpeg').oninput=()=>{lastExport=null;dirty();showOptions()};
+async function encodeOutput(out,fmt){
+ const ceiling=art.journal?.mb?Math.floor(art.journal.mb*1000000):Infinity;
+ const max=Number($('jpeg').value),write=async q=>density(await blobby(out,'image/'+fmt,q/100),cfg.dpi);
+ let result=await write(max),quality=max;
+ if(result.size>ceiling&&fmt==='jpeg'&&max>60){
+  busyNote('Ajustando la compresión al límite de la revista…');
+  let lo=60,hi=max-1;quality=60;result=await write(60);
+  if(result.size<=ceiling)while(hi-lo>=1){
+   const mid=Math.ceil((hi+lo)/2),file=await write(mid);
+   if(file.size>ceiling)hi=mid-1;else{lo=mid;result=file;quality=mid}
+  }
+ }
+ lastExport={bytes:result.size,quality:fmt==='jpeg'?quality:null};updateJournal();
+ return result
+}
+
+$('caption').onclick=()=>{captionText();$('capDlg').showModal()};$('figNo').oninput=()=>{dirty();captionText()};
 $('capCopy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('capText').value);$('capDlg').close();toast('Epígrafe copiado')}
  catch{$('capText').select();alert('Usá Ctrl+C para copiar el texto seleccionado.')}
@@ -832,14 +1643,7 @@ async function density(blob,dpi){
  }
  return new Blob(parts,{type:'image/png'})
 }
-function showOptions(){
- const jpg=$('fmt').value==='jpeg';hide('qbox',!jpg);msg('jpegQ',$('jpeg').value+' %');
- msg('outDims',$('sheetDim').textContent+' · '+cfg.dpi+' ppp');
- msg('expNote',jpg?(cfg.back==='clear'?'La transparencia se reemplazará por blanco. ':'')+'JPG comprime la imagen con pérdida de detalle.':'El PNG conserva la imagen compuesta sin compresión con pérdida.');
- msg('expWarn',layout.warnings.join(' '));hide('expWarn',!layout.warnings.length)
-}
-$('export').onclick=()=>{showOptions();$('expDlg').showModal()};
-$('fmt').onchange=showOptions;$('jpeg').oninput=showOptions;
+
 async function exportFigure(){
  const [w,h]=outputSize(),fmt=$('fmt').value,jpg=fmt==='jpeg',out=canvas(1,1),L=buildLayout();
  if(L.error||w*h>50000000)throw Error(L.error||'Salida demasiado grande');
@@ -854,14 +1658,15 @@ async function exportFigure(){
    src.width=0
   }
   annotate(ctx,L);busyNote('Escribiendo la figura…');
-  return await density(await blobby(out,'image/'+fmt,Number($('jpeg').value)/100),cfg.dpi)
+  return await encodeOutput(out,fmt)
  }finally{out.width=1}
 }
 $('download').onclick=()=>{
  $('expDlg').close();work('Generando la figura…',async()=>{
-  const blob=await exportFigure();
+  const blob=await exportFigure(),p=art.journal;
+  if(p?.mb&&blob.size>p.mb*1e6&&!confirm('La figura ocupa '+nice(blob.size/1e6,3)+' MB y supera el límite de '+nice(p.mb,3)+' MB. La compresión disponible no alcanza. ¿Descargar igual para revisión?'))return;
   saveAs(blob,fileName()+'-'+cfg.dpi+'ppp.'+(blob.type==='image/jpeg'?'jpg':'png'));
-  toast('Descarga iniciada · '+nice(blob.size/1048576,2)+' MB · '+cfg.dpi+' ppp')
+  toast('Descarga iniciada · '+nice(blob.size/1e6,3)+' MB · '+cfg.dpi+' ppp'+(lastExport.quality?' · JPG '+lastExport.quality+' %':''))
  })
 };
 window.addEventListener('keydown',e=>{
@@ -873,6 +1678,8 @@ window.addEventListener('keydown',e=>{
   return
  }
  if(document.querySelector('dialog[open]'))return;
+ if(cropDraft){if((e.ctrlKey||e.metaKey)&&k==='s')e.preventDefault();if(k==='escape')toggleCrop(false);if(k==='enter')$('keepCrop').click();return}
+ if(!input&&(e.ctrlKey||e.metaKey)&&['z','y'].includes(k)){e.preventDefault();timeTravel(k==='y'||e.shiftKey);return}
  if((e.ctrlKey||e.metaKey)&&k==='s'){e.preventDefault();saveProject()}
  if(!input&&k==='enter'&&e.target.classList.contains('item')){e.preventDefault();openEdit(Array.from($('list').children).indexOf(e.target))}
 });
@@ -980,8 +1787,7 @@ function loadExample(){
  })
 }
 $('demo').onclick=$('try').onclick=loadExample;
-loadExample();
+loadProfiles();msg('how',baseHint);loadExample();
 </script>
 </body>
 </html>
-
