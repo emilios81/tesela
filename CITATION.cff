@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "Lámina: composición de figuras científicas en el navegador"
+message: "Si usás Lámina en una publicación, por favor citalo como se indica."
+type: software
+authors:
+  - family-names: "Villafañez"
+    given-names: "Emilio A."
+    affiliation: "LATDAA, Escuela de Arqueología, Universidad Nacional de Catamarca / CONICET / Fundación de Historia Natural Félix de Azara"
+repository-code: "https://github.com/emilios81/lamina"
+url: "https://emilios81.github.io/lamina/"
+abstract: >-
+  Aplicación web para componer figuras científicas a partir de fotografías de
+  piezas. Quita el fondo por selección de color conectado (sin IA generativa),
+  calibra cada foto con una distancia conocida, arma la figura con escala común,
+  individual o sin barra, rótulos y textos, y exporta en JPG, PNG o TIFF con el
+  tamaño, la resolución y el peso que pide la revista elegida. Incluye un catálogo
+  de fichas con las pautas gráficas de revistas de arqueología y antropología de
+  América Latina, ampliable con fichas propias, y genera el epígrafe en DOCX o TXT.
+  Funciona íntegramente en el navegador, sin instalación ni envío de imágenes a
+  servidores.
+keywords:
+  - arqueología
+  - figuras científicas
+  - escala gráfica
+  - normas editoriales
+  - arqueología digital
+  - archaeology
+  - scientific figures
+  - scale bar
+license: MIT
+version: "0.7"
+date-released: "2026-12-13"

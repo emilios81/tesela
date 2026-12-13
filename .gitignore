@@ -1,0 +1,18 @@
+# Copias de trabajo de cada versión (la historia de git ya las guarda: v0.1 … v0.7)
+Lamina.html
+Lamina-*.html
+GUIA-*.txt
+LEEME.txt
+
+# Proyectos y exportaciones de trabajo
+*.lamina
+*-grises.*
+
+# Herramientas locales
+.claude/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+*~
